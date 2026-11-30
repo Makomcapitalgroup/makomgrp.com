@@ -52,6 +52,7 @@
     "metrajeTotal": 73
   },
   "mostrarEnHome": true,
+  "zona": "via-espana",
   "ordenHome": 1,
   "descripcion": "Proyecto residencial en preventa sobre Vía España, con torre de 43 pisos y áreas sociales en dos niveles. Incluye plaza comercial y centro médico con acceso independiente.\n\n**Precio desde $222,265** — apartamentos de 70 a 99 m², 2 y 3 recámaras. Modelos de 70-73 m² con balcón y 1 estacionamiento; modelo de 80 m² con balcón y estacionamiento doble. También hay unidades tipo dúplex de mayor tamaño (93-140 m²).\n\n**Amenidades:** piscina, gimnasio, spa con sauna y jacuzzi, cine, cancha de squash y salón de coworking.\n\nA pocos pasos del Metro Fernández de Córdoba, cerca de Super 99, Riba Smith, hospitales y colegios de la zona.\n\nConsulta con un asesor de MAKOM la disponibilidad y precio vigente según piso y modelo.\n\n¿Quieres conocer disponibilidad y precios actuales? Contáctanos y te mostramos las opciones disponibles.",
   "ubicacionInterna": {
@@ -65,6 +66,7 @@
   "operacion": "venta",
   "ubicacionPublica": "Vía España, Ciudad de Panamá",
   "titulo": "APARTAMENTOS DE 2 RECÁMARAS CON BALCÓN — DESDE $222,265 EN VÍA ESPAÑA",
+  "fechaEntrega": "inmediata",
   "detalles": [
     "lavanderia",
     "balcon",
@@ -73,6 +75,5 @@
   ],
   "seo": {
     "noIndex": false
-  },
-  "zona": "via-espana"
+  }
 }
