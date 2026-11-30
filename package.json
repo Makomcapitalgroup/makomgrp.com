@@ -5,7 +5,9 @@
   "type": "commonjs",
   "scripts": {
     "build": "eleventy",
-    "serve": "eleventy --serve"
+    "serve": "eleventy --serve",
+    "navidad:preview": "node navidad/vista-previa.js",
+    "verificar:navidad": "node scripts/verificar-navidad.js"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",

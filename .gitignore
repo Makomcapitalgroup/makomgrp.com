@@ -1,2 +1,6 @@
 node_modules/
 _site/
+
+# Modo Navidad 2026: capturas de la vista previa (no se versionan)
+navidad/capturas*/
+navidad/drones/capturas/
