@@ -1,0 +1,107 @@
+{
+  "amenidades": [
+    "piscina",
+    "gimnasio",
+    "lobby",
+    "garita-seguridad",
+    "planta-electrica",
+    "rooftop"
+  ],
+  "tituloEn": "144 m² apartment for sale in Coco del Mar, Panama City | PH Vita",
+  "referenciaMakom": "MKW-RE-042",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": true,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "latitud": "8.996",
+    "longitud": "-79.497"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 380000
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-de-144-m-en-vent-20261129-5ca9e8dd.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261129-c53ad434.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-de-144-m-en-vent-20261129-91a100b3.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-de-144-m-en-vent-20261129-f11a1c04.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-de-144-m-en-vent-20261129-0605a1c1.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-de-144-m-en-vent-20261129-304b4dd6.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-de-144-m-en-vent-20261129-3e6732bf.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-de-144-m-en-vent-20261129-2d602998.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-de-144-m-en-vent-20261129-c421f1f7.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-de-144-m-en-vent-20261129-40f848d7.jpg",
+        "portada": true
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "habitacionesDesde": false,
+    "banosDesde": false,
+    "habitaciones": 3,
+    "banos": 2,
+    "estacionamientos": 2,
+    "metrajeTotal": 144,
+    "piso": "6"
+  },
+  "mostrarEnHome": true,
+  "zona": "coco-del-mar",
+  "descripcion": "**Oportunidad de compra en Coco del Mar:** apartamento de 144 m² a **US$2,639 aprox por m²**, con 5 años de construcción.\n\nTiene 3 recámaras , walk-in closet en la principal, 2 baños, cuarto de empleada con baño, lavandería, balcón con vista a la ciudad, 2 estacionamientos y depósito.\n\nEl edificio tiene dos niveles de áreas sociales: piscina, salón de eventos, área BBQ y juegos de niños abajo; gimnasio, billar y bar, videojuegos y un balcón con vista a la ciudad y al mar arriba.\n\n¿Quieres fotos, disponibilidad o una visita? \nContáctanos y te mostramos el apartamento con un asesor de MAKOM.",
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "distrito": "Panamá",
+    "sector": "Coco del mar",
+    "edificioPH": "PH VITA"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "**Buying opportunity in Coco del Mar:** 144 m² apartment at **US$2,639 per m²**, 5 years since construction.\n\nIt has 2 bedrooms with the option of a third, a walk-in closet in the main bedroom, 2 bathrooms, a maid's room with bathroom, a laundry area, a balcony with city views, 2 parking spaces and a storage room.\n\nThe building has two levels of social areas: pool, event hall, BBQ area and kids' play area downstairs; gym, billiards and bar, video games and a balcony with city and sea views upstairs.\n\nWant photos, availability or a visit? Contact us and a MAKOM advisor will show you the apartment.",
+  "operacion": "venta",
+  "ubicacionPublica": "Coco del Mar, Ciudad de Panamá",
+  "titulo": "Apartamento de 144 m² en venta en Coco del Mar, Panamá | PH Vita",
+  "fechaEntrega": "inmediata",
+  "detalles": [
+    "cuarto-empleada",
+    "bano-empleada",
+    "deposito",
+    "lavanderia",
+    "balcon",
+    "walk-in-closet",
+    "cocina-abierta",
+    "vista-mar"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
