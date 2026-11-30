@@ -1,0 +1,34 @@
+{
+  "descripcion": "Referencia reproducible de la V3 aprobada del Modo Navidad Premium 2026 (antes de la variante Holiday Drones). Solo huellas SHA-256: no es una copia de seguridad.",
+  "rama": "feat/modo-navidad-premium-2026",
+  "commitBase": "2f273a08574f9f516aaf03bec91cee73df8e737f",
+  "archivos": {
+    "navidad/navidad-2026.js": "615d9370d0f3365e0a3a8a4bd8a90c08017996f0073da6b9b59e271810b9f9dd",
+    "navidad/navidad-2026.css": "9a9f1625c935fd9aa506c7416bd7410fe6e2ed3ec9e69b18b9e967bc4962f0ac",
+    "navidad/navidad-acumulacion-2026.js": "8baf6c355869bf161f3849c595b4353600f733d7bd7da38bada3ab61fa10d27c",
+    "navidad/aplicar-navidad.js": "e8ae3ec65edab0fab9e39aebab1604c248e5b7e102b02a6d074e548f343fb664",
+    "navidad/vista-previa.js": "f70ff8f7019bc1fc38bda9ceaf9af77e1d8dd2a8a77f924ac4725648a6e7f96d",
+    "navidad/navidad.config.json": "89addca35cd166d22cedbcce0e7caeb635f5a1c0cce34380a27889c1bacaee12",
+    ".eleventy.js": "0fbdbbec856bee5fef5568b49dcee396bb64ff298a8441f776ed064e8b2154d8",
+    "package.json": "58c95ed281b938e889f24cc3365bc5801b81f02974a1c261fe9dd0b658e52e39",
+    ".gitignore": "fd2b5f57f9550148ed195dd35dab1c436ee5d139bff392626bbdaa207808e668"
+  },
+  "diffTrackedSha256": "e496a89d7aa0cdc99d041747d93c814f79fac9e85987c9495a6bdc1ea3c48035",
+  "servido": {
+    "original-off 8090 /": "2b79b36a2448916fd2688f48ee9a8cbc1173e0bd32f9ffa851c49fdc63ee132d",
+    "original-off 8090 /en/": "e7a9e02b2e972dc12e0657a1fef2f3ac1bcb4bee78c09851929b7e4bba1d3546",
+    "original-off 8090 /propiedades/": "b89c175cc20012b57f2f2ea279f17c61569a640f0738d9146db3a1a017014795",
+    "V3-normal 8095 /": "8ba13fff3a2c2bf19b9d871ca10264951ceebb17e169806e73fdd862b190623c",
+    "V3-normal 8095 /en/": "208dad5c6ce0e3128767e7ac7dbec315dde104526515ce94af9a00b7c89123d9",
+    "V3-normal 8095 /propiedades/": "709b9f513cad0991eb3e99ac02d2af8ab8bcbd4a63ae300134bb306f716eb309",
+    "V3-normal 8095 /navidad/navidad-2026.css": "9a9f1625c935fd9aa506c7416bd7410fe6e2ed3ec9e69b18b9e967bc4962f0ac",
+    "V3-normal 8095 /navidad/navidad-2026.js": "615d9370d0f3365e0a3a8a4bd8a90c08017996f0073da6b9b59e271810b9f9dd",
+    "V3-normal 8095 /navidad/navidad-acumulacion-2026.js": "8baf6c355869bf161f3849c595b4353600f733d7bd7da38bada3ab61fa10d27c",
+    "V3-acumulacion-maxima 8096 /": "e16fd52dc54930b5fc9a66c56e9248a53080749954c1c0b4c718e89ebd232673",
+    "V3-acumulacion-maxima 8096 /en/": "10918a98e379779df9fd770a3841c68e279f8a5418d2da6a4dd9b403345ce997",
+    "V3-acumulacion-maxima 8096 /propiedades/": "6884010923d37d9f3386512e96e88a84710fba02627c7b4d774ec98a8fb0d732",
+    "V3-acumulacion-maxima 8096 /navidad/navidad-2026.css": "9a9f1625c935fd9aa506c7416bd7410fe6e2ed3ec9e69b18b9e967bc4962f0ac",
+    "V3-acumulacion-maxima 8096 /navidad/navidad-2026.js": "615d9370d0f3365e0a3a8a4bd8a90c08017996f0073da6b9b59e271810b9f9dd",
+    "V3-acumulacion-maxima 8096 /navidad/navidad-acumulacion-2026.js": "8baf6c355869bf161f3849c595b4353600f733d7bd7da38bada3ab61fa10d27c"
+  }
+}

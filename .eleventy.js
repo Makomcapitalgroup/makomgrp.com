@@ -7,6 +7,8 @@ const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 const Image = require("@11ty/eleventy-img").default;
 const { validarZonas } = require("./scripts/verificar-zonas");
 const ficha = require("./scripts/ficha-propiedad");
+const navidad = require("./navidad/aplicar-navidad");
+const navidadDrones = require("./navidad/drones/aplicar-drones"); // experimental, desactivado por defecto
 
 // Milestone 9: fecha real de última modificación de un archivo, tomada
 // del historial de git (fecha del último commit que lo tocó) — nunca
@@ -330,6 +332,16 @@ function claveListado(texto) {
 }
 
 module.exports = function (eleventyConfig) {
+  // Modo Navidad Premium 2026 (vista previa): configuración única en navidad/navidad.config.json
+  // ("off" | "snow" | "snow-and-sparkles"). Con "off" no se inyecta nada y la salida queda como estaba.
+  navidad.leerModo(); // falla el build pronto si el valor es inválido
+  navidad.leerAcumulacion();
+  navidadDrones.leerDrones();
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    navidad.aplicar(dir.output);
+    navidadDrones.aplicar(dir.output);
+  });
+
   // Milestone 1: andamiaje delimitado. Eleventy solo copia el sitio actual
   // tal cual (passthrough), sin procesarlo como plantilla. Nada se
   // transforma, reestructura ni recibe front matter todavía.
