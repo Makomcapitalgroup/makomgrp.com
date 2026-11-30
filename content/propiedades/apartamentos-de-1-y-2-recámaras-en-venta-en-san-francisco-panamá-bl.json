@@ -1,0 +1,111 @@
+{
+  "amenidades": [
+    "piscina",
+    "gimnasio",
+    "lobby",
+    "elevadores",
+    "lounge-social",
+    "cerradura-digital"
+  ],
+  "tituloEn": "1 and 2-bedroom apartments for sale in San Francisco, Panama City",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "mapa": {
+    "activo": true,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "latitud": "8.993",
+    "longitud": "-79.508"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 208164,
+    "fechaReferencia": "2026-11",
+    "periodicidad": null,
+    "preciosEspecificos": [
+      {
+        "etiqueta": "2 REC ",
+        "monto": 273568
+      }
+    ]
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261130-6b6efa17.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-1-y-2-recama-20261130-41b869cc.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-1-y-2-recama-20261130-62e9296e.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-1-y-2-recama-20261130-8994d422.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-1-y-2-recama-20261130-0d386972.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-1-y-2-recama-20261130-506fc6e4.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-1-y-2-recama-20261130-deef4279.jpg",
+        "portada": true
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-1-y-2-recama-20261130-52ba323c.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-1-y-2-recama-20261130-8960bcc1.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-1-y-2-recama-20261130-10457679.jpg",
+        "portada": false
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "banosDesde": true,
+    "habitaciones": 1,
+    "habitacionesMaximo": "",
+    "estacionamientos": "",
+    "habitacionesDesde": true,
+    "banos": 1,
+    "piso": "11",
+    "banosMaximo": "",
+    "metrajeTotal": 48.37
+  },
+  "mostrarEnHome": false,
+  "zona": "ciudad-de-panama-general",
+  "descripcion": "Torre residencial de 15 pisos en San Francisco, a 5 minutos del Parque Omar y de Multiplaza. Apartamentos inteligentes de 1 y 2 recámaras, desde 48 m² y desde US$208,164, con balcón, walk-in closet, cocina abierta, cerradura digital e interruptores inteligentes.\n\nEl edificio tiene rooftop, piscina salada, gimnasio, coffee-working, play lounge y valet parking, además de paneles solares y certificación EDGE en proceso.\n\nQuedan pocas unidades disponibles. \n\nContáctanos y te mostramos las opciones según tu presupuesto.",
+  "planos": [],
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "distrito": "Panamá",
+    "corregimiento": "San Francisco",
+    "sector": "San francisco"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "Residential tower of 15 floors in San Francisco, 5 minutes from Parque Omar and Multiplaza. Smart 1 and 2-bedroom apartments, from 48 m² and from US$208,164, with a balcony, walk-in closet, open kitchen, digital lock and smart switches.\n\nThe building has a rooftop, salt-water pool, gym, coffee-working area, play lounge and valet parking, plus solar panels and EDGE certification in progress.\n\nOnly a few units remain available. Contact us and we will show you the options for your budget.",
+  "operacion": "venta",
+  "ubicacionPublica": "Calle 67 Este, San Francisco",
+  "titulo": "Apartamentos de 1 y 2 recámaras en venta en San Francisco, Panamá BL",
+  "fechaEntrega": "inmediata",
+  "detalles": [
+    "walk-in-closet",
+    "balcon"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
