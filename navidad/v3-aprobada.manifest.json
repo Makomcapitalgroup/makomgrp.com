@@ -17,18 +17,19 @@
   "servido": {
     "original-off 8090 /": "2b79b36a2448916fd2688f48ee9a8cbc1173e0bd32f9ffa851c49fdc63ee132d",
     "original-off 8090 /en/": "e7a9e02b2e972dc12e0657a1fef2f3ac1bcb4bee78c09851929b7e4bba1d3546",
-    "original-off 8090 /propiedades/": "b89c175cc20012b57f2f2ea279f17c61569a640f0738d9146db3a1a017014795",
+    "original-off 8090 /propiedades/": "7a7946ccbea7c92a54acbd7c07b072f8fd89168c9caf03653ff859094830d4d6",
     "V3-normal 8095 /": "8ba13fff3a2c2bf19b9d871ca10264951ceebb17e169806e73fdd862b190623c",
     "V3-normal 8095 /en/": "208dad5c6ce0e3128767e7ac7dbec315dde104526515ce94af9a00b7c89123d9",
-    "V3-normal 8095 /propiedades/": "709b9f513cad0991eb3e99ac02d2af8ab8bcbd4a63ae300134bb306f716eb309",
+    "V3-normal 8095 /propiedades/": "f0a5bdb61f5e5f8706a4c3be940b405f74ea283447c6a2ef229616e52011f023",
     "V3-normal 8095 /navidad/navidad-2026.css": "9a9f1625c935fd9aa506c7416bd7410fe6e2ed3ec9e69b18b9e967bc4962f0ac",
     "V3-normal 8095 /navidad/navidad-2026.js": "615d9370d0f3365e0a3a8a4bd8a90c08017996f0073da6b9b59e271810b9f9dd",
     "V3-normal 8095 /navidad/navidad-acumulacion-2026.js": "8baf6c355869bf161f3849c595b4353600f733d7bd7da38bada3ab61fa10d27c",
     "V3-acumulacion-maxima 8096 /": "e16fd52dc54930b5fc9a66c56e9248a53080749954c1c0b4c718e89ebd232673",
     "V3-acumulacion-maxima 8096 /en/": "10918a98e379779df9fd770a3841c68e279f8a5418d2da6a4dd9b403345ce997",
-    "V3-acumulacion-maxima 8096 /propiedades/": "6884010923d37d9f3386512e96e88a84710fba02627c7b4d774ec98a8fb0d732",
+    "V3-acumulacion-maxima 8096 /propiedades/": "03e3867e7b6b08962ebb56a8898ab340baee81e0ff56ae1b4c9d48e541646f03",
     "V3-acumulacion-maxima 8096 /navidad/navidad-2026.css": "9a9f1625c935fd9aa506c7416bd7410fe6e2ed3ec9e69b18b9e967bc4962f0ac",
     "V3-acumulacion-maxima 8096 /navidad/navidad-2026.js": "615d9370d0f3365e0a3a8a4bd8a90c08017996f0073da6b9b59e271810b9f9dd",
     "V3-acumulacion-maxima 8096 /navidad/navidad-acumulacion-2026.js": "8baf6c355869bf161f3849c595b4353600f733d7bd7da38bada3ab61fa10d27c"
-  }
+  },
+  "nota": "El catálogo (/propiedades/) se actualizó el 2026-11-30 tras integrar en la rama 12 commits de contenido del CMS (nuevas propiedades); el resto de huellas no cambia."
 }
