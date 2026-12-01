@@ -82,8 +82,16 @@
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '')
-      .slice(0, 28);
+      .slice(0, 28)
+      // El corte a 28 puede dejar un guion al final («apartamentos-amoblados-de-1-»): se quita DESPUÉS de truncar. Si no, el nombre
+      // quedaría con doble guion («…-1--20261130-….jpg»), Decap lo normalizaría a un solo guion y la ruta ya no coincidiría.
+      .replace(/-+$/, '');
   }
+  // Nombre que Decap deja EXACTAMENTE como está (minúsculas, a-z, 0-9, guiones simples entre tramos y «.jpg»): no tiene guiones dobles,
+  // ni al inicio o final de un tramo, que es lo que sanitizeSlug de Decap 3.17.3 recorta o colapsa. Se comprueba ANTES de entregar el
+  // archivo a Decap: Decap no ofrece a los widgets una forma de retirar un archivo borrador ya registrado, así que lo que no pasa
+  // esta prueba nunca llega a registrarse.
+  var NOMBRE_ESTABLE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/;
   function baseNombre(entry, field) {
     // Opción del campo: nombre_campo (p. ej. «titulo» o «nombre») + nombre_prefijo (p. ej. «proyecto» o «asesor»). Sin ella: comportamiento de Propiedades.
     var campo = field && field.get ? field.get('nombre_campo') : '';
@@ -254,6 +262,7 @@
   }
   async function guardarImagen(props, procesada) {
     var nombre = nombreUnico(baseNombre(props.entry, props.field));
+    if (!NOMBRE_ESTABLE.test(nombre)) throw new Error('No se pudo generar un nombre de archivo seguro para la imagen (' + nombre + '). No se agregó.');
     var archivo = new File([procesada.blob], nombre, { type: 'image/jpeg' });
     var res = await props.onPersistMedia(archivo, { field: props.field });
     // El nombre ya es seguro (minúsculas, a-z, 0-9, guion y punto): Decap lo conserva tal cual, así que la ruta pública se
@@ -695,5 +704,5 @@
   window.CMS.registerWidget('imagen-makom', ControlImagen, VistaImagen);
 
   // Funciones puras expuestas solo para las pruebas automáticas (scripts/verificar-galeria-widget.js).
-  window.MakomGaleriaFotos = { procesarImagen: procesarImagen, nombreUnico: nombreUnico, baseNombre: baseNombre, orientacionJPEG: orientacionJPEG, constantes: { LADO_MAX: LADO_MAX, CALIDAD: CALIDAD, PESO_OBJETIVO: PESO_OBJETIVO, PESO_SIN_TOCAR: PESO_SIN_TOCAR } };
+  window.MakomGaleriaFotos = { procesarImagen: procesarImagen, aSlug: aSlug, nombreUnico: nombreUnico, baseNombre: baseNombre, nombreEstable: function (n) { return NOMBRE_ESTABLE.test(n); }, orientacionJPEG: orientacionJPEG, constantes: { LADO_MAX: LADO_MAX, CALIDAD: CALIDAD, PESO_OBJETIVO: PESO_OBJETIVO, PESO_SIN_TOCAR: PESO_SIN_TOCAR } };
 })();
