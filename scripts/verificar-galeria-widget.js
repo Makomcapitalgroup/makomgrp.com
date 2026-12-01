@@ -136,6 +136,15 @@ async function crearFixtures(dir) {
 
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".yml": "text/yaml; charset=utf-8", ".json": "application/json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".css": "text/css" };
 
+// Devuelve el widget tal como era ANTES del arreglo de nombres (aSlug sin recorte posterior al truncado y sin la comprobación previa del nombre).
+// Solo para el control negativo del grupo 19: demuestra que la prueba detecta el error original. Falla en voz alta si el código cambia de forma.
+function revertirArregloDeNombres(fuente) {
+  const sinRecorte = fuente.replace(/\.slice\(0, 28\)[\s\S]*?\.replace\(\/-\+\$\/, ''\);/, ".slice(0, 28);");
+  const sinPrueba = sinRecorte.replace(/\n[ \t]*if \(!NOMBRE_ESTABLE\.test\(nombre\)\)[^\n]*/, "");
+  if (sinRecorte === fuente || sinPrueba === sinRecorte) throw new Error("revertirArregloDeNombres: el widget cambió y ya no se puede reconstruir la versión anterior para el control negativo.");
+  return sinPrueba;
+}
+
 function iniciarServidorPrueba(decap, dirFixtures) {
   const yaml = require("js-yaml");
   const configPrueba = () => {
@@ -187,7 +196,11 @@ function iniciarServidorPrueba(decap, dirFixtures) {
     if (u === "/admin/repo-files.js") return enviar(TIPOS[".js"], repoFiles());
     if (u === "/admin/test-hooks.js") return enviar(TIPOS[".js"], ganchos);
     if (u === "/admin/decap-cms.js") return enviar(TIPOS[".js"], fs.readFileSync(decap.cache));
-    if (u === "/admin/galeria-fotos.js") return enviar(TIPOS[".js"], fs.readFileSync(path.join(RAIZ, "admin", "galeria-fotos.js")));
+    if (u === "/admin/galeria-fotos.js") {
+      let fuente = fs.readFileSync(path.join(RAIZ, "admin", "galeria-fotos.js"), "utf8");
+      if (globalThis.__widgetAntesDelArreglo) fuente = revertirArregloDeNombres(fuente); // control negativo del grupo 19
+      return enviar(TIPOS[".js"], fuente);
+    }
     if (u === "/admin/listado-propiedades.js") { if (globalThis.__sinListadoJs) { res.writeHead(404); return res.end("404"); } return enviar(TIPOS[".js"], fs.readFileSync(path.join(RAIZ, "admin", "listado-propiedades.js"))); }
     let archivo;
     if (u.startsWith("/__fixtures/")) archivo = path.join(dirFixtures, u.slice("/__fixtures/".length));
@@ -403,6 +416,11 @@ async function escenarios(p, dirFix, n, temporales) {
     // Solo el grupo 18 (barra superior sin «Añadir rápido»).
     await p.cargar();
     await grupoBarra(p);
+    return;
+  }
+  if (process.env.SOLO_NOMBRES) {
+    // Solo el grupo 19 (nombres de archivo con guion en la posición 28).
+    await grupoNombres(p, dirFix, n);
     return;
   }
   const f = (nombre) => path.join(dirFix, nombre);
@@ -1120,9 +1138,179 @@ async function escenarios(p, dirFix, n, temporales) {
   const altP = JSON.parse(await p.ev(`(() => JSON.stringify([...document.querySelectorAll('.cms-editor-visual [class*="editorStyles"]')].map((e) => Math.round(parseFloat(getComputedStyle(e).minHeight)))))()`));
   ok("propiedades: NO se altera la altura de sus editores (sigue como en el PR #20)", altP.length === 2 && altP.every((a) => a !== 190), JSON.stringify(altP));
 
+  await grupoNombres(p, dirFix, n);
   return;
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Grupo 19: nombres de archivo con guion en la posición 28 (se puede ejecutar solo con SOLO_NOMBRES=1) */
+/* ------------------------------------------------------------------ */
+// Reproduce el error de carga de Loyra («La imagen quedó en una ruta inesperada…»): con un título cuyo slug se corta justo después de un guion,
+// el nombre quedaba con doble guion, Decap lo normalizaba a uno solo y el widget (con razón) rechazaba la ruta. Todo corre en el Decap REAL
+// con el backend de prueba en memoria: nada se escribe en GitHub ni en el repositorio.
+async function grupoNombres(p, dirFix, n) {
+  grupo = "19 · nombres con guion en la posición 28";
+  const f = (nombre) => path.join(dirFix, nombre);
+  const fotos = (k) => Array.from({ length: k }, (_, i) => f(n(i + 1)));
+  const rawAntes = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 28); // aSlug ANTES del arreglo
+  const TITULO = "Apartamentos amoblados de 1 recámara cerca de Vía España"; // el de Loyra (el slug se corta en «…de-1-»)
+  const NOMBRE_ASESOR = "Juan Carlos Gonzalez Peña"; // «asesor-juan-carlos-gonzalez-» (28)
+  const TITULO_PROYECTO = "Torre Norte Plazas del Mar"; // «proyecto-torre-norte-plazas-» (28)
+  ok("control de los casos: con la función ANTERIOR los tres textos terminaban en guion tras el corte a 28 (por eso fallaban)", [rawAntes(TITULO), rawAntes("asesor " + NOMBRE_ASESOR), rawAntes("proyecto " + TITULO_PROYECTO)].every((s) => s.length === 28 && s.endsWith("-")), JSON.stringify([rawAntes(TITULO), rawAntes("asesor " + NOMBRE_ASESOR), rawAntes("proyecto " + TITULO_PROYECTO)]));
+
+  /* ---- A. Funciones puras (en la página, con el widget real) ---- */
+  const titulosReales = [];
+  for (const [col, campo] of [["propiedades", "titulo"], ["proyectos", "titulo"], ["asesores", "nombre"]]) {
+    const dir = path.join(RAIZ, "content", col);
+    if (!fs.existsSync(dir)) continue;
+    for (const a of fs.readdirSync(dir)) if (a.endsWith(".json")) { const v = JSON.parse(fs.readFileSync(path.join(dir, a), "utf8"))[campo]; if (v) titulosReales.push({ col, v: String(v) }); }
+  }
+  await p.cargar();
+  const A = JSON.parse(await p.ev(`(() => {
+    const M = window.MakomGaleriaFotos;
+    const entrada = (d) => ({ getIn: (r) => d[r[1]] });
+    const campo = (o) => ({ get: (k) => o[k] });
+    const pend = (t) => entrada({ referenciaMakom: 'PENDIENTE-ASIGNACION', titulo: t });
+    const nombrePropiedad = (t) => M.nombreUnico(M.baseNombre(pend(t), campo({})));
+    const reales = ${JSON.stringify(titulosReales)};
+    const malos = reales.filter((x) => { const nom = x.col === 'propiedades' ? nombrePropiedad(x.v) : M.nombreUnico(M.baseNombre(entrada(x.col === 'proyectos' ? { titulo: x.v } : { nombre: x.v }), campo(x.col === 'proyectos' ? { nombre_campo: 'titulo', nombre_prefijo: 'proyecto' } : { nombre_campo: 'nombre', nombre_prefijo: 'asesor' }))); return !M.nombreEstable(nom) || /--/.test(nom); }).map((x) => x.v);
+    return JSON.stringify({
+      loyra: M.aSlug(${JSON.stringify(TITULO)}), loyraNombre: nombrePropiedad(${JSON.stringify(TITULO)}),
+      corto: M.aSlug('Casa en Altos'), exacto27: M.aSlug('Apartamentos amoblados de 1'), vacio: M.aSlug('—'), guiones: M.aSlug('--Hola--'),
+      conRef: M.baseNombre(entrada({ referenciaMakom: 'MKW-RE-034', titulo: ${JSON.stringify(TITULO)} }), campo({})),
+      pendiente: M.baseNombre(pend(${JSON.stringify(TITULO)}), campo({})),
+      sinTitulo: M.baseNombre(pend(''), campo({})),
+      asesor: M.nombreUnico(M.baseNombre(entrada({ nombre: ${JSON.stringify(NOMBRE_ASESOR)} }), campo({ nombre_campo: 'nombre', nombre_prefijo: 'asesor' }))),
+      proyecto: M.nombreUnico(M.baseNombre(entrada({ titulo: ${JSON.stringify(TITULO_PROYECTO)} }), campo({ nombre_campo: 'titulo', nombre_prefijo: 'proyecto' }))),
+      estables: ['mkw-re-034-20261130-5d04c132.jpg', 'a-20261130-5d04c132.jpg'].map(M.nombreEstable),
+      inestables: ['a--b-20261130-5d04c132.jpg', '-a-20261130-5d04c132.jpg', 'a--20261130-5d04c132.jpg', 'a-.jpg', 'A-b.jpg', 'a b.jpg', 'a-b.png', 'a-b.jpg.exe'].map(M.nombreEstable),
+      total: reales.length, malos
+    });
+  })()`));
+  ok("aSlug: el título de Loyra se corta a 28 SIN guion final («apartamentos-amoblados-de-1»)", A.loyra === "apartamentos-amoblados-de-1", A.loyra);
+  ok("aSlug: títulos cortos y de 27 caracteres quedan igual; sin letras ni dígitos → vacío; guiones sobrantes se recortan", A.corto === "casa-en-altos" && A.exacto27 === "apartamentos-amoblados-de-1" && A.vacio === "" && A.guiones === "hola", JSON.stringify(A));
+  ok("nombre de archivo del título de Loyra: UN solo guion antes de la fecha (la forma que Decap deja intacta)", /^apartamentos-amoblados-de-1-\d{8}-[0-9a-f]{8}\.jpg$/.test(A.loyraNombre), A.loyraNombre);
+  ok("referencia definitiva (MKW-RE-034) → el nombre sale de la referencia; «PENDIENTE-ASIGNACION» → sale del título; sin título → «propiedad»", A.conRef === "mkw-re-034" && A.pendiente === "apartamentos-amoblados-de-1" && A.sinTitulo === "propiedad", JSON.stringify({ c: A.conRef, p: A.pendiente, s: A.sinTitulo }));
+  ok("asesor y proyecto: el prefijo + nombre/título cortados en 28 ya no dejan guion doble", /^asesor-juan-carlos-gonzalez-\d{8}-[0-9a-f]{8}\.jpg$/.test(A.asesor) && /^proyecto-torre-norte-plazas-\d{8}-[0-9a-f]{8}\.jpg$/.test(A.proyecto), JSON.stringify({ a: A.asesor, p: A.proyecto }));
+  ok("nombreEstable: acepta los nombres normales y rechaza guion doble, guion al inicio/final de un tramo, mayúsculas, espacios y otras extensiones", A.estables.every(Boolean) && A.inestables.every((x) => x === false), JSON.stringify({ e: A.estables, i: A.inestables }));
+  ok(`todos los títulos/nombres reales del sitio (${A.total}: propiedades, proyectos y asesores) generan un nombre estable, sin guion doble`, A.total > 30 && A.malos.length === 0, JSON.stringify(A.malos));
+
+  /* ---- B. Propiedad nueva con el título problemático: 3 fotos → asociación → publicación (Decap real) ---- */
+  const escribir = (pref, valor) => p.ev(`(() => { const i = document.querySelector('[id^="${pref}-field-"]'); if (!i) return false; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, ${JSON.stringify(valor)}); i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+  const prepararNueva = async () => {
+    await p.cargar();
+    const a = await escribir("titulo", TITULO);
+    const b = await escribir("referenciaMakom", "PENDIENTE-ASIGNACION"); // como una propiedad nueva: la referencia se asigna después, al publicar
+    await dormir(400);
+    await p.quitarTodas(); // sin fotos, como en una propiedad nueva
+    return a && b;
+  };
+  ok("preparación: título problemático y referencia pendiente escritos en el formulario, galería vacía", (await prepararNueva()) === true && (await p.n()) === 0, String(await p.n()));
+  await p.subir(fotos(3));
+  const errores1 = await p.mensajes();
+  const nombres1 = await p.ev("[...document.querySelectorAll('[data-galeria-tarjeta] img')].map((i) => i.getAttribute('src'))");
+  ok("las 3 fotos se agregan (3 de 10) sin error de ruta", (await p.n()) === 3 && /3 de 10/.test(await p.contador()) && errores1.length === 0, JSON.stringify(errores1));
+  const est = await p.publicar();
+  const rep = await p.repo();
+  const gal = rep.prop.fotografias.galeria;
+  const RE_LOYRA = /^apartamentos-amoblados-de-1-\d{8}-[0-9a-f]{8}\.jpg$/;
+  ok("publicar guarda la propiedad: 3 fotos asociadas, una sola portada, rutas /assets/propiedades/uploads/ con un solo guion", /CAMBIOS GUARDADOS/.test(est) && gal.length === 3 && gal.filter((x) => x.portada).length === 1 && gal.every((x) => x.archivo.startsWith("/assets/propiedades/uploads/") && RE_LOYRA.test(path.basename(x.archivo))), JSON.stringify({ est, gal }));
+  ok("cada ruta guardada tiene su archivo en el repositorio, sin archivos de más (3 imágenes, 3 referencias) y con nombres distintos", rep.archivos.length === 3 && gal.every((x) => rep.archivos.some((a) => a.ruta.endsWith("/" + path.basename(x.archivo)))) && new Set(gal.map((x) => x.archivo)).size === 3, JSON.stringify(rep.archivos.map((a) => a.ruta)));
+  ok("los archivos son JPEG válidos (se pueden decodificar)", (await Promise.all(rep.archivos.map((a) => metaDe(a)))).every((m) => m && m.format === "jpeg" && m.width > 0));
+
+  /* ---- C. Control negativo: el widget ANTERIOR sigue fallando con el mismo título (el caso de Loyra) ---- */
+  globalThis.__widgetAntesDelArreglo = true;
+  try {
+    ok("control negativo: con el widget anterior (sin el arreglo) se reproduce el error", (await prepararNueva()) === true && (await p.n()) === 0, String(await p.n()));
+    await p.subir(fotos(3));
+    const m0 = await p.mensajes();
+    ok("control negativo: ninguna foto se agrega y cada una muestra «La imagen quedó en una ruta inesperada (…-de-1-AAAAMMDD-xxxxxxxx.jpg)»", (await p.n()) === 0 && m0.length === 3 && m0.every((m) => /ruta inesperada \(assets\/propiedades\/uploads\/apartamentos-amoblados-de-1-\d{8}-[0-9a-f]{8}\.jpg\)/.test(m)), JSON.stringify(m0));
+  } finally {
+    globalThis.__widgetAntesDelArreglo = false;
+  }
+
+  /* ---- D. Fallo controlado con el widget corregido: la validación estricta sigue activa y NO afecta a las demás fotos ---- */
+  // Simula que Decap devuelve otro nombre para UNA imagen (la 2.ª de 3): se antepone una letra al nombre del File justo antes de entregarlo a Decap,
+  // así que la ruta que devuelve ya no coincide con la que el widget esperaba. (Un guion doble no sirve para esto: Decap lo colapsa y devuelve el nombre esperado.)
+  await p.cargar(); // propiedad real con 6 fotos y referencia definitiva
+  const antes = await p.repo();
+  const galAntes = JSON.parse(JSON.stringify(antes.prop.fotografias.galeria));
+  const norm = (x) => ({ archivo: x.archivo, alt: x.alt || "", portada: x.portada === true }); // el widget guarda siempre «portada» (true/false): se compara lo que importa
+  await p.ev(`(() => { const OF = window.File; let k = 0; window.__orig_File = OF; const W = function (partes, nombre, op) { if (/^mkw-re-\\d+-\\d{8}-[0-9a-f]{8}\\.jpg$/.test(nombre) && ++k === 2) nombre = 'x' + nombre; return new OF(partes, nombre, op); }; W.prototype = OF.prototype; window.File = W; })()`);
+  await p.subir(fotos(3));
+  await p.ev("window.File = window.__orig_File");
+  const m1 = await p.mensajes();
+  const rutasLista = await p.ev("[...document.querySelectorAll('[data-galeria-tarjeta] img')].map((i) => i.getAttribute('src'))");
+  ok("fallo controlado: la imagen con ruta distinta NO se agrega (error estricto), las otras 2 sí: 6 + 2 = 8 de 10", (await p.n()) === 8 && /8 de 10/.test(await p.contador()) && m1.length === 1 && /ruta inesperada/.test(m1[0]), JSON.stringify({ n: await p.n(), m1 }));
+  const estD = await p.publicar();
+  const repD = await p.repo();
+  const galD = repD.prop.fotografias.galeria;
+  ok("fallo controlado: las 6 fotos existentes quedan intactas (mismas rutas, mismo orden, misma portada, mismo texto alternativo)", JSON.stringify(galD.slice(0, 6).map(norm)) === JSON.stringify(galAntes.map(norm)), JSON.stringify({ antes: galAntes, despues: galD.slice(0, 6) }));
+  ok("fallo controlado: las 2 fotos aceptadas se publican con su archivo; ninguna ruta guardada apunta a un archivo inexistente", /CAMBIOS GUARDADOS/.test(estD) && galD.length === 8 && galD.slice(6).every((x) => repD.archivos.some((a) => a.ruta.endsWith("/" + path.basename(x.archivo)))), JSON.stringify({ estD, nuevas: galD.slice(6).map((x) => x.archivo), archivos: repD.archivos.map((a) => a.ruta) }));
+  ok("fallo controlado: el rechazo NO cambió ninguna otra propiedad del repositorio", (() => { const ks = Object.keys(antes.todas).filter((k) => !k.includes("costa-del-este")); return ks.length > 5 && ks.every((k) => antes.todas[k] === repD.todas[k]); })());
+  // LIMITACIÓN CONOCIDA (Decap 3.17.3): un widget no puede retirar un archivo borrador ya registrado (no recibe removeDraftEntryMediaFile ni deleteMedia).
+  // Por eso el widget valida el nombre ANTES de entregarlo a Decap (grupo A/B) y esta prueba fija el comportamiento residual: si Decap lo cambia, avisa.
+  const huerfanos = repD.archivos.filter((a) => !galD.some((x) => a.ruta.endsWith("/" + path.basename(x.archivo))));
+  ok("limitación conocida de Decap 3.17.3: tras un rechazo POSTERIOR al registro, el borrador queda y se publica sin referencia (1 archivo); solo ocurre si Decap cambia un nombre ya validado", huerfanos.length === 1, JSON.stringify(huerfanos.map((a) => a.ruta)));
+
+  /* ---- E. imagen-makom (asesores y proyectos) con nombres que caían en guion doble ---- */
+  const enColeccion = async (col, clave, espera, campo) => {
+    const l = p.cdp.una("Page.loadEventFired");
+    await p.cdp.send("Page.navigate", { url: p.base + "/admin/" });
+    await Promise.race([l, dormir(15000)]);
+    await p.esperar("!!document.querySelector('button')", 15000);
+    await p.ev("(() => { const b = [...document.querySelectorAll('button')].find((b) => /Iniciar sesi/i.test(b.textContent)); if (b) b.click(); })()");
+    await p.esperar("!!document.querySelector('a[href*=\"collections\"], [class*=SidebarContainer]')", 15000);
+    const slug = await p.ev(`Object.keys(window.__crudo.content['${col}']).find((k) => k.includes(${JSON.stringify(clave)})).replace(/\\.json$/, '')`);
+    await p.ev(`location.hash = '#/collections/${col}/entries/' + ${JSON.stringify(slug)}`);
+    await p.esperar(`(() => { const i = document.querySelector('[id^="${campo}-field-"]'); return !!i && !!i.value; })() && (${espera})`, 25000);
+    await dormir(800);
+    return slug;
+  };
+  const subirEn = async (selector, rutas) => {
+    const doc = await p.cdp.send("DOM.getDocument", { depth: 1 });
+    const q = await p.cdp.send("DOM.querySelector", { nodeId: doc.root.nodeId, selector });
+    await p.cdp.send("DOM.setFileInputFiles", { nodeId: q.nodeId, files: rutas });
+    await p.esperar("!document.querySelector('[data-galeria-progreso]') && !/Optimizando y subiendo/.test(document.body.innerText)", 60000);
+    await dormir(300);
+  };
+  const datosRepo = async (col, slug) => JSON.parse(await p.ev(`(() => { const c = window.__crudo.content['${col}']; const k = Object.keys(c).find((x) => x.replace(/\\.json$/, '') === ${JSON.stringify(slug)}); const raw = c[k].content; return typeof raw === 'string' ? raw : JSON.stringify(raw); })()`));
+  const erroresImg = () => p.ev("[...document.querySelectorAll('[data-imagen-error],[data-galeria-error]')].map((e) => e.textContent)");
+
+  const slugA = await enColeccion("asesores", "loyra", "!!document.querySelector('[data-imagen-makom]')", "nombre");
+  await escribir("nombre", NOMBRE_ASESOR);
+  await dormir(1500); // Decap pasa el valor escrito a la entrada con un pequeño retraso
+  // Decap vuelve a pintar un control (y le entrega el nombre/título escrito en OTRO campo) cuando cambia su propio valor: la 1.ª subida sirve para eso
+  // y la 2.ª ya usa el texto nuevo, que es el que queda publicado.
+  await subirEn("input[data-imagen-entrada]", [f(n(2))]);
+  await subirEn("input[data-imagen-entrada]", [f(n(3))]);
+  const eA = await erroresImg();
+  const estA = await p.publicar();
+  const dA = await datosRepo("asesores", slugA);
+  const repA = await p.repo();
+  ok("asesores: con el nombre «" + NOMBRE_ASESOR + "» la foto de perfil se sube sin error, se publica y su ruta tiene un solo guion", eA.length === 0 && /GUARDADOS/.test(estA) && /^\/assets\/propiedades\/uploads\/asesor-juan-carlos-gonzalez-\d{8}-[0-9a-f]{8}\.jpg$/.test(dA.foto) && repA.archivos.some((a) => a.ruta.endsWith("/" + path.basename(dA.foto))), JSON.stringify({ eA, estA, foto: dA.foto }));
+
+  // Carga limpia: Decap guarda en el navegador (localStorage/IndexedDB) una copia local del borrador de la entrada anterior (backup) y la restaura al reabrirla, con las fotos de otros grupos
+  await p.ev("(async () => { Object.keys(localStorage).filter((k) => /backup/i.test(k)).forEach((k) => localStorage.removeItem(k)); const bds = (indexedDB.databases ? await indexedDB.databases() : []); await Promise.all(bds.map((d) => new Promise((r) => { const q = indexedDB.deleteDatabase(d.name); q.onsuccess = q.onerror = q.onblocked = () => r(); }))); return bds.map((d) => d.name).join(','); })()");
+  await p.cargar();
+  const slugY = await enColeccion("proyectos", "remodelacion", "!!document.querySelector('[data-imagen-makom]') && !!document.querySelector('[data-galeria-fotos]')", "titulo");
+  const antesY = JSON.stringify({ tarjetas: await p.n(), contador: await p.contador(), repo: ((await datosRepo("proyectos", slugY)).galeria || []).length });
+  await escribir("titulo", TITULO_PROYECTO);
+  await dormir(1500);
+  await subirEn("input[data-galeria-entrada]", [f(n(8)), f(n(9)), f(n(10))]);
+  await subirEn("input[data-imagen-entrada]", [f(n(6))]); // 1.ª: repinta el control con el título nuevo
+  await subirEn("input[data-imagen-entrada]", [f(n(7))]); // 2.ª: la que queda publicada
+  const eY = await erroresImg();
+  await dormir(1500); // deja que Decap termine de registrar los cambios de la entrada antes de publicar
+  let estY = await p.publicar();
+  if (!/CAMBIOS GUARDADOS/.test(estY)) { await dormir(1500); estY = await p.publicar(); } // un único reintento si el panel aún estaba ocupado
+  const dY = await datosRepo("proyectos", slugY);
+  const repY = await p.repo();
+  const diagY = /CAMBIOS GUARDADOS/.test(estY) ? "" : await p.ev("(document.body.innerText.split('\\n').filter((l) => /error|obligatori|requerid|Suba|fotograf|inv[aá]lid|debe/i.test(l)).slice(0, 8)).join(' | ') + ' || ancho=' + innerWidth");
+  const RE_Y = /^\/assets\/propiedades\/uploads\/proyecto-torre-norte-plazas-\d{8}-[0-9a-f]{8}\.jpg$/;
+  ok("proyectos: con el título «" + TITULO_PROYECTO + "» la imagen principal y las 3 fotos de galería se suben sin error y quedan asociadas a la entrada (4 archivos)", eY.length === 0 && /GUARDADOS/.test(estY) && RE_Y.test(dY.imagenPrincipal) && dY.galeria.length === 3 && dY.galeria.slice(1).every((x) => RE_Y.test(x.archivo)) && dY.galeria.every((x) => !/--/.test(x.archivo)) && [dY.imagenPrincipal, ...dY.galeria.map((x) => x.archivo)].every((r) => repY.archivos.some((a) => a.ruta.endsWith("/" + path.basename(r)))), JSON.stringify({ antesY, eY, estY, diagY, ip: dY.imagenPrincipal, g: dY.galeria }));
+}
 
 /* ------------------------------------------------------------------ */
 /* Grupos 16 y 17: listado de Propiedades (se pueden ejecutar solos con SOLO_LISTADO=1) */

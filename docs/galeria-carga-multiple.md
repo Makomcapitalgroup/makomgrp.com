@@ -38,7 +38,21 @@ Cada foto nueva se llama `<referencia>-<aaaammdd>-<8 hex aleatorios>.jpg` (p. ej
 referencia, se usa el título). Nunca depende del nombre original, así que no se pisa la foto de otra propiedad. No se borra nada de Medios:
 «Quitar» y «Reemplazar» solo cambian la lista.
 
+La parte del título/referencia se corta a **28 caracteres y no puede terminar en guion** (`aSlug()` quita el guion que deja el corte; p. ej.
+«Apartamentos amoblados de 1 recámara…» → `apartamentos-amoblados-de-1`). Decap 3.17.3 normaliza los nombres de archivo (colapsa guiones
+repetidos); si el widget dejara un guion doble, Decap devolvería una ruta distinta de la esperada y el widget rechazaría la foto con «La imagen
+quedó en una ruta inesperada (…)». Eso fue lo que bloqueó a Loyra el 2026-11-30 al cargar una propiedad nueva (sin referencia todavía, así que el
+nombre sale del título) cuyo título cortaba justo en un guion. Por eso, además de corregir `aSlug()`, **antes** de entregar el archivo a Decap el
+widget comprueba que el nombre sea estable (`^[a-z0-9]+(-[a-z0-9]+)*\.jpg$`: sin guiones dobles ni mayúsculas). La validación estricta de la ruta
+devuelta **se mantiene**: el widget nunca acepta una ruta distinta de la que pidió. El widget `imagen-makom` (proyectos y asesores) comparte estas funciones.
+
 ## Limitaciones conocidas
+
+- **Rechazo posterior al registro:** Decap 3.17.3 no entrega a los widgets ninguna función para retirar un archivo borrador ya registrado
+  (`removeDraftEntryMediaFile` y `deleteMedia` no se exponen; `onRemoveInsertedMedia` solo limpia la selección del selector de medios). Si, pese a la
+  comprobación previa, Decap devolviera una ruta distinta, la foto no se agrega pero su archivo borrador permanece en la sesión y se publicaría sin
+  referencia (≈ 0,5–2,5 MB). Con los nombres que genera el widget no debería ocurrir; la prueba del grupo 19 fija este comportamiento para detectar
+  si una versión futura de Decap lo cambia (entonces sí se podrá limpiar solo el archivo de ese intento).
 
 - **Fotos quitadas en la misma sesión:** si Loyra agrega una foto y la quita antes de publicar, Decap igualmente publica ese archivo (guarda todos los
   borradores de la entrada). Queda un archivo sin usar en Medios (≈ 0,5 MB); no afecta al sitio.
@@ -53,9 +67,11 @@ referencia, se usa el título). Nunca depende del nombre original, así que no s
 
 ## Pruebas
 
-`node scripts/verificar-galeria-widget.js [--construir] [--optimizacion] [--detalle]` usa el Decap real con su backend de prueba `test-repo` (todo en
+`node scripts/verificar-galeria-widget.js [--construir] [--optimizacion] [--detalle]` (con `SOLO_NOMBRES=1` ejecuta solo el grupo 19) usa el Decap real con su backend de prueba `test-repo` (todo en
 memoria; no escribe en GitHub ni en el repositorio) y cubre: selección múltiple, arrastrar y soltar, 1/3/6/10/11 fotos, orden, portada, reemplazo,
-edición de propiedades existentes, duplicadas, nombres repetidos, imágenes grandes, giro EXIF, formatos, errores, publicación fallida, cancelación y
+edición de propiedades existentes, duplicadas, nombres repetidos, imágenes grandes, giro EXIF, formatos, errores, publicación fallida, cancelación,
+**nombres con guion en la posición 28** (grupo 19: el título de Loyra, asesores y proyectos, referencias definitivas y pendientes, todos los títulos reales,
+control negativo con el widget anterior y un fallo controlado que deja intactas las demás fotos) y
 (con `--construir`) la construcción del sitio ES/EN con lo guardado. **No prueba carga ni guardado reales contra GitHub** (requiere una sesión
 autenticada): esa prueba la debe hacer una persona con sesión, ver «Primera prueba real».
 
