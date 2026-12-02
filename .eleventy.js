@@ -9,6 +9,7 @@ const { validarZonas } = require("./scripts/verificar-zonas");
 const ficha = require("./scripts/ficha-propiedad");
 const navidad = require("./navidad/aplicar-navidad");
 const navidadDrones = require("./navidad/drones/aplicar-drones"); // experimental, desactivado por defecto
+const almacenamiento = require("./scripts/almacenamiento-sitio");
 
 // Milestone 9: fecha real de última modificación de un archivo, tomada
 // del historial de git (fecha del último commit que lo tocó) — nunca
@@ -342,6 +343,16 @@ module.exports = function (eleventyConfig) {
     navidadDrones.aplicar(dir.output);
   });
 
+  // Originales de fotografías: se publican solo los referenciados por el sitio generado o por campos de imagen nativos del panel, más una miniatura por foto.
+  eleventyConfig.on("eleventy.after", async ({ dir }) => {
+    const salida = path.resolve(__dirname, dir.output);
+    const pub = almacenamiento.publicarOriginales(__dirname, salida);
+    const min = await almacenamiento.generarMiniaturas(__dirname, salida);
+    console.log(`[almacenamiento] originales publicados: ${pub.copiados} (${(pub.bytes / 1048576).toFixed(1)} MB; ${pub.deSalida} referenciados por el sitio, ${pub.deContenido} por campos nativos); miniaturas del panel: ${min.generadas} (${(min.bytes / 1048576).toFixed(1)} MB)`);
+    if (pub.faltan.length) console.warn(`[almacenamiento] referencias a originales que no existen en el repositorio (${pub.faltan.length}): ${pub.faltan.slice(0, 5).join(", ")}`);
+    if (min.fallidas.length) console.warn(`[almacenamiento] miniaturas no generadas (${min.fallidas.length}): ${min.fallidas.slice(0, 5).join("; ")}`);
+  });
+
   // Milestone 1: andamiaje delimitado. Eleventy solo copia el sitio actual
   // tal cual (passthrough), sin procesarlo como plantilla. Nada se
   // transforma, reestructura ni recibe front matter todavía.
@@ -363,7 +374,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("script.js");
   eleventyConfig.addPassthroughCopy("robots.txt");
   eleventyConfig.addPassthroughCopy("CNAME");
-  eleventyConfig.addPassthroughCopy("assets");
+  // «assets» se copia entero MENOS los originales de fotografías (assets/propiedades/uploads, ~800 MB): siguen en el repositorio y el build los lee de ahí,
+  // pero a _site/ solo llegan los que el sitio referencia y las miniaturas del panel (ver scripts/almacenamiento-sitio.js y el evento «eleventy.after»).
+  almacenamiento.copiarAssetsSinUploads(eleventyConfig, __dirname);
   eleventyConfig.addPassthroughCopy("MAKOM_Logo_Files_v4.0");
 
   // Milestone 6: /admin/ se sirve tal cual (Decap CMS se carga por CDN

@@ -281,14 +281,32 @@
     }
     return { ruta: carpetaDe(props.field) + '/' + nombreFinal, local: URL.createObjectURL(archivo) };
   }
+  // El sitio publicado ya NO incluye los originales completos de uploads/ (solo los que enlaza el sitio): para una foto ya guardada, la vista previa
+  // del panel usa su miniatura WebP (assets/propiedades/_miniaturas/<archivo>.webp, generada en cada build) y, si no existe todavía (foto recién
+  // publicada cuyo despliegue no terminó) o falla, vuelve a la ruta original. Las fotos nuevas de la sesión usan su copia local (blob:).
+  function urlMiniatura(url) {
+    var m = /^(?:https?:\/\/[^\/]+)?\/assets\/propiedades\/uploads\/([^?#]+)$/.exec(String(url || ''));
+    if (!m) return url;
+    var nombre = m[1];
+    try { nombre = decodeURIComponent(nombre); } catch (e) { /* se deja tal cual */ }
+    return '/assets/propiedades/_miniaturas/' + encodeURIComponent(nombre) + '.webp';
+  }
+  function alFallarMiniatura(original) {
+    return function (e) {
+      var img = e && e.target;
+      if (!img || img.getAttribute('data-mk-original')) return; // un solo reintento, nunca en bucle
+      img.setAttribute('data-mk-original', '1');
+      img.src = original;
+    };
+  }
   function miniaturaDe(props, ruta, locales) {
     if (locales && locales[ruta]) return locales[ruta];
     try {
       var a = props.getAsset(ruta, props.field);
       var u = a && (a.url || (a.toString && a.toString()));
-      if (u && u !== '[object Object]') return u;
+      if (u && u !== '[object Object]') return urlMiniatura(u);
     } catch (e) { /* se usa la ruta pública */ }
-    return ruta;
+    return urlMiniatura(ruta);
   }
 
   /* ------------------------------------------------------------------ */
@@ -536,7 +554,7 @@
           onDragEnd: function () { self._arrastrada = null; self.setState({ arrastrada: null, destino: null }); }
         },
           h('div', { style: { position: 'relative' } },
-            h('img', { src: self.miniatura(f), alt: f.alt || 'Fotografía ' + (i + 1), style: S.imagen, draggable: false, loading: 'lazy' }),
+            h('img', { src: self.miniatura(f), onError: alFallarMiniatura(f.archivo), alt: f.alt || 'Fotografía ' + (i + 1), style: S.imagen, draggable: false, loading: 'lazy' }),
             h('span', { style: S.insignia }, String(i + 1)),
             esPortada ? h('span', { style: S.portada }, '★ Portada') : null
           ),
@@ -675,7 +693,7 @@
         },
           h('div', { style: marco, 'data-imagen-marco': 'true' },
             ruta
-              ? h('img', { src: miniaturaDe(this.props, ruta, this.state.locales), alt: 'Vista previa de la imagen actual', style: SI.imagen, 'data-imagen-vista-previa': 'true' })
+              ? h('img', { src: miniaturaDe(this.props, ruta, this.state.locales), onError: alFallarMiniatura(ruta), alt: 'Vista previa de la imagen actual', style: SI.imagen, 'data-imagen-vista-previa': 'true' })
               : h('div', { style: SI.vacio, 'data-imagen-vacia': 'true' }, perfil ? 'Sin foto' : 'Sin imagen'),
             ruta && insignia ? h('span', { style: SI.insignia, 'data-imagen-insignia': 'true' }, '★ ' + insignia) : null
           ),
