@@ -19,24 +19,40 @@
   "fotografias": {
     "galeria": [
       {
-        "portada": true,
-        "archivo": "/assets/propiedades/uploads/7fb07f0a-2f8c-414a-baf8-c54dbc8c6859.png"
+        "archivo": "/assets/propiedades/uploads/7fb07f0a-2f8c-414a-baf8-c54dbc8c6859.png",
+        "portada": true
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/c4136e01-830b-42a0-af2c-9b990e2e5634.png"
+        "archivo": "/assets/propiedades/uploads/c4136e01-830b-42a0-af2c-9b990e2e5634.png",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/b697a0e1-8e45-44b5-9e84-a0264c554887.png"
+        "archivo": "/assets/propiedades/uploads/b697a0e1-8e45-44b5-9e84-a0264c554887.png",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/6f564ece-588f-402b-82ef-9b4fa822d77e.png"
+        "archivo": "/assets/propiedades/uploads/6f564ece-588f-402b-82ef-9b4fa822d77e.png",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/83ddc5e8-6b45-418f-b40a-50022c2ceeaf.png"
+        "archivo": "/assets/propiedades/uploads/83ddc5e8-6b45-418f-b40a-50022c2ceeaf.png",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-014-20261202-5e274aae.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-014-20261202-fb1ab7b2.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-014-20261202-4e6e0606.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-014-20261202-eb3041ff.jpg",
+        "portada": false
       }
     ]
   },
@@ -46,6 +62,7 @@
     "metrajeTotal": 33679
   },
   "mostrarEnHome": false,
+  "zona": "capira",
   "descripcion": "Finca rústica de 3.37 hectáreas (33,735.77 m²) ubicada en el distrito de Capira, Panamá Oeste, con frente sobre camino pavimentado y acceso vehicular directo.\n\nDatos principales\n\nPrecio desde **US$5.00 por m²** · Superficie total de **33,735.77 m² (3.37 hectáreas)** · terreno plano, sin construcciones · origen: Adjudicación de Baldíos Nacionales con folio real vigente.\n\nCaracterísticas del terreno\n\n- Superficie plana, cubierta de grama, con árboles maduros que aportan sombra natural (incluye palmas).\n- Cercado perimetral en parte de su frente (cerca tipo rancho).\n- Frente sobre camino pavimentado, con acceso vehicular directo.\n- Espacio abierto apto para actividades al aire libre, uso agrícola/ganadero, o como reserva de terreno para desarrollo futuro.\n\nUbicación\n\nDistrito de Capira, Panamá Oeste. La vía frente a la propiedad conduce directo a un río cercano — un plus para quien busca un espacio con acceso natural al agua.\n\n¿Para quién puede funcionar esta propiedad?\n\nPuede funcionar para proyectos agrícolas o ganaderos, como finca de recreo, o como reserva de terreno para un desarrollo futuro, sujeto a los usos de suelo que confirmen las autoridades correspondientes.\n\nInformación adicional\n\nTerreno con origen de Adjudicación de Baldíos Nacionales (trámite agotado), con folio real vigente en el Registro Público a favor del propietario desde 2015.\n\n¿Quieres conocer más detalles o coordinar una visita? Contáctanos y te damos la información completa de esta finca.",
   "ubicacionInterna": {
     "provincia": "Panamá Oeste",
@@ -58,11 +75,11 @@
   "operacion": "venta",
   "ubicacionPublica": "Capira, Panamá Oeste — camino que conduce a Nueva Arenosa y La Florida",
   "titulo": "FINCA DE 3.37 HECTÁREAS EN CAPIRA",
+  "fechaEntrega": "inmediata",
   "detalles": [
     "deposito"
   ],
   "seo": {
     "noIndex": false
-  },
-  "zona": "capira"
+  }
 }
