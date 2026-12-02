@@ -203,8 +203,10 @@ function iniciarServidorPrueba(decap, dirFixtures) {
     }
     if (u === "/admin/listado-propiedades.js") { if (globalThis.__sinListadoJs) { res.writeHead(404); return res.end("404"); } return enviar(TIPOS[".js"], fs.readFileSync(path.join(RAIZ, "admin", "listado-propiedades.js"))); }
     let archivo;
+    if (u.startsWith("/assets/propiedades/uploads/")) globalThis.__pedidosOriginales = (globalThis.__pedidosOriginales || 0) + 1;
     if (u.startsWith("/__fixtures/")) archivo = path.join(dirFixtures, u.slice("/__fixtures/".length));
-    else archivo = path.normalize(path.join(RAIZ, u));
+    // SERVIR_SITIO=1: /assets sale de _site/ (el sitio PUBLICADO, sin los originales de uploads/) en vez del repositorio, como en producción.
+    else archivo = path.normalize(path.join(process.env.SERVIR_SITIO && u.startsWith("/assets/") ? path.join(RAIZ, "_site") : RAIZ, u));
     const raiz = u.startsWith("/__fixtures/") ? dirFixtures : RAIZ;
     if (!archivo.startsWith(raiz) || /[\\/]\.(git|claude)/.test(archivo) || !fs.existsSync(archivo) || fs.statSync(archivo).isDirectory()) {
       res.writeHead(404).end("404");
@@ -418,6 +420,11 @@ async function escenarios(p, dirFix, n, temporales) {
     await grupoBarra(p);
     return;
   }
+  if (process.env.SOLO_SITIO) {
+    // Solo el grupo 20 (panel contra el sitio publicado SIN originales; requiere un build previo y SERVIR_SITIO=1).
+    await grupoSitioSinOriginales(p);
+    return;
+  }
   if (process.env.SOLO_NOMBRES) {
     // Solo el grupo 19 (nombres de archivo con guion en la posición 28).
     await grupoNombres(p, dirFix, n);
@@ -542,7 +549,7 @@ async function escenarios(p, dirFix, n, temporales) {
   // portada: la foto 4 original (o0[3]) sigue siendo portada; se cambia a la 2.ª tarjeta
   await p.ev("(() => { const t = document.querySelector('[data-galeria-tarjeta=\"1\"]'); [...t.querySelectorAll('button')].find((x) => /Hacer portada/.test(x.textContent)).click(); })()");
   await dormir(200);
-  ok("tras mover con ▶ y arrastrar, el orden visible es el esperado y hay una sola ★", (await p.ev("[...document.querySelectorAll('[data-galeria-tarjeta] img')].map((i) => i.src.split('/').pop()).join('|')")) === esperadoOrden.map((x) => x.split("/").pop()).join("|") && (await p.ev("document.querySelectorAll('[data-galeria-tarjeta]').length && [...document.querySelectorAll('[data-galeria-tarjeta]')].filter((t) => t.textContent.includes('★ Portada')).length")) === 1, (await p.ev("[...document.querySelectorAll('[data-galeria-tarjeta] img')].map((i) => i.src.split('/').pop()).join('|')")) + ' vs ' + esperadoOrden.map((x) => x.split('/').pop()).join('|'));
+  ok("tras mover con ▶ y arrastrar, el orden visible es el esperado y hay una sola ★", (await p.ev("[...document.querySelectorAll('[data-galeria-tarjeta] img')].map((i) => i.src.split('/').pop().replace(/\\.webp$/, '')).join('|')")) === esperadoOrden.map((x) => x.split("/").pop()).join("|") && (await p.ev("document.querySelectorAll('[data-galeria-tarjeta]').length && [...document.querySelectorAll('[data-galeria-tarjeta]')].filter((t) => t.textContent.includes('★ Portada')).length")) === 1, (await p.ev("[...document.querySelectorAll('[data-galeria-tarjeta] img')].map((i) => i.src.split('/').pop()).join('|')")) + ' vs ' + esperadoOrden.map((x) => x.split('/').pop()).join('|'));
   // alt y reemplazo
   await p.escribirAlt(2, "Texto alt de prueba");
   if (DETALLE) console.log("  [debug] alt de la tarjeta 2 tras escribirlo:", await p.ev("document.querySelector('[data-galeria-tarjeta=\"2\"] img').alt"));
@@ -1139,6 +1146,7 @@ async function escenarios(p, dirFix, n, temporales) {
   ok("propiedades: NO se altera la altura de sus editores (sigue como en el PR #20)", altP.length === 2 && altP.every((a) => a !== 190), JSON.stringify(altP));
 
   await grupoNombres(p, dirFix, n);
+  if (process.env.SERVIR_SITIO) await grupoSitioSinOriginales(p); // prototipo de almacenamiento: panel contra el sitio publicado sin originales
   return;
 }
 
@@ -1310,6 +1318,64 @@ async function grupoNombres(p, dirFix, n) {
   const diagY = /CAMBIOS GUARDADOS/.test(estY) ? "" : await p.ev("(document.body.innerText.split('\\n').filter((l) => /error|obligatori|requerid|Suba|fotograf|inv[aá]lid|debe/i.test(l)).slice(0, 8)).join(' | ') + ' || ancho=' + innerWidth");
   const RE_Y = /^\/assets\/propiedades\/uploads\/proyecto-torre-norte-plazas-\d{8}-[0-9a-f]{8}\.jpg$/;
   ok("proyectos: con el título «" + TITULO_PROYECTO + "» la imagen principal y las 3 fotos de galería se suben sin error y quedan asociadas a la entrada (4 archivos)", eY.length === 0 && /GUARDADOS/.test(estY) && RE_Y.test(dY.imagenPrincipal) && dY.galeria.length === 3 && dY.galeria.slice(1).every((x) => RE_Y.test(x.archivo)) && dY.galeria.every((x) => !/--/.test(x.archivo)) && [dY.imagenPrincipal, ...dY.galeria.map((x) => x.archivo)].every((r) => repY.archivos.some((a) => a.ruta.endsWith("/" + path.basename(r)))), JSON.stringify({ antesY, eY, estY, diagY, ip: dY.imagenPrincipal, g: dY.galeria }));
+}
+
+/* ------------------------------------------------------------------ */
+/* Grupo 20 (prototipo de almacenamiento): el panel contra el sitio publicado SIN los originales de uploads/ (SOLO_SITIO=1 SERVIR_SITIO=1) */
+/* ------------------------------------------------------------------ */
+async function grupoSitioSinOriginales(p) {
+  grupo = "20 · panel con el sitio publicado sin originales";
+  const sitio = path.join(RAIZ, "_site", "assets", "propiedades");
+  const entrada = decodeURIComponent(ENTRADA);
+  const datos = JSON.parse(fs.readFileSync(path.join(RAIZ, "content", "propiedades", entrada + ".json"), "utf8"));
+  const galeria = (datos.fotografias && datos.fotografias.galeria) || [];
+  const base = (r) => path.basename(r);
+  ok("el sitio publicado NO contiene los originales de la propiedad base, pero sí una miniatura de cada una", galeria.length >= 3 && galeria.every((g) => !fs.existsSync(path.join(sitio, "uploads", base(g.archivo))) && fs.existsSync(path.join(sitio, "_miniaturas", base(g.archivo) + ".webp"))), JSON.stringify(galeria.map((g) => base(g.archivo))));
+  ok("el servidor de prueba sirve /assets desde _site (SERVIR_SITIO=1)", !!process.env.SERVIR_SITIO);
+
+  /* ---- A. Propiedad existente: miniaturas de la galería ---- */
+  const antesGal = globalThis.__pedidosOriginales || 0; // en la suite completa los grupos anteriores ya pidieron originales (fotos recién publicadas sin miniatura todavía)
+  await p.cargar();
+  await p.esperar("document.querySelectorAll('[data-galeria-tarjeta] img').length >= 3", 20000);
+  await p.ev("document.querySelector('[data-galeria-fotos]').scrollIntoView({ block: 'center' }); true");
+  await p.esperar("[...document.querySelectorAll('[data-galeria-tarjeta] img')].every((i) => i.complete)", 15000);
+  await dormir(800);
+  const A = JSON.parse(await p.ev(`JSON.stringify([...document.querySelectorAll('[data-galeria-tarjeta] img')].map((i) => ({ ruta: new URL(i.currentSrc || i.src).pathname, ok: i.complete && i.naturalWidth > 0, w: i.naturalWidth })))`));
+  ok("galería de una propiedad existente: todas las fotos usan su miniatura (_miniaturas/…webp) y se ven (no se pide ningún original)", A.length >= 3 && A.every((x) => /^\/assets\/propiedades\/_miniaturas\/.+\.webp$/.test(x.ruta) && x.ok && x.w > 0 && x.w <= 640) && (globalThis.__pedidosOriginales || 0) === antesGal, JSON.stringify({ n: A.length, malas: A.filter((x) => !(/^\/assets\/propiedades\/_miniaturas\/.+\.webp$/.test(x.ruta) && x.ok && x.w > 0 && x.w <= 640)).slice(0, 3), pedidosOriginales: (globalThis.__pedidosOriginales || 0) - antesGal }));
+
+  /* ---- B. Respaldo: si no hay miniatura, se intenta UNA vez el original y nunca se entra en bucle ---- */
+  const primera = base(galeria[0].archivo);
+  const antes = globalThis.__pedidosOriginales || 0;
+  await p.ev("(() => { const i = document.querySelector('[data-galeria-tarjeta=\"0\"] img'); i.src = '/assets/propiedades/_miniaturas/no-existe-prueba.jpg.webp'; return true; })()");
+  await dormir(2500);
+  const B = JSON.parse(await p.ev("JSON.stringify((() => { const i = document.querySelector('[data-galeria-tarjeta=\"0\"] img'); return { src: i.getAttribute('src'), marca: i.getAttribute('data-mk-original') }; })())"));
+  const pedidos = (globalThis.__pedidosOriginales || 0) - antes;
+  ok("sin miniatura: la vista previa prueba el original UNA sola vez (sin bucle) y no rompe el panel", B.marca === "1" && decodeURIComponent(B.src).endsWith("/uploads/" + primera) && pedidos === 1, JSON.stringify({ B, pedidos }));
+
+  /* ---- C. Foto de perfil del asesor (imagen-makom) ---- */
+  const slugA = await p.ev("Object.keys(window.__crudo.content['asesores']).find((k) => k.includes('loyra')).replace(/\\.json$/, '')");
+  const antesA = globalThis.__pedidosOriginales || 0;
+  // Carga completa de la página (Decap deja montado el formulario anterior si solo se cambia el hash)
+  const lc = p.cdp.una("Page.loadEventFired");
+  await p.cdp.send("Page.navigate", { url: p.base + "/admin/" });
+  await Promise.race([lc, dormir(15000)]);
+  await p.esperar("!!document.querySelector('button')", 15000);
+  await p.ev("(() => { const b = [...document.querySelectorAll('button')].find((b) => /Iniciar sesi/i.test(b.textContent)); if (b) b.click(); })()");
+  await p.esperar("!!document.querySelector('a[href*=\"collections\"], [class*=SidebarContainer]')", 15000);
+  await p.ev(`location.hash = '#/collections/asesores/entries/' + ${JSON.stringify(slugA)}`);
+  await p.esperar("!!document.querySelector('[data-imagen-vista-previa]')", 20000);
+  await p.esperar("(() => { const i = document.querySelector('[data-imagen-vista-previa]'); return !!i && i.complete; })()", 15000);
+  await dormir(800);
+  const C = JSON.parse(await p.ev("JSON.stringify((() => { const i = document.querySelector('[data-imagen-vista-previa]'); return i ? { ruta: new URL(i.currentSrc || i.src).pathname, ok: i.complete && i.naturalWidth > 0 } : null; })())"));
+  ok("asesor existente: la foto de perfil (imagen-makom) usa su miniatura y se ve; no se pide el original", !!C && /^\/assets\/propiedades\/_miniaturas\/asesor-loyra\.jpg\.webp$/.test(C.ruta) && C.ok && (globalThis.__pedidosOriginales || 0) === antesA, JSON.stringify(C));
+
+  /* ---- D. Campos de imagen NATIVOS del panel: su original se publica (vista previa con la ruta pública) ---- */
+  const alm = require("./almacenamiento-sitio");
+  const nativas = alm.rutasNativas(RAIZ);
+  const refs = [...alm.referenciasDeContenido(RAIZ, nativas)].filter((n) => fs.existsSync(path.join(RAIZ, "assets", "propiedades", "uploads", n)));
+  ok("campos nativos (imagen social, planos, póster, archivos de video): cada original existente que referencia el contenido está publicado", nativas.length >= 3 && refs.length >= 1 && refs.every((n) => fs.existsSync(path.join(sitio, "uploads", n))), JSON.stringify({ nativas, refs: refs.length }));
+  const refsSalida = [...alm.referenciasEnSalida(path.join(RAIZ, "_site"))].filter((n) => fs.existsSync(path.join(RAIZ, "assets", "propiedades", "uploads", n)));
+  ok("el sitio público: cada original que SUS páginas referencian está publicado (portadas de Perspectivas, videos)", refsSalida.length >= 3 && refsSalida.every((n) => fs.existsSync(path.join(sitio, "uploads", n))), JSON.stringify({ refsSalida: refsSalida.length }));
 }
 
 /* ------------------------------------------------------------------ */

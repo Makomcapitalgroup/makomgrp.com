@@ -4,7 +4,9 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "build": "eleventy",
+    "build": "eleventy && node scripts/verificar-tamano-sitio.js",
+    "verificar:almacenamiento": "node scripts/verificar-almacenamiento.js",
+    "verificar:tamano": "node scripts/verificar-tamano-sitio.js",
     "serve": "eleventy --serve",
     "navidad:preview": "node navidad/vista-previa.js",
     "verificar:navidad": "node scripts/verificar-navidad.js"
