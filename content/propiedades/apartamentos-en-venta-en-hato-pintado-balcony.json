@@ -1,0 +1,110 @@
+{
+  "amenidades": [
+    "piscina",
+    "gimnasio",
+    "lobby",
+    "elevadores",
+    "area-social",
+    "bbq",
+    "coworking",
+    "lounge-social",
+    "rooftop",
+    "tanque-reserva"
+  ],
+  "tituloEn": "1, 2 and 3-bedroom apartments for sale in Hato Pintado, Panama City",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": false,
+    "precision": "aproximada",
+    "nivelZoom": 15
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 155712,
+    "periodicidad": null,
+    "preciosEspecificos": [
+      {
+        "etiqueta": "2 REC 2 BAÑOS",
+        "monto": 205742
+      }
+    ]
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-f82d31e6.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-b4285eb2.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-2e309520.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-c3cef7bf.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-67b9be5c.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-13c243dd.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-6c210ada.jpg",
+        "portada": true
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-5135ec44.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-f8e7e866.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-d03b0b55.jpg",
+        "portada": false
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "habitacionesDesde": true,
+    "banosDesde": true,
+    "habitaciones": 1,
+    "banos": 1,
+    "estacionamientos": 1,
+    "metrajeTotal": 53.41,
+    "habitacionesMaximo": "",
+    "banosMaximo": ""
+  },
+  "mostrarEnHome": true,
+  "descripcion": "Apartamentos de 1, 2 y 3 recámaras, de 53 a 100 m², en una calle sin salida de Hato Pintado, a pasos del Parque Forestal.\n\nCada residencia incluye balcón y lavandería, con espacios pensados para vivir con comodidad.\n\nEl edificio ofrece piscina y solárium, gimnasio equipado, coworking con salas de reuniones, salón de eventos, barbacoa y un sky lounge con mirador.\n\nCerca de la estación 12 de Octubre del Metro, supermercado, farmacia, banco y clínica.\n\nEscríbenos para recibir la lista de precios y coordinar tu visita.",
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "distrito": "Panamá",
+    "corregimiento": "",
+    "sector": "Hato Pintado"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "1, 2 and 3-bedroom apartments, from 53 to 100 m², on a quiet dead-end street in Hato Pintado, steps from the Hato Pintado Forest Park.\n\nEvery residence includes a balcony and laundry area, with spaces designed for comfortable living.\n\nThe building offers a pool and sundeck, a fully equipped gym, a coworking space with meeting rooms, an event hall, a BBQ area and a sky lounge with a lookout.\n\nClose to the 12 de Octubre Metro station, supermarket, pharmacy, bank and clinic.\n\nWrite to us to receive the price list and schedule your visit.",
+  "operacion": "venta",
+  "ubicacionPublica": "Hato Pintado, Panamá",
+  "titulo": "Apartamentos en venta en Hato Pintado, Balcony.",
+  "fechaEntrega": "inmediata",
+  "detalles": [
+    "balcon",
+    "lavanderia"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
