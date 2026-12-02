@@ -1,0 +1,118 @@
+{
+  "amenidades": [
+    "piscina",
+    "gimnasio",
+    "lobby",
+    "elevadores",
+    "lounge-social",
+    "planta-electrica-total",
+    "area-social",
+    "coworking",
+    "rooftop"
+  ],
+  "ubicacionPublicaEn": "Calle Uruguay, near Avenida Balboa, Panama City",
+  "tituloEn": "Furnished apartments for sale near Avenida Balboa, Panama City",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": true,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "latitud": "8.978",
+    "longitud": "-79.525"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "preciosEspecificos": [
+      {
+        "etiqueta": "2 recámaras",
+        "monto": 648450
+      }
+    ],
+    "monto": 331200,
+    "fechaReferencia": "2026-12"
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261202-e035defd.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261202-650c0698.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261202-ff917206.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261202-441f27f8.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261202-2cac4758.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261202-143133cb.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261202-d1b14dc4.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261202-74c62de9.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261202-ccc83061.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261202-a11686e7.jpg",
+        "portada": true
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "banosDesde": true,
+    "habitaciones": 1,
+    "anoConstruccion": 2028,
+    "habitacionesMaximo": "",
+    "estacionamientos": 1,
+    "habitacionesDesde": true,
+    "banos": 1,
+    "metrajeInterno": 69,
+    "banosMaximo": "",
+    "metrajeTotal": 69
+  },
+  "mostrarEnHome": false,
+  "zona": "ciudad-de-panama-general",
+  "descripcion": "Torre de uso mixto en **Calle Uruguay**, cerca de Avenida Balboa, con apartamentos **amoblados** de 1 y 2 recámaras.\n\n**Desde $331,200**, desde 69 m², con mobiliario y línea blanca incluidos.\n\n**Amenidades:** rooftop con piscina infinita, jacuzzi y bar, gimnasio y wellness club, coworking y spa.\n\n**Ubicación:** Calle Uruguay, cerca de Avenida Balboa.\n\n¿Quieres conocer disponibilidad y precios actuales? \n\nContáctanos y te mostramos las opciones disponibles.",
+  "ubicacionInterna": {
+    "provincia": "Provincia",
+    "distrito": "Panamá",
+    "sector": "Calle Uruguay",
+    "direccionInterna": "Calle Uruguay (Calle 48 Este / Rogelio Alfaro), cerca de Avenida Balboa",
+    "edificioPH": "UPTOWN "
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "Mixed-use tower on **Calle Uruguay**, near Avenida Balboa, with **furnished** 1 and 2-bedroom apartments.\n\n**From $331,200**, from 69 m², with furniture and appliances included.\n\n**Amenities:** rooftop with infinity pool, jacuzzi and bar, gym and wellness club, coworking and spa.\n\n**Location:** Calle Uruguay, near Avenida Balboa.\n\nWant to know current availability and prices? \n\nContact us and we will show you the available options.",
+  "operacion": "venta",
+  "ubicacionPublica": "Calle Uruguay, cerca de Avenida Balboa, Ciudad de Panamá",
+  "titulo": "Apartamentos amoblados en venta calle Uruguay, Panamá",
+  "fechaEntrega": "inmediata",
+  "detalles": [
+    "balcon",
+    "amoblado",
+    "linea-blanca",
+    "lavanderia"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
