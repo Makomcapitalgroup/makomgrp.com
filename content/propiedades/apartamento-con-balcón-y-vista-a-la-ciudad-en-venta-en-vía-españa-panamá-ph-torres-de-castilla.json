@@ -9,7 +9,7 @@
     "estacionamientos-visitas"
   ],
   "tituloEn": "Apartment with balcony and city views for sale in Vía España, Panama City | PH Torres de Castilla",
-  "referenciaMakom": "MKW-RE-048",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
   "asesor": "loyra-flores",
   "mapa": {
     "activo": false,
@@ -92,7 +92,9 @@
   "titulo": "Apartamento con balcón y vista a la ciudad en venta en Vía España, Panamá | PH Torres de Castilla",
   "fechaEntrega": "inmediata",
   "detalles": [
-    "cocina-abierta"
+    "cocina-abierta",
+    "balcon",
+    "lavanderia"
   ],
   "seo": {
     "noIndex": false
