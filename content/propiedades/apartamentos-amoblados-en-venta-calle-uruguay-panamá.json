@@ -105,7 +105,7 @@
   "operacion": "venta",
   "ubicacionPublica": "Calle Uruguay, cerca de Avenida Balboa, Ciudad de Panamá",
   "titulo": "Apartamentos amoblados en venta calle Uruguay, Panamá",
-  "fechaEntrega": "inmediata",
+  "fechaEntrega": "futura",
   "detalles": [
     "balcon",
     "amoblado",
