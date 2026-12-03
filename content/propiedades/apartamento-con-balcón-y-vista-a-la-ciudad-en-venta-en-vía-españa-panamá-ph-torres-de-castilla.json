@@ -1,0 +1,100 @@
+{
+  "amenidades": [
+    "piscina",
+    "gimnasio",
+    "lobby",
+    "seguridad-24-7",
+    "elevadores",
+    "area-social",
+    "estacionamientos-visitas"
+  ],
+  "tituloEn": "Apartment with balcony and city views for sale in Vía España, Panama City | PH Torres de Castilla",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": false,
+    "precision": "aproximada",
+    "nivelZoom": 15
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 168000,
+    "fechaReferencia": "2026-12"
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-con-balcon-y-vis-20261203-cbe0c763.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-con-balcon-y-vis-20261203-937d8804.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-con-balcon-y-vis-20261203-8c6826fe.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-con-balcon-y-vis-20261203-209eb329.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-con-balcon-y-vis-20261203-95059889.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-con-balcon-y-vis-20261203-5dc7a7bc.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-con-balcon-y-vis-20261203-76f448a5.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-con-balcon-y-vis-20261203-5a5ea592.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamento-con-balcon-y-vis-20261203-f823e09c.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261203-40e7f044.jpg",
+        "portada": true
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "habitacionesDesde": false,
+    "banosDesde": false,
+    "habitaciones": 3,
+    "banos": 2,
+    "estacionamientos": 1,
+    "metrajeTotal": 83.5
+  },
+  "mostrarEnHome": false,
+  "zona": "via-espana",
+  "descripcion": "Apartamento en venta sobre la **Vía España**, en San Francisco, con balcón y vista a la ciudad. Incluye un **estudio** que puede convertirse en una tercera habitación.\n\n**La unidad:** sala-comedor con ventanal y salida al balcón, cocina abierta con barra y lavandería. Las recámaras cuentan con clósets empotrados y aire acondicionado tipo split. Se encuentra desocupado y se puede visitar.\n\n**El edificio:** piscina, gimnasio y salón social.\n\nSolicita información y agenda tu visita con un asesor de MAKOM.",
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "distrito": "Panamá",
+    "corregimiento": "San Francisco",
+    "sector": "San Francisco",
+    "edificioPH": "P.H. Torres de Castilla"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "Apartment for sale on **Vía España**, in San Francisco, with a balcony and city views. It includes a **study** that can become a third bedroom.\n\n**The unit:** living-dining room with a large window and access to the balcony, open kitchen with a breakfast bar, and laundry area. The bedrooms have built-in closets and split air conditioning. The unit is vacant and available for viewing.\n\n**The building:** pool, gym and social lounge.\n\nRequest information and schedule your visit with a MAKOM advisor.",
+  "operacion": "venta",
+  "ubicacionPublica": "Vía España, P.H. Torres de Castilla,",
+  "titulo": "Apartamento con balcón y vista a la ciudad en venta en Vía España, Panamá | PH Torres de Castilla",
+  "fechaEntrega": "inmediata",
+  "detalles": [
+    "cocina-abierta"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
