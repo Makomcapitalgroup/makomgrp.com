@@ -1,0 +1,118 @@
+{
+  "amenidades": [
+    "piscina",
+    "gimnasio",
+    "lobby",
+    "seguridad-24-7",
+    "elevadores",
+    "area-social",
+    "coworking",
+    "rooftop"
+  ],
+  "tituloEn": "Apartments for sale near Parque Omar, Panama City",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": true,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "latitud": "8.996",
+    "longitud": "-79.503"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 256000,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": [
+      {
+        "etiqueta": "2 recámaras ·",
+        "monto": 256000
+      },
+      {
+        "etiqueta": "3 recámaras",
+        "monto": 328600
+      }
+    ]
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261203-43656526.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-ed4b7e11.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-98c18ef8.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-cc75c2a6.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-90dfc6b2.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-ac179dd6.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-72fe9f5a.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-250e7f02.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-bccf8ef3.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-ea075d9f.jpg",
+        "portada": true
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "banosDesde": true,
+    "habitaciones": 2,
+    "anoConstruccion": 2027,
+    "habitacionesMaximo": "",
+    "estacionamientos": 1,
+    "habitacionesDesde": true,
+    "banos": 2,
+    "banosMaximo": "",
+    "metrajeTotal": 80
+  },
+  "mostrarEnHome": false,
+  "zona": "ciudad-de-panama-general",
+  "descripcion": "Apartamentos de 2 y 3 recámaras en San Francisco, cerca de Parque Omar, con pista para correr, juegos infantiles y espacios pet-friendly.\n\nModelos de 80 a 120 m² con balcón, lavandería y cocina abierta. Los de 120 m² suman cuarto y baño de empleada, y todos incluyen 1 estacionamiento.\n\nEl edificio ofrece piscina semi-olímpica climatizada, coworking, gimnasio y un rooftop con sky lounge y wellness center con sauna y cold plunge.\n\nEntrega futura, con unidades disponibles en distintos pisos y modelos.\n\nEscríbenos y te enviamos la lista de precios y la disponibilidad actualizada.",
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "distrito": "Panamá",
+    "corregimiento": "San Francisco",
+    "sector": "San Francisco",
+    "edificioPH": "PH AURORA"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "Two- and three-bedroom apartments in San Francisco, near Parque Omar, with a running track, children's play areas and pet-friendly spaces.\n\nModels from 80 to 120 m² with balcony, laundry area and open kitchen. The 120 m² units add a maid's room and bathroom, and every unit includes 1 parking space.\n\nThe building offers a heated semi-Olympic pool, coworking, gym and a rooftop with a sky lounge and wellness center with dry sauna and cold plunge.\n\nFuture delivery, with units available across several floors and models.\n\nWrite to us and we will send you the updated price list and availability.",
+  "operacion": "venta",
+  "ubicacionPublica": "Calle 73 Este y Avenida 5 Sur",
+  "titulo": "Apartamentos en venta cerca de Parque Omar, Panamá",
+  "fechaEntrega": "inmediata",
+  "detalles": [
+    "lavanderia",
+    "balcon",
+    "cocina-abierta"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
