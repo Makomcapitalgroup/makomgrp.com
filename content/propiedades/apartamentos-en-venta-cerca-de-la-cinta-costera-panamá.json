@@ -1,0 +1,118 @@
+{
+  "amenidades": [
+    "gimnasio",
+    "piscina",
+    "area-social",
+    "coworking",
+    "lounge-social",
+    "lobby",
+    "rooftop"
+  ],
+  "tituloEn": "Apartments for sale near the Cinta Costera, Panama City",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": true,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "latitud": "8.976",
+    "longitud": "-79.531"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 180000,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": [
+      {
+        "etiqueta": "1 recámara",
+        "monto": 180000
+      },
+      {
+        "etiqueta": "2 recámara",
+        "monto": 260000
+      }
+    ]
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-c05c6138.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-ca76d508.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-a8b2404a.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-ed1227e6.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-456cd3a9.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-795bd02d.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-00054ff8.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-9f93ab8a.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-8f53af14.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261203-8f4d43ed.jpg",
+        "portada": true
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "banosDesde": true,
+    "habitaciones": 1,
+    "anoConstruccion": 2028,
+    "habitacionesMaximo": "",
+    "estacionamientos": 1,
+    "habitacionesDesde": true,
+    "banos": 1,
+    "banosMaximo": "",
+    "metrajeTotal": 46.5
+  },
+  "mostrarEnHome": false,
+  "zona": "bella-vista",
+  "descripcion": "Apartamentos amoblados de 1 y 2 recámaras en Bella Vista, cerca de la Cinta Costera y del Metro, en un edificio con licencia hotelera.\n\nModelos de 46 a 71 m², listos para vivir o poner en renta, con 1 estacionamiento por apartamento.\n\nEl rooftop reúne piscina, gimnasio, yoga, sauna, cold plunge y lounges con vistas de la ciudad, y el lobby suma coworking, cafetería y conserjería 24/7.\n\nEntrega futura, con unidades en distintos pisos y modelos.\n\nEscríbenos y te enviamos la lista de precios y la disponibilidad actualizada.",
+  "ubicacionInterna": {
+    "provincia": "Provincia Panamá",
+    "distrito": "Panamá",
+    "corregimiento": "Bella Vista",
+    "sector": "Bella Vista",
+    "edificioPH": "PH SOUL"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "Furnished 1 and 2 bedroom apartments for sale in Bella Vista, near the Cinta Costera and the Metro, in a building with a hotel license.\n\nUnits from 46 to 71 m², ready to live in or rent out, each with 1 parking space.\n\nThe rooftop brings together a pool, gym, yoga, sauna, cold plunge and lounges with city views, while the lobby adds coworking, a café and 24/7 concierge.\n\nFuture delivery, with units on different floors and models.\n\nWrite to us and we will send you the price list and up-to-date availability.",
+  "operacion": "venta",
+  "ubicacionPublica": "Bella Vista, Ciudad de Panamá",
+  "titulo": "Apartamentos en venta cerca de la Cinta Costera, Panamá",
+  "fechaEntrega": "futura",
+  "detalles": [
+    "amoblado",
+    "balcon",
+    "lavanderia",
+    "cocina-abierta"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
