@@ -1215,7 +1215,7 @@ module.exports = function (eleventyConfig) {
     );
   });
 
-  // Feed /data/catalogo-crm.json para el módulo «Catálogo inmobiliario» de MAKOM CRM. Lista explícita de campos públicos, textos saneados de nombres de PH y
+  // Feed /data/catalogo-crm.json para el módulo «Catálogo inmobiliario» de MAKOM CRM. Lista explícita de campos públicos, textos copiados tal cual se publican y
   // validación final: ver scripts/lib/catalogo-crm.js (aquí solo se generan las miniaturas de 480 px, que son las mismas del listado del administrador).
   // Si la validación falla el feed sale vacío con «valido: false» (el CRM lo rechaza y conserva su último catálogo válido) y el build NO se detiene.
   eleventyConfig.addFilter("catalogoCrm", async (lista) => {
@@ -1231,7 +1231,7 @@ module.exports = function (eleventyConfig) {
           if (mini) portadas.set(p.slugArchivo, mini);
         })
     );
-    const { feed, avisos } = construirFeed(lista, { portadas, env: process.env });
+    const { feed, avisos } = construirFeed(lista, { portadas });
     avisos.forEach((a) => console.warn("[catalogo-crm] " + a));
     return feed;
   });

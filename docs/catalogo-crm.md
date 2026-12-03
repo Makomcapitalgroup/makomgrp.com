@@ -1,24 +1,18 @@
 # Feed `/data/catalogo-crm.json` (Catálogo inmobiliario de MAKOM CRM)
 
-Archivo **público** generado en cada build. Lo consume MAKOM CRM cada 10 minutos para mantener su catálogo interno. No contiene nada privado.
+Archivo **público** generado en cada build. Lo consume MAKOM CRM cada 10 minutos para mantener su catálogo interno.
 
-## Regla comercial permanente
-Ninguna propiedad muestra públicamente el nombre real del PH o proyecto. Por eso el feed:
+## Regla (2026-12-03)
+Loyra decide qué nombres de PH o proyecto pueden aparecer públicamente. El feed reproduce **fielmente lo que ya es público** en cada ficha:
 
-1. Copia solo una **lista explícita de campos** (`CAMPOS_PERMITIDOS` en `scripts/lib/catalogo-crm.js`). Nunca `ubicacionInterna`, `edificioPH`, dirección interna, descripciones, coordenadas ni contactos.
-2. **Sanea** título y ubicación pública (ES y EN): quita los nombres de PH ya identificados (los de `ubicacionInterna.edificioPH` de las fichas y, opcionalmente, los de la variable de entorno `MAKOM_NOMBRES_PROTEGIDOS`, separados por `;` o salto de línea) y cualquier «PH Nombre» / «P.H. Nombre» con mayúscula. Si el texto queda vacío usa uno neutro.
-3. **Valida** el resultado. Si algo prohibido sobrevive, el feed sale vacío con `valido: false`; el CRM lo rechaza y conserva su último catálogo válido. El build del sitio **no** se detiene.
-4. Los avisos del build solo nombran la referencia MAKOM y el campo, nunca el nombre (los registros de Actions de un repositorio público son visibles).
+1. **Lista explícita de campos** (`CAMPOS_PERMITIDOS` en `scripts/lib/catalogo-crm.js`). Nunca `ubicacionInterna` (incluidos «Edificio / PH» y la dirección interna), descripciones, coordenadas, contactos ni historial.
+2. Título y ubicación pública (ES y EN) se copian **tal cual se publican**. Si una ficha deja un nombre en su título, el catálogo del CRM lo muestra igual. Faltantes: el inglés cae al español y los vacíos usan un texto neutro.
+3. **Validación**: estructura, estados, referencias únicas, URLs coherentes con el slug, portadas dentro de `_optimizadas` y ningún campo fuera de la lista blanca. Si algo falla, el feed sale vacío con `valido: false`; el CRM lo rechaza y conserva su último catálogo válido. El build del sitio no se detiene.
 
-Excepción deliberada: `slug`, `urlEs` y `urlEn` (direcciones públicas, ya expuestas). El CRM las necesita para compartir el enlace real. Si un enlace contiene un nombre, se corrige con el campo «Enlace limpio» de la ficha; es una decisión de contenido.
+Los nombres internos del CRM **no** viajan por este archivo ni se publican por registrarse en el CRM.
 
 ## Contenido
-`schemaVersion`, `valido`, `generadoEn`, `total` y `propiedades[]` con: `referenciaMakom`, `slug`, `urlEs`, `urlEn` (codificadas para ser ASCII), `titulo`, `tituloEn`, `estado`, `operacion`, `categoriaGeneral`, `ubicacionPublica`, `ubicacionPublicaEn`, `precio {moneda, monto, periodicidad}` y `portada {archivo, ancho, alto}` (miniatura de 480 px; solo disponible y reservada).
-
-Estados incluidos: disponible, reservada, vendida, alquilada y archivada. Los borradores nunca salen. La clave estable es `referenciaMakom`.
+`schemaVersion`, `valido`, `generadoEn`, `total` y `propiedades[]` con: `referenciaMakom`, `slug`, `urlEs`, `urlEn` (codificadas, ASCII), `titulo`, `tituloEn`, `estado`, `operacion`, `categoriaGeneral`, `ubicacionPublica`, `ubicacionPublicaEn`, `precio {moneda, monto, periodicidad}` y `portada {archivo, ancho, alto}` (miniatura de 480 px; solo disponible y reservada). Estados incluidos: disponible, reservada, vendida, alquilada y archivada; los borradores nunca salen. Clave estable: `referenciaMakom`.
 
 ## Prueba
-`npm run verificar:catalogo-crm` (sin red ni build; usa nombres ficticios y comprueba también el contenido real sin imprimir nombres).
-
-## Pendiente (bloque aparte)
-Cuando se retire `ubicacionInterna.edificioPH` del repositorio, la lista de nombres protegidos dejará de salir de las fichas: pasará a la variable de entorno `MAKOM_NOMBRES_PROTEGIDOS` (secreto de Actions, nunca en el repositorio).
+`npm run verificar:catalogo-crm` (sin red ni build; nombres ficticios; comprueba también el contenido real).
