@@ -1215,6 +1215,27 @@ module.exports = function (eleventyConfig) {
     );
   });
 
+  // Feed /data/catalogo-crm.json para el módulo «Catálogo inmobiliario» de MAKOM CRM. Lista explícita de campos públicos, textos saneados de nombres de PH y
+  // validación final: ver scripts/lib/catalogo-crm.js (aquí solo se generan las miniaturas de 480 px, que son las mismas del listado del administrador).
+  // Si la validación falla el feed sale vacío con «valido: false» (el CRM lo rechaza y conserva su último catálogo válido) y el build NO se detiene.
+  eleventyConfig.addFilter("catalogoCrm", async (lista) => {
+    const { construirFeed, ESTADOS_CON_PORTADA } = require("./scripts/lib/catalogo-crm.js");
+    const portadas = new Map();
+    await Promise.all(
+      (lista || [])
+        .filter((p) => ESTADOS_CON_PORTADA.includes(p.estado))
+        .map(async (p) => {
+          const galeria = (p.fotografias && p.fotografias.galeria) || [];
+          const portada = galeria.find((f) => f.portada) || galeria[0] || null;
+          const mini = portada ? await generarVarianteOptimizada(portada.archivo, { formatos: ["webp"], anchos: [480] }) : null;
+          if (mini) portadas.set(p.slugArchivo, mini);
+        })
+    );
+    const { feed, avisos } = construirFeed(lista, { portadas, env: process.env });
+    avisos.forEach((a) => console.warn("[catalogo-crm] " + a));
+    return feed;
+  });
+
   // Milestone 14 — Etapa 3: hasta 3 proyectos destacados para el Home
   // (mostrarEnHome=true), ordenados por ordenHome ascendente (sin
   // ordenHome, al final, en el orden en que ya vienen — sin fecha que
