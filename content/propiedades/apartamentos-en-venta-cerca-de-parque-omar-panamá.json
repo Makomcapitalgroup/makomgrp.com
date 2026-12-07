@@ -22,12 +22,12 @@
   "estado": "disponible",
   "precio": {
     "moneda": "USD",
-    "monto": 256000,
+    "monto": 271360,
     "fechaReferencia": "2026-12",
     "preciosEspecificos": [
       {
         "etiqueta": "2 recámaras ·",
-        "monto": 256000
+        "monto": 271360
       },
       {
         "etiqueta": "3 recámaras",
