@@ -8,7 +8,7 @@
     "cancha-deportiva",
     "estacionamientos-visitas"
   ],
-  "tituloEn": "2 TO 3-BEDROOM APARTMENTS — FROM $155,185",
+  "tituloEn": "2 TO 3-BEDROOM APARTMENTS",
   "referenciaMakom": "MKW-RE-023",
   "mapa": {
     "activo": false,
@@ -18,33 +18,50 @@
   "estado": "disponible",
   "precio": {
     "moneda": "USD",
-    "monto": 197505
+    "monto": 203255,
+    "fechaReferencia": "2026-12"
   },
   "fotografias": {
     "galeria": [
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/captura-de-pantalla-2026-10-03-a-la-s-10.25.09 a. m..png"
+        "archivo": "/assets/propiedades/uploads/captura-de-pantalla-2026-10-03-a-la-s-10.25.09 a. m..png",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/edison-gardens-bpp_3324.jpg"
+        "archivo": "/assets/propiedades/uploads/mkw-re-023-20261207-f295be49.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/edison-gardens-bpp_3304.jpg"
+        "archivo": "/assets/propiedades/uploads/edison-gardens-bpp_3304.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/edison-gardens-bpp_3337.jpg"
+        "archivo": "/assets/propiedades/uploads/edison-gardens-bpp_3337.jpg",
+        "portada": false
       },
       {
-        "portada": true,
-        "archivo": "/assets/propiedades/uploads/edison-gardens-bpp_3301.jpg"
+        "archivo": "/assets/propiedades/uploads/mkw-re-023-20261207-8ec9b504.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/k1e9zjbu.jpeg"
+        "archivo": "/assets/propiedades/uploads/edison-gardens-bpp_3301.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-023-20261207-57ae9f8c.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-023-20261207-3c99bd50.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/k1e9zjbu.jpeg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/edison-gardens-bpp_3324.jpg",
+        "portada": true
       }
     ]
   },
@@ -61,14 +78,15 @@
   "ubicacionInterna": {
     "provincia": "Panamá",
     "distrito": "Panamá",
-    "sector": "Edison Park "
+    "sector": "Edison Park ",
+    "edificioPH": "PH EDISON GARDENS "
   },
   "tipo": "apartamento",
   "categoriaGeneral": "residencial",
-  "descripcionEn": "Residential project in the heart of the city, with direct access to Vía Ricardo J. Alfaro, Vía Transístmica, and Vía El Paical, near El Cangrejo. **2-bedroom units with a den from $197,505** (62 m²), with 3-bedroom options from 89 m², and double-height loft-style penthouses up to 221 m².\n\nThe project offers an aqua deck, roof garden, sports bar, life center, sport center with basketball and soccer courts, kids club, game lab, coworking space, and its own shopping plaza on the ground floor.\n\nLocated near Oxford School, Colegio Alemán, and Parque Metropolitano, with easy access to universities and shopping centers.\n\nAsk MAKOM about availability, floor plans, and current pricing for the size you're looking for.",
+  "descripcionEn": "Residential project in the heart of the city, with direct access to Vía Ricardo J. Alfaro, Vía Transístmica, and Vía El Paical, near El Cangrejo. **2-bedroom units with a den from $203,255** (62 m²), with 3-bedroom options from 89 m², and double-height loft-style penthouses up to 221 m².\n\nThe project offers an aqua deck, roof garden, sports bar, life center, sport center with basketball and soccer courts, kids club, game lab, coworking space, and its own shopping plaza on the ground floor.\n\nLocated near Oxford School, Colegio Alemán, and Parque Metropolitano, with easy access to universities and shopping centers.\n\nAsk MAKOM about availability, floor plans, and current pricing for the size you're looking for.",
   "operacion": "venta",
   "ubicacionPublica": "Edison Park ",
-  "titulo": "APARTAMENTOS DE 2 A 3 RECÁMARAS",
+  "titulo": "APARTAMENTOS DE 2 A 3 RECÁMARAS ",
   "fechaEntrega": "futura",
   "detalles": [
     "sala-familiar",
