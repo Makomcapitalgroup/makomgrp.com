@@ -1,0 +1,117 @@
+{
+  "amenidades": [
+    "gimnasio",
+    "cerradura-digital",
+    "elevadores",
+    "coworking",
+    "area-scooter",
+    "piscina",
+    "rooftop",
+    "pet-friendly"
+  ],
+  "ubicacionPublicaEn": "Bella Vista, Panama City",
+  "tituloEn": "Apartments for sale steps from the Cinta Costera, Panama City",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": true,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "latitud": "8.975",
+    "longitud": "-79.531"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 191717,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": [
+      {
+        "etiqueta": "1 recámara",
+        "etiquetaEn": "1 bedroom ",
+        "monto": 191717
+      },
+      {
+        "etiqueta": "2 recámaras",
+        "etiquetaEn": "2 bedrooms",
+        "monto": 249625
+      }
+    ]
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-a-paso-20261208-6305b4bb.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-a-paso-20261208-30d28abe.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-a-paso-20261208-34286dc7.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-a-paso-20261208-d0999f14.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-a-paso-20261208-4b1242ab.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-a-paso-20261208-a5cbe987.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-a-paso-20261208-a66d5e4c.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-a-paso-20261208-9309f7a6.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261208-23eb3ba7.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-a-paso-20261208-e8085b24.jpg",
+        "portada": true
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "habitacionesDesde": true,
+    "banosDesde": false,
+    "habitacionesMaximo": "",
+    "banosMaximo": "",
+    "anoConstruccion": 2029
+  },
+  "mostrarEnHome": false,
+  "zona": "bella-vista",
+  "descripcion": "Apartamentos de 1 a 3 recámaras en Bella Vista, a pasos de la Cinta Costera y en pleno eje financiero de la ciudad.\n\nPiscina tipo playa, rooftop, cocina social, cine y gimnasio, sin salir del edificio.\n\nCada apartamento tiene cocina abierta, balcón y lavandería, y los de 1 recámara suman walk-in closet.\n\nCasco Viejo a 5 minutos, Causeway a 8 y Costa del Este a 10.\n\nUn edificio sostenible, con paneles solares y registro a la certificación EDGE.\n\nEscríbenos y te enviamos precios, planos y niveles disponibles.",
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "distrito": "Panamá",
+    "sector": " Bella Vista",
+    "edificioPH": "PH AWA"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "Apartments with 1 to 3 bedrooms in Bella Vista, steps from the Cinta Costera and right in the city's financial hub.\n\nBeach-style pool, rooftop, social kitchen, cinema and gym, without leaving the building.\n\nEvery apartment has an open kitchen, balcony and laundry area, and the 1-bedroom models add a walk-in closet.\n\nCasco Viejo is 5 minutes away, the Causeway 8 and Costa del Este 10.\n\nA sustainable building, with solar panels and registered for EDGE certification.\n\nContact us and we will send you prices, floor plans and available levels.",
+  "operacion": "venta",
+  "ubicacionPublica": "Bella Vista, Ciudad de Panamá",
+  "titulo": "Apartamentos en venta a pasos de la Cinta Costera, Panamá",
+  "fechaEntrega": "futura",
+  "detalles": [
+    "lavanderia",
+    "walk-in-closet",
+    "cocina-abierta",
+    "balcon"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
