@@ -1,0 +1,124 @@
+{
+  "amenidades": [
+    "piscina",
+    "gimnasio",
+    "lobby",
+    "elevadores",
+    "concierge",
+    "lounge-social",
+    "coworking",
+    "rooftop",
+    "bbq",
+    "area-scooter"
+  ],
+  "ubicacionPublicaEn": "Amador, Panama City",
+  "tituloEn": "Apartments for sale near the Amador Causeway, Panama City",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": true,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "latitud": "8.935",
+    "longitud": "-79.545"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 208000,
+    "periodicidad": null,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": [
+      {
+        "etiqueta": "1 recámara",
+        "etiquetaEn": "1 bedroom",
+        "monto": 208012
+      },
+      {
+        "etiqueta": "2 recámaras",
+        "etiquetaEn": "2 bedrooms",
+        "monto": 317699
+      },
+      {
+        "etiqueta": "3 recámaras",
+        "etiquetaEn": "3 bedrooms",
+        "monto": 483151
+      }
+    ]
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261208-7e903286.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261208-3040b855.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261208-c969a2ab.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261208-01aee03c.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261208-b7ec1f9c.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261208-22af0fb7.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261208-12d3c3f7.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261208-bbdab1ca.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261208-a9d4e675.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-en-venta-cerca-20261208-0fbf417b.jpg",
+        "portada": true
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "habitacionesDesde": true,
+    "banosDesde": true,
+    "habitacionesMaximo": "",
+    "banosMaximo": ""
+  },
+  "mostrarEnHome": false,
+  "zona": "amador",
+  "descripcion": "Apartamentos de 1, 2 y 3 recámaras en venta en **Amador**, junto al Causeway, en una zona de vistas al skyline de la ciudad y al Océano Pacífico.  con modelos de 51 a 122 m², balcón y lavandería.\n\n**Amenidades destacadas:** piscina infinita, spa frío y caliente, rooftop con observatorio, cancha de pádel y más de 5,000 m² de áreas verdes.\n\n**Ubicación:** a 5 minutos del Biomuseo y a 7 del Casco Viejo, con caminerías de conexión al Causeway Amador.\n\n¿Quieres conocer disponibilidad y precios actuales? Contáctanos y te mostramos las opciones disponibles.",
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "distrito": "Panamá",
+    "sector": "Amador",
+    "edificioPH": "PH Passage"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "One, two and three-bedroom apartments for sale in **Amador**, next to the Causeway, in an area with views of the city skyline and the Pacific Ocean. **From $208,012**, with models from 51 to 122 m², balcony and laundry area.\n\n**Featured amenities:** infinity pool, hot and cold spa, rooftop with observatory, padel court and more than 5,000 m² of green areas.\n\n**Location:** 5 minutes from the Biomuseo and 7 from Casco Viejo, with walkways connecting to the Amador Causeway.\n\nWant to know current availability and prices? Contact us and we will show you the available options.",
+  "operacion": "venta",
+  "ubicacionPublica": "Amador, Ciudad de Panamá",
+  "titulo": " Apartamentos en venta cerca del Causeway de Amador, Panamá",
+  "fechaEntrega": "futura",
+  "detalles": [
+    "lavanderia",
+    "walk-in-closet",
+    "cocina-abierta",
+    "jardin"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
