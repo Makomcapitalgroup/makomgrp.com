@@ -16,3 +16,12 @@ Los nombres internos del CRM **no** viajan por este archivo ni se publican por r
 
 ## Prueba
 `npm run verificar:catalogo-crm` (sin red ni build; nombres ficticios; comprueba también el contenido real).
+
+## Feed V2 `/data/catalogo-crm-v2.json` (2026-12-10)
+Segundo endpoint, **independiente**, para Comparativas Inmobiliarias de MAKOM CRM. El V1 (`/data/catalogo-crm.json`) **no cambia** (el consumidor actual lo valida con lista blanca estricta y rechaza cualquier campo nuevo). `schemaVersion: 2`; cada ítem trae exactamente los campos del V1 más tres bloques opcionales:
+- `caracteristicas`: `tipo`, `recamaras`/`banos` (`{min, max, desde}`; baños en múltiplos de 0,5), `estacionamientos`, `superficie {totalM2, interiorM2}`, `anoConstruccion`, `piso`, `entrega {condicion}`, `amenidades` y `detalles` (valor + etiqueta ES/EN).
+- `precioDetalle`: `fechaReferencia` (AAAA-MM) y `modelos [{etiqueta, etiquetaEn, monto, desde}]`.
+- `fotos`: `portada.variantes` (800 y 1200 px) y hasta 5 de `galeria` (600 y 1200 px), WebP, con ancho, alto y ruta de `_optimizadas`.
+Reglas: lista blanca explícita en cada nivel (`CAMPOS_V2`, `scripts/lib/catalogo-crm-v2.js`); dato ausente = `null` (nunca 0); no se deduce nada de textos ambiguos; valores fuera de rango se descartan y se avisan en el build; nunca `ubicacionInterna`, descripciones, coordenadas, asesor, planos, vídeo ni SEO. Las fotos reutilizan **exactamente** las variantes que el build ya genera para cada ficha (no se crean imágenes nuevas: `_site` crece solo lo que pesa el feed, ~141 KB). Si la validación falla, el feed sale vacío con `valido: false`.
+
+Pruebas: `npm run verificar:catalogo-crm-v2` (sin red ni build). Informe de cobertura e inconsistencias del contenido real (solo lectura): `node scripts/informe-catalogo-v2.js`.
