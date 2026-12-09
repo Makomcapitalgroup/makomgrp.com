@@ -8,6 +8,7 @@
     "verificar:almacenamiento": "node scripts/verificar-almacenamiento.js",
     "verificar:tamano": "node scripts/verificar-tamano-sitio.js",
     "verificar:catalogo-crm": "node scripts/verificar-catalogo-crm.js",
+    "verificar:catalogo-crm-v2": "node scripts/verificar-catalogo-crm-v2.js",
     "serve": "eleventy --serve",
     "navidad:preview": "node navidad/vista-previa.js",
     "verificar:navidad": "node scripts/verificar-navidad.js"

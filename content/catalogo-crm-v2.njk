@@ -1,0 +1,5 @@
+---
+permalink: "/data/catalogo-crm-v2.json"
+eleventyExcludeFromCollections: true
+---
+{{ collections.propiedades | catalogoCrmV2 | dump | safe }}
