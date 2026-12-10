@@ -2,7 +2,7 @@
 "use strict";
 
 /**
- * Capturas de la variante B (Holiday Drones) con el saludo y el símbolo ya formados, y de A (V3 sin drones) en el
+ * Capturas de la variante B (Holiday Drones): composición a medio construir (6 s) y completa (11 s), y de A (V3 sin drones) en el
  * mismo instante, para la revisión visual.
  *
  *   node scripts/capturar-drones.js [--salida navidad/drones/capturas] [--b 8097] [--a 8095]
@@ -60,7 +60,7 @@ async function principal() {
   try {
     for (const caso of CASOS) {
       console.log(`▸ ${caso.id}`);
-      // B: espera a que empiece la secuencia automática y captura el saludo (7,4 s) y el símbolo (13,6 s) ya formados
+      // B: espera a que empiece la secuencia automática y captura la composición a medio construir (6 s) y completa (11 s)
       await abrir(cdp, B + caso.ruta, caso.vp);
       const lim = Date.now() + 14000;
       let t0 = null;
@@ -76,7 +76,7 @@ async function principal() {
       const c = await caja();
       const margen = 14;
       const clip = { x: Math.max(0, c.x - margen), y: Math.max(0, c.y - margen), width: c.w + margen * 2, height: c.h + margen * 2, scale: caso.zoom };
-      for (const [nombre, seg] of [["saludo", 7.4], ["simbolo", 13.6]]) {
+      for (const [nombre, seg] of [["construccion", 6.0], ["completa", 11.0]]) {
         await dormir(Math.max(0, t0 + seg * 1000 - Date.now()));
         await foto(cdp, path.join(SALIDA, `B-${caso.id}-${nombre}-pagina.png`), null);
         await foto(cdp, path.join(SALIDA, `B-${caso.id}-${nombre}-zoom.png`), clip);

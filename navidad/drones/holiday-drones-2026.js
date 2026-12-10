@@ -1,27 +1,31 @@
 /*!
- * MAKOM CAPITAL GROUP — Modo Navidad Premium 2026 · variante experimental «MAKOM Holiday Drones»
+ * MAKOM CAPITAL GROUP — Modo Navidad Premium 2026 · variante «MAKOM Holiday Drones»
  *
  * Una pequeña formación de drones luminosos, vista a lo lejos sobre el cielo nocturno del hero de la página
- * principal (ES/EN), que dibuja un saludo con puntos de luz individuales y lo cierra con el símbolo de MAKOM:
- *    ES · «¡Felices Fiestas!»      EN · «Season’s Greetings!»      →  símbolo oficial (cuatro esquinas abiertas)
+ * principal (ES/EN). Reproduce la estructura del logotipo horizontal de MAKOM, sustituyendo «MAKOM CAPITAL GROUP»
+ * por el saludo:
  *
- *  - Módulo independiente y opcional (desactivado por defecto): solo lo carga la vista previa B, o el build
- *    cuando navidad/drones/drones.config.json tiene "drones": true (o NAVIDAD_DRONES=1) y el Modo Navidad no es
- *    «off». Solo se inyecta en las dos páginas principales. No toca la nieve, los destellos ni la acumulación.
- *  - Secuencia de ~17,5 s que se reproduce UNA sola vez: luces tenues → movimientos cortos y suaves hacia sus
- *    posiciones → saludo formado y quieto → las letras se apagan y parte de sus drones viaja (trayectorias cortas,
- *    asignación de coste mínimo, sin cruces) hasta formar el símbolo → símbolo quieto ≈ 3 s → desvanecimiento
- *    gradual. Sin bucle, sin reinicio por scroll; al terminar retira su lienzo y todos sus listeners.
+ *      [símbolo]   FELICES            (EN: SEASON’S)
+ *                  FIESTAS            (EN: GREETINGS)
+ *
+ *  - Se construye de izquierda a derecha como una única formación: primero se forma el símbolo y, mientras
+ *    permanece visible, los drones siguen formando las dos líneas de texto hacia la derecha. Al terminar, toda la
+ *    composición permanece visible a la vez unos segundos y se desvanece gradualmente. Una sola vez, sin bucle ni
+ *    reinicio por scroll; al terminar retira su lienzo y sus listeners.
  *  - El símbolo usa la geometría exacta de assets/logos/makom-capital-group-symbol-negativo.svg (cuatro polilíneas,
  *    trazo 12,88, la esquina superior izquierda en terracota #B5472A): cada dron es un punto de las filas que
- *    rellenan el trazo; no hay líneas sólidas ni un cuadrado cerrado.
- *  - Las letras son puntos individuales (no hay texto sólido ni filtros de brillo): trazos finos muestreados a
- *    paso fijo a partir de una tipografía de línea propia.
+ *    rellenan el trazo; no hay líneas sólidas ni un cuadrado cerrado. El bloque de texto tiene la altura del símbolo
+ *    (línea superior alineada con su borde superior y línea inferior con el inferior) y la separación del logotipo.
+ *  - Módulo independiente y opcional: solo lo carga la vista previa B, o el build cuando
+ *    navidad/drones/drones.config.json tiene "drones": true (o NAVIDAD_DRONES=1) y el Modo Navidad no es «off».
+ *    Solo se inyecta en las dos páginas principales. No toca la nieve, los destellos ni la acumulación.
+ *  - Las letras son puntos individuales (no hay texto sólido ni filtros de brillo): trazos finos muestreados a paso
+ *    fijo a partir de una tipografía de línea propia (mayúsculas).
  *  - Anclado al hero: un único <canvas> absoluto en las coordenadas del documento, del tamaño del hueco de cielo
  *    libre; se desplaza y desaparece con el hero. Pointer-events: none, aria-hidden, sin cambiar el layout.
  *  - El hueco se calcula con la geometría real: a la derecha de la punta de la torre (proyectada desde la
  *    fotografía), bajo la cabecera/logo, por encima del skyline y sin tocar ningún contenido del hero (24 px de
- *    aire). Si no cabe con un tamaño legible, no se dibuja nada (es lo que ocurre en la mayoría de móviles).
+ *    aire). Si la composición no cabe con un tamaño legible, no se dibuja nada.
  *  - prefers-reduced-motion: reduce → nada. Pestaña oculta o hero fuera de la vista → el tiempo no avanza.
  *
  * API de revisión (consola, sin controles en la web): MakomHolidayDrones.replay() · .geometria() · .estado()
@@ -36,27 +40,32 @@
   var CFG = {
     zIndex: 48, // bajo la acumulación (49), la nieve que cae (50) y la cabecera/menús (≥ 90)
     retardoInicioMs: 1000, // desde que el hero está cargado
-    pasoPuntos: 1.85, // unidades de la tipografía entre dos drones consecutivos
-    escalaMax: 2.15, // px por unidad: la formación se mantiene pequeña y distante
-    escalaMin: 1.75, // por debajo, los puntos quedan a menos de ~3,2 px y las letras dejan de leerse
+    pasoPuntos: 2.0, // unidades de la tipografía entre dos drones consecutivos (= 4 px a escala máxima)
+    pasoSimbolo: 1.98875, // ídem para el símbolo: 3,98 px a escala máxima, el mismo paso que el show aprobado (128 drones)
+    escalaMax: 2.0, // px por unidad: la formación se mantiene pequeña y distante
+    escalaMin: 1.28, // por debajo, los puntos quedan a menos de 2,6 px y las letras dejan de leerse
     aire: 24, // px de separación respecto a cualquier contenido del hero
     margenCabecera: 16,
     // Cielo libre en coordenadas de la fotografía (1535 × 1024): a la derecha de la punta de la torre
     // (527, 180) y por encima del skyline (≈ y 420).
     cielo: { x0: 640, y0: 50, x1: 1535, y1: 380 },
-    // Toda la coreografía se acerca a la torre (mismo desplazamiento para saludo, transición y símbolo, misma altura):
-    // hasta 50 px a la izquierda, sin que el borde izquierdo de la formación quede a menos de 72 px de la punta/antena.
+    // Toda la coreografía se acerca a la torre (misma altura): hasta 50 px a la izquierda, sin que el borde
+    // izquierdo de la formación quede a menos de 72 px de la punta/antena.
     torre: { x: 527, y: 180 },
     desplazar: 50,
     separaTorre: 72,
+    // Estructura del logotipo horizontal: el bloque de texto (cap 16 + interlínea 22,5 = 38,5 unidades) tiene la
+    // altura del símbolo; la separación símbolo–texto es el 26 % del lado del símbolo (28 % en el logotipo).
+    logo: { interlinea: 22.5, separacion: 0.26, margenPx: 3 },
     fps: 40,
     dprMax: 2,
-    // Línea de tiempo (s)
-    // saludo formado hacia los 5,8 s → letras que no viajan se apagan (8,9–11,0 s) y el resto viaja casi a la vez
-    // (9,0–12,0 s, mismo tempo para que las trayectorias no se crucen) → símbolo quieto ≥ 3 s → salida hasta ≈ 17,5 s
-    t: { aparecerMax: 1.6, mover0: [2.2, 3.6], moverDur: [1.5, 2.2], apaga0: [8.9, 9.5], apagaDur: [1.0, 1.5], trans0: [9.0, 9.4], transDur: [2.3, 2.4], salir0: [15.2, 16.0], salirDur: [1.1, 1.5] },
-    alfa: { tenue: [0.2, 0.34], formado: [0.88, 1], travesia: 0.42 },
-    simbolo: { ladoMax: 80, ladoMin: 56, porEscala: 38 } // lado del símbolo (px): pequeño y distante
+    // Línea de tiempo (s): el símbolo se forma primero (0,1–4,8 s) y el texto avanza hacia la derecha (2,0–8,9 s);
+    // toda la composición queda formada y quieta ≥ 3,7 s; salida gradual hasta ≈ 15,1 s.
+    t: { simbolo: { entra0: 0.1, span: 0.7, ruido: 0.3 }, texto: { entra0: 2.0, span: 2.9, ruido: 0.35 }, espera: [1.2, 1.6], moverDur: [1.5, 2.1], salir0: [12.6, 13.4], salirDur: [1.2, 1.7] },
+    alfa: { tenue: [0.2, 0.34], formado: [0.88, 1] },
+    // Solo español: letras algo más anchas (las estrechas F, E y L ganan un 20 %) y un 28 % más de espacio entre
+    // caracteres. La versión inglesa usa la tipografía base sin cambios.
+    es: { ancho: { F: 1.2, E: 1.2, L: 1.2, T: 1.1, C: 1.1, S: 1.1, A: 1.06 }, espaciado: 1.28 }
   };
 
   // Símbolo oficial de MAKOM: copia literal de assets/logos/makom-capital-group-symbol-negativo.svg
@@ -76,6 +85,7 @@
   var CONTENIDO = ['.hero__eyebrow-rule', '.hero__tagline', '.hero__headline', '.hero__subheadline', '.hero__actions', '.hero__search', '.hero__scroll-indicator'];
   var mqMovimiento = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var mapaLetras = null;
+  var mapaLetrasEs = null;
   var sesion = null; // reproducción en curso
 
   /* ---------- utilidades ---------- */
@@ -140,37 +150,60 @@
     return out;
   }
 
-  function letras() {
+  function letras(es) {
+    if (es) return letrasEs();
     if (mapaLetras) return mapaLetras;
     mapaLetras = {
-      F: { av: 11.5, tr: [[[0, 0], [0, 16]], [[0, 16], [9, 16]], [[0, 9], [7, 9]]] },
-      e: { av: 10, tr: [[[0, 5], [8, 5]].concat(arco(4, 5, 4, 5, 0, 315).slice(1))] },
-      l: { av: 4, tr: [[[1, 0], [1, 16]]] },
-      i: { av: 4, tr: [[[1, 0], [1, 10]]], pt: [[1, 14.2]] },
-      c: { av: 9.5, tr: [arco(4, 5, 4, 5, 40, 320)] },
-      s: {
-        av: 9.5,
-        tr: [curva([[7.2, 8.6], [5.6, 10], [3.6, 10.1], [1.6, 9.2], [1, 7.5], [2.2, 5.9], [4, 5.1], [5.9, 4.2], [6.9, 2.8], [6.3, 1], [4.3, 0], [2.2, 0.1], [0.7, 1.4]])]
-      },
-      t: { av: 8.5, tr: [curva([[3, 14], [3, 3], [3.5, 1], [5, 0], [7, 1.1]]), [[0.5, 10], [6.8, 10]]] },
-      a: { av: 10, tr: [arco(4, 5, 4, 5, 0, 360), [[8, 10], [8, 0]]] },
-      o: { av: 10, tr: [arco(4, 5, 4, 5, 0, 360)] },
-      n: { av: 9, tr: [[[0, 0], [0, 10]], curva([[0, 6.5], [1.5, 9.2], [3.7, 10], [6, 9.2], [7, 6.8], [7, 0]])] },
-      r: { av: 6.5, tr: [[[0, 0], [0, 10]], curva([[0, 6.2], [1.4, 9], [3.4, 10], [5, 9.8]])] },
-      g: { av: 10, tr: [arco(4, 5, 4, 5, 0, 360), curva([[8, 10], [8, -2.5], [7, -5], [4.6, -6], [2, -5.2], [0.8, -3.8]])] },
+      A: { av: 11.4, tr: [[[0, 0], [4.6, 16], [9.2, 0]], [[1.7, 5.4], [7.5, 5.4]]] },
+      C: { av: 11, tr: [arco(5, 8, 4.8, 8, 38, 322)] },
+      E: { av: 8.7, tr: [[[0, 0], [0, 16]], [[0, 16], [6.5, 16]], [[0, 8.3], [5.6, 8.3]], [[0, 0], [6.5, 0]]] },
+      F: { av: 8.7, tr: [[[0, 0], [0, 16]], [[0, 16], [6.5, 16]], [[0, 8.5], [5.5, 8.5]]] },
+      G: { av: 11.8, tr: [arco(5, 8, 5, 8, 40, 330).concat([[9.6, 7.7], [5.6, 7.7]])] },
+      I: { av: 4, tr: [[[1, 0], [1, 16]]] },
+      L: { av: 8.4, tr: [[[0, 16], [0, 0]], [[0, 0], [6.2, 0]]] },
+      N: { av: 10.6, tr: [[[0, 0], [0, 16], [8.4, 0], [8.4, 16]]] },
+      O: { av: 12.6, tr: [arco(5.2, 8, 5.2, 8, 0, 360)] },
+      R: { av: 10.2, tr: [[[0, 0], [0, 16]], [[0, 16], [4.6, 16]].concat(arco(4.6, 12.1, 3.9, 3.9, 90, -90).slice(1)).concat([[0, 8.2]]), [[3.6, 8.2], [8, 0]]] },
       S: {
-        av: 11,
+        av: 10.4,
         tr: [curva([[8.2, 13.2], [6.6, 15.4], [4.4, 16], [2.2, 15.4], [1, 13.4], [1.9, 11], [4.6, 9.2], [7.2, 7.4], [8.2, 5], [7.2, 2.2], [4.8, 0.5], [2.2, 0.6], [0.5, 2.6]])]
       },
-      G: { av: 12, tr: [arco(5, 8, 5, 8, 40, 330).concat([[9.6, 7.7], [5.6, 7.7]])] },
+      T: { av: 10.2, tr: [[[0, 16], [8, 16]], [[4, 16], [4, 0]]] },
       '’': { av: 3.5, tr: [[[1.3, 16], [0.3, 12.2]]] },
-      // Signos de exclamación: trazo + punto separado, con aire a ambos lados
-      // (el «¡» baja por debajo de la línea base, como en la tipografía, para no confundirse con una «i»)
-      '¡': { av: 4.2, tr: [[[0, 10.6], [0, -3.4]]], pt: [[0, 15.4]] },
-      '!': { av: 3.6, tr: [[[1.6, 16], [1.6, 5.4]]], pt: [[1.6, 0.8]] },
       ' ': { av: 5.5, tr: [] }
     };
     return mapaLetras;
+  }
+
+  // Variante española: mismas formas con las proporciones horizontales de CFG.es y el espacio entre caracteres ampliado.
+  function letrasEs() {
+    if (mapaLetrasEs) return mapaLetrasEs;
+    var base = letras(false);
+    mapaLetrasEs = {};
+    Object.keys(base).forEach(function (k) {
+      var g = base[k];
+      var f = CFG.es.ancho[k] || 1;
+      var xmax = 0;
+      g.tr.forEach(function (t) {
+        t.forEach(function (q) {
+          if (q[0] > xmax) xmax = q[0];
+        });
+      });
+      (g.pt || []).forEach(function (q) {
+        if (q[0] > xmax) xmax = q[0];
+      });
+      var esc = function (q) {
+        return [q[0] * f, q[1]];
+      };
+      mapaLetrasEs[k] = {
+        av: k === ' ' ? g.av * CFG.es.espaciado : xmax * f + (g.av - xmax) * CFG.es.espaciado,
+        tr: g.tr.map(function (t) {
+          return t.map(esc);
+        }),
+        pt: g.pt ? g.pt.map(esc) : undefined
+      };
+    });
+    return mapaLetrasEs;
   }
 
   // Muestrea una polilínea a paso fijo (incluye los dos extremos).
@@ -195,14 +228,15 @@
     return out;
   }
 
-  // Dispone las líneas de texto y devuelve los puntos (unidades, y hacia arriba) y su caja.
-  function componer(lineas) {
-    var L = letras();
+  // Dispone las líneas de texto (alineadas a la izquierda, como en el logotipo) y devuelve los puntos (unidades, y hacia
+  // arriba) y su caja.
+  function componer(lineas, es) {
+    var L = letras(es);
     var puntos = [];
     var anchos = [];
     var ymin = 1e9;
     var ymax = -1e9;
-    var interlinea = 25;
+    var interlinea = CFG.logo.interlinea;
     for (var li = 0; li < lineas.length; li++) {
       var texto = lineas[li];
       var x = 0;
@@ -240,7 +274,7 @@
     var ancho = Math.max.apply(null, anchos);
     var todos = [];
     for (var l2 = 0; l2 < puntos.length; l2++) {
-      var desp = (ancho - anchos[l2]) / 2; // líneas centradas entre sí
+      var desp = 0; // líneas alineadas a la izquierda
       for (var k = 0; k < puntos[l2].length; k++) {
         var px = puntos[l2][k][0] + desp;
         var py = puntos[l2][k][1] + puntos[l2].base;
@@ -253,9 +287,7 @@
   }
 
   function textoDe(en) {
-    return en
-      ? { una: ['Season’s Greetings!'], dos: ['Season’s', 'Greetings!'] }
-      : { una: ['¡Felices Fiestas!'], dos: ['¡Felices', 'Fiestas!'] };
+    return en ? ['SEASON’S', 'GREETINGS'] : ['FELICES', 'FIESTAS'];
   }
 
   /* ---------- símbolo de MAKOM: puntos de luz sobre la geometría oficial ---------- */
@@ -301,67 +333,6 @@
   }
   function paso(pasoPx, k) {
     return pasoPx / k;
-  }
-
-  // Asignación de coste mínimo (húngaro, filas ≤ columnas): devuelve la columna de cada fila.
-  function asignar(coste, nf, nc) {
-    var INF = 1e18;
-    var u = [];
-    var v = [];
-    var p = [];
-    var via = [];
-    var i;
-    var j;
-    for (i = 0; i <= nf; i++) u.push(0);
-    for (j = 0; j <= nc; j++) {
-      v.push(0);
-      p.push(0);
-      via.push(0);
-    }
-    for (i = 1; i <= nf; i++) {
-      p[0] = i;
-      var j0 = 0;
-      var minv = [];
-      var usado = [];
-      for (j = 0; j <= nc; j++) {
-        minv.push(INF);
-        usado.push(false);
-      }
-      do {
-        usado[j0] = true;
-        var i0 = p[j0];
-        var delta = INF;
-        var j1 = 0;
-        for (j = 1; j <= nc; j++) {
-          if (usado[j]) continue;
-          var cur = coste[i0 - 1][j - 1] - u[i0] - v[j];
-          if (cur < minv[j]) {
-            minv[j] = cur;
-            via[j] = j0;
-          }
-          if (minv[j] < delta) {
-            delta = minv[j];
-            j1 = j;
-          }
-        }
-        for (j = 0; j <= nc; j++) {
-          if (usado[j]) {
-            u[p[j]] += delta;
-            v[j] -= delta;
-          } else minv[j] -= delta;
-        }
-        j0 = j1;
-      } while (p[j0] !== 0);
-      do {
-        var jp = via[j0];
-        p[j0] = p[jp];
-        j0 = jp;
-      } while (j0);
-    }
-    var res = [];
-    for (i = 0; i < nf; i++) res.push(-1);
-    for (j = 1; j <= nc; j++) if (p[j]) res[p[j] - 1] = j - 1;
-    return res;
   }
 
   /* ---------- geometría: hueco de cielo libre del hero (coordenadas del documento) ---------- */
@@ -421,22 +392,20 @@
     return { l: F.l, t: F.t, w: F.r - F.l, h: F.b - F.t, hero: H, tipX: ox + CFG.torre.x * k };
   }
 
-  // Elige la disposición (una o dos líneas) que da la formación más grande y legible dentro del hueco.
+  // Dimensiona la composición horizontal (símbolo + dos líneas) para que quepa en el hueco con el mayor tamaño legible.
+  // lado = alto del símbolo = alto del bloque de texto (+ el margen del radio de dron de la fila exterior).
   function ajustar(hueco, en) {
-    var tx = textoDe(en);
-    var opciones = [componer(tx.una), componer(tx.dos)];
-    var mejor = null;
-    for (var i = 0; i < opciones.length; i++) {
-      var o = opciones[i];
-      var esc = Math.min(CFG.escalaMax, (hueco.w * 0.94) / o.w, (hueco.h * 0.92) / o.h);
-      if (!mejor || esc > mejor.escala * 1.12) mejor = { comp: o, escala: esc, lineas: i + 1, texto: i ? tx.dos : tx.una };
-    }
-    if (!mejor || mejor.escala < CFG.escalaMin) return null;
-    // El símbolo se forma en el centro de la misma zona, pequeño y distante; si no cabe con un tamaño legible, no hay coreografía
-    var S2 = CFG.simbolo;
-    mejor.lado = Math.min(S2.ladoMax, mejor.escala * S2.porEscala, hueco.h * 0.9, hueco.w * 0.9);
-    if (mejor.lado < S2.ladoMin) return null;
-    return mejor;
+    var L = CFG.logo;
+    var texto = textoDe(en);
+    var comp = componer(texto, !en);
+    var hu = 16 + L.interlinea; // alto del bloque de texto (unidades)
+    var unidades = hu * (1 + L.separacion) + comp.w; // ancho de la composición (unidades), sin el margen fijo
+    var fijo = L.margenPx * (1 + L.separacion);
+    var esc = Math.min(CFG.escalaMax, (hueco.w * 0.94 - fijo) / unidades, (hueco.h * 0.92 - L.margenPx) / hu);
+    if (esc < CFG.escalaMin) return null;
+    var lado = hu * esc + L.margenPx;
+    var sep = L.separacion * lado;
+    return { comp: comp, escala: esc, lineas: 2, texto: texto, lado: lado, sep: sep, ancho: lado + sep + comp.w * esc, alto: lado };
   }
 
   /* ---------- reproducción ---------- */
@@ -480,9 +449,6 @@
       ctx: null,
       sprite: spriteLuz(dpr, false),
       spriteT: spriteLuz(dpr, true),
-      sim: [],
-      nSaludo: 0,
-      mapeado: false,
       dpr: dpr,
       t: 0,
       duracion: 0,
@@ -495,19 +461,30 @@
       semilla: semilla
     };
 
-    // Un dron por punto de la letra
+    // Un dron por punto: primero los del símbolo (izquierda) y después los de las dos líneas de texto
     var T = CFG.t;
+    var sim = simboloPuntos(ajuste.lado / (2 * SIMBOLO.mitad), CFG.pasoSimbolo * ajuste.escala);
     var pts = ajuste.comp.pts;
-    for (var i = 0; i < pts.length; i++) {
+    S.nSimbolo = sim.length;
+    S.nTexto = pts.length;
+    for (var i = 0; i < sim.length + pts.length; i++) {
+      var esSim = i < sim.length;
+      var p = esSim ? sim[i] : pts[i - sim.length];
+      // Posición normalizada de izquierda a derecha dentro de su grupo: ordena la construcción de la composición
+      var pos = esSim ? (p.u + SIMBOLO.mitad) / (2 * SIMBOLO.mitad) : p[0] / ajuste.comp.w;
+      var G = esSim ? T.simbolo : T.texto;
+      var entra = G.entra0 + pos * G.span + rnd() * G.ruido;
       var d = {
-        ux: pts[i][0],
-        uy: ajuste.comp.ymax - pts[i][1], // unidades, y hacia abajo desde la parte alta
+        grupo: esSim ? 0 : 1,
+        ux: esSim ? p.u : p[0],
+        uy: esSim ? p.v : ajuste.comp.ymax - p[1], // símbolo: unidades del SVG · texto: unidades, y hacia abajo desde la parte alta
+        col: esSim ? p.c : 0,
         ang: rnd() * Math.PI * 2,
         dist: 26 + rnd() * 40,
         curv: (rnd() - 0.5) * 12,
         fase: rnd() * Math.PI * 2,
-        entra: rnd() * T.aparecerMax,
-        mueve: entre(rnd, T.mover0[0], T.mover0[1]),
+        entra: entra,
+        mueve: entra + entre(rnd, T.espera[0], T.espera[1]),
         dur: entre(rnd, T.moverDur[0], T.moverDur[1]),
         sale: entre(rnd, T.salir0[0], T.salir0[1]),
         salDur: entre(rnd, T.salirDur[0], T.salirDur[1]),
@@ -518,19 +495,15 @@
         ty: 0,
         sx: 0,
         sy: 0,
-        q: -1, // punto del símbolo que le toca (-1: se apaga con las letras)
-        col: 0,
-        solo: false,
         x: 0,
         y: 0,
         a: 0,
         cc: 0
       };
       S.drones.push(d);
+      var fin = d.sale + d.salDur;
+      if (fin > S.duracion) S.duracion = fin;
     }
-    S.nSaludo = S.drones.length;
-    // Puntos del símbolo, con el mismo paso entre drones que las letras
-    S.sim = simboloPuntos(ajuste.lado / (2 * SIMBOLO.mitad), CFG.pasoPuntos * ajuste.escala);
 
     // Lienzo anclado al documento (hueco del hero)
     var cv = document.createElement('canvas');
@@ -557,14 +530,13 @@
   // Coloca el lienzo sobre el hueco y calcula posiciones finales y de partida (px del lienzo).
   function posicionar(S) {
     var hz = S.hueco;
-    var esc = S.ajuste.escala;
+    var aj = S.ajuste;
+    var esc = aj.escala;
     var cw = Math.round(hz.w);
     var ch = Math.round(hz.h);
-    // Formación centrada en horizontal y algo por encima del centro vertical del hueco
-    var fw = S.ajuste.comp.w * esc;
-    var fh = S.ajuste.comp.h * esc;
-    var x0 = (cw - fw) / 2;
-    var y0 = (ch - fh) * 0.38;
+    // Composición centrada en horizontal y algo por encima del centro vertical del hueco
+    var x0 = (cw - aj.ancho) / 2;
+    var y0 = (ch - aj.alto) * 0.38;
     // Desplazamiento hacia la torre según el espacio real: nunca más de 50 px, con la formación a ≥ 72 px de la punta
     // y el lienzo a ≥ 40 px de ella y dentro del hero; si no hay margen (tableta, móvil) no se mueve.
     var desp = 0;
@@ -582,106 +554,29 @@
     S.canvas.height = Math.round(ch * S.dpr);
     S.w = cw;
     S.h = ch;
-    S.radio = acota(esc * 0.5, 0.9, 1.5);
+    // El radio del dron sigue al paso entre drones (4 px a escala máxima): misma luminosidad que el show aprobado
+    S.radio = acota(CFG.pasoPuntos * esc * 0.27, 0.9, 1.5);
+    // Símbolo a la izquierda; texto a su derecha con la altura del símbolo (línea superior con su borde superior)
+    var ks = aj.lado / (2 * SIMBOLO.mitad);
+    var csx = x0 + aj.lado / 2;
+    var csy = y0 + aj.lado / 2;
+    var tx0 = x0 + aj.lado + aj.sep;
+    var ty0 = y0 + (aj.lado - aj.comp.h * esc) / 2;
     var r = prng(S.semilla ^ 0x51ed270b);
     var m = S.radio * 4;
-    for (var i = 0; i < S.nSaludo; i++) {
+    for (var i = 0; i < S.drones.length; i++) {
       var d = S.drones[i];
-      d.tx = x0 + d.ux * esc;
-      d.ty = y0 + d.uy * esc;
+      if (d.grupo === 0) {
+        d.tx = csx + d.ux * ks;
+        d.ty = csy + d.uy * ks;
+      } else {
+        d.tx = tx0 + d.ux * esc;
+        d.ty = ty0 + d.uy * esc;
+      }
       var dist = d.dist * (esc / 2.2);
       d.sx = acota(d.tx + Math.cos(d.ang) * dist, m, cw - m);
       d.sy = acota(d.ty + Math.sin(d.ang) * dist * 0.8, m, ch - m);
       r();
-    }
-    // Símbolo: centrado en el mismo punto que el saludo (dentro del hueco)
-    var lado = S.ajuste.lado;
-    var ks = lado / (2 * SIMBOLO.mitad);
-    var cx = cw / 2;
-    var cy = acota(y0 + fh / 2, lado / 2 + 2, ch - lado / 2 - 2);
-    for (var j = 0; j < S.sim.length; j++) {
-      S.sim[j].x = cx + S.sim[j].u * ks;
-      S.sim[j].y = cy + S.sim[j].v * ks;
-    }
-    if (!S.mapeado) {
-      mapear(S);
-      programar(S);
-      S.mapeado = true;
-    }
-    for (var q = 0; q < S.drones.length; q++) {
-      var dq = S.drones[q];
-      if (dq.q < 0) continue;
-      dq.qx = S.sim[dq.q].x;
-      dq.qy = S.sim[dq.q].y;
-      dq.col = S.sim[dq.q].c;
-    }
-  }
-
-  // Reparte los puntos del símbolo entre los drones del saludo con coste mínimo (suma de distancias²): cada dron
-  // viaja lo menos posible, las trayectorias no se cruzan y los que quedan sin destino se apagan con las letras.
-  function mapear(S) {
-    var n = S.sim.length;
-    var m = S.nSaludo;
-    var i;
-    var j;
-    var coste = [];
-    var dd = function (a, b) {
-      var dx = a.x - b.tx;
-      var dy = a.y - b.ty;
-      return dx * dx + dy * dy;
-    };
-    if (n <= m) {
-      for (i = 0; i < n; i++) {
-        coste.push([]);
-        for (j = 0; j < m; j++) coste[i].push(dd(S.sim[i], S.drones[j]));
-      }
-      var porFila = asignar(coste, n, m);
-      for (i = 0; i < n; i++) S.drones[porFila[i]].q = i;
-    } else {
-      for (j = 0; j < m; j++) {
-        coste.push([]);
-        for (i = 0; i < n; i++) coste[j].push(dd(S.sim[i], S.drones[j]));
-      }
-      var porDron = asignar(coste, m, n);
-      var usado = {};
-      for (j = 0; j < m; j++) {
-        S.drones[j].q = porDron[j];
-        usado[porDron[j]] = true;
-      }
-      var rn = prng(S.semilla ^ 0x7a31c5);
-      for (i = 0; i < n; i++) {
-        if (usado[i]) continue; // dron nuevo: se enciende junto a su punto durante la transición
-        S.drones.push({ solo: true, q: i, col: 0, tam: 0.9 + rn() * 0.2, ex: (rn() - 0.5) * 14, ey: (rn() - 0.5) * 14, x: 0, y: 0, a: 0, cc: 0 });
-      }
-    }
-  }
-
-  // Tiempos de la segunda parte (saludo → símbolo → salida) y duración total
-  function programar(S) {
-    var T = CFG.t;
-    var r = prng(S.semilla ^ 0x2f6e2b1);
-    S.duracion = 0;
-    var xmin = 1e9;
-    var xmax = -1e9;
-    for (var g = 0; g < S.nSaludo; g++) {
-      xmin = Math.min(xmin, S.drones[g].tx);
-      xmax = Math.max(xmax, S.drones[g].tx);
-    }
-    for (var i = 0; i < S.drones.length; i++) {
-      var d = S.drones[i];
-      // Los drones vecinos comparten tempo (la salida depende de la posición, no del azar): sus trayectos no se pisan.
-      // Hay una ligera ola de izquierda a derecha y apenas un 10 % de variación individual.
-      var ola = d.solo ? 0.5 : (d.tx - xmin) / Math.max(1, xmax - xmin);
-      d.m2 = T.trans0[0] + ola * (T.trans0[1] - T.trans0[0] - 0.06) + r() * 0.06;
-      d.m2d = entre(r, T.transDur[0], T.transDur[1]);
-      d.apaga = entre(r, T.apaga0[0], T.apaga0[1]);
-      d.apagaDur = entre(r, T.apagaDur[0], T.apagaDur[1]);
-      d.sale = entre(r, T.salir0[0], T.salir0[1]);
-      d.salDur = entre(r, T.salirDur[0], T.salirDur[1]);
-      d.a2 = entre(r, CFG.alfa.formado[0], CFG.alfa.formado[1]);
-      d.curv2 = 0.9 + r() * 0.2; // curvatura del viaje: siempre hacia el mismo lado (flujo coherente) y casi recta
-      var fin = d.q >= 0 ? d.sale + d.salDur : d.apaga + d.apagaDur;
-      if (fin > S.duracion) S.duracion = fin;
     }
   }
 
@@ -693,50 +588,20 @@
     var R = S.radio * 3.4;
     for (var i = 0; i < S.drones.length; i++) {
       var d = S.drones[i];
-      var a = 0;
-      var x;
-      var y;
-      var col = 0;
-      if (d.solo) {
-        var us = suavisimo((t - d.m2) / d.m2d); // dron nuevo del símbolo: se enciende junto a su punto
-        if (us <= 0) {
-          d.a = 0;
-          continue;
-        }
-        x = d.qx + (1 - us) * d.ex;
-        y = d.qy + (1 - us) * d.ey;
-        a = d.a2 * suave(us) * (1 - suave((t - d.sale) / d.salDur));
-        col = d.col ? suave((us - 0.35) / 0.65) : 0;
-      } else {
-        var uEnt = suave((t - d.entra) / 0.9);
-        if (uEnt <= 0) {
-          d.a = 0;
-          continue;
-        }
-        var e = suavisimo((t - d.mueve) / d.dur); // 0 → 1: viaje corto y suave
-        // Deriva lenta antes de moverse; el desvío lateral da trayectorias levemente curvas
-        var deriva = (1 - e) * 2.2;
-        x = d.sx + (d.tx - d.sx) * e + Math.sin(t * 0.55 + d.fase) * deriva - Math.sin(Math.PI * e) * d.curv * 0.6;
-        y = d.sy + (d.ty - d.sy) * e + Math.cos(t * 0.47 + d.fase) * deriva + Math.sin(Math.PI * e) * d.curv * 0.4;
-        a = (d.a0 * (1 - e) + d.a1 * e) * uEnt;
-        var resp = e >= 1 ? 1 + 0.045 * Math.sin(t * 1.1 + d.fase) : 1; // respiración casi imperceptible
-        if (d.q >= 0) {
-          var e2 = suavisimo((t - d.m2) / d.m2d); // saludo → símbolo
-          if (e2 > 0) {
-            var dx = d.qx - d.tx;
-            var dy = d.qy - d.ty;
-            var nn = Math.sqrt(dx * dx + dy * dy) || 1;
-            var lat = Math.sin(Math.PI * e2) * d.curv2 * 0.07 * nn; // desvío lateral ≤ 7 % del recorrido
-            x = d.tx + dx * e2 - (dy / nn) * lat;
-            y = d.ty + dy * e2 + (dx / nn) * lat;
-            a = (d.a1 * resp * (1 - e2) + d.a2 * e2) * (1 - CFG.alfa.travesia * Math.sin(Math.PI * e2));
-            if (d.col) col = suave((e2 - 0.35) / 0.65);
-          } else a *= resp;
-          a *= 1 - suave((t - d.sale) / d.salDur);
-        } else {
-          a *= resp * (1 - suave((t - d.apaga) / d.apagaDur)); // las letras que no viajan se apagan suavemente
-        }
+      var uEnt = suave((t - d.entra) / 0.9);
+      if (uEnt <= 0) {
+        d.a = 0;
+        continue;
       }
+      var e = suavisimo((t - d.mueve) / d.dur); // 0 → 1: viaje corto y suave
+      // Deriva lenta antes de moverse; el desvío lateral da trayectorias levemente curvas
+      var deriva = (1 - e) * 2.2;
+      var x = d.sx + (d.tx - d.sx) * e + Math.sin(t * 0.55 + d.fase) * deriva - Math.sin(Math.PI * e) * d.curv * 0.6;
+      var y = d.sy + (d.ty - d.sy) * e + Math.cos(t * 0.47 + d.fase) * deriva + Math.sin(Math.PI * e) * d.curv * 0.4;
+      var a = (d.a0 * (1 - e) + d.a1 * e) * uEnt;
+      if (e >= 1) a *= 1 + 0.045 * Math.sin(t * 1.1 + d.fase); // respiración casi imperceptible
+      a *= 1 - suave((t - d.sale) / d.salDur);
+      var col = d.col ? suave((e - 0.35) / 0.65) : 0; // la esquina terracota enciende su color al llegar a su sitio
       d.x = x;
       d.y = y;
       d.cc = col;
@@ -812,11 +677,12 @@
       if (!ajuste) return terminar(S); // ya no cabe: se retira sin dejar rastro
       S.hueco = hueco;
       S.ajuste = ajuste;
-      // Las posiciones de los puntos dependen de la composición: se recalculan (mismo orden de drones y mismo reparto)
-      if (ajuste.comp.pts.length === S.nSaludo) {
-        for (var i = 0; i < S.nSaludo; i++) {
-          S.drones[i].ux = ajuste.comp.pts[i][0];
-          S.drones[i].uy = ajuste.comp.ymax - ajuste.comp.pts[i][1];
+      // Las posiciones de los puntos dependen de la composición: se recalculan (mismo orden de drones)
+      if (ajuste.comp.pts.length === S.nTexto) {
+        for (var i = 0; i < S.nTexto; i++) {
+          var dt = S.drones[S.nSimbolo + i];
+          dt.ux = ajuste.comp.pts[i][0];
+          dt.uy = ajuste.comp.ymax - ajuste.comp.pts[i][1];
         }
         posicionar(S);
         dibujar(S);
@@ -946,7 +812,7 @@
     geometria: function () {
       var h = medirHueco();
       var aj = h && ajustar(h, /^en/i.test(document.documentElement.lang || ''));
-      return { hueco: h, escala: aj && aj.escala, lineas: aj && aj.lineas, texto: aj && aj.texto, lado: aj && aj.lado, drones: aj && aj.comp.pts.length, activa: !!sesion };
+      return { hueco: h, escala: aj && aj.escala, lineas: aj && aj.lineas, texto: aj && aj.texto, lado: aj && aj.lado, ancho: aj && aj.ancho, drones: aj && aj.comp.pts.length, activa: !!sesion };
     },
     // Instantánea de la reproducción en curso (revisión y pruebas): posiciones en px del lienzo, brillo y color de cada dron
     estado: function () {
@@ -958,17 +824,14 @@
         duracion: S.duracion,
         origen: [b.left + window.pageXOffset, b.top + window.pageYOffset],
         lado: S.ajuste.lado,
+        ancho: S.ajuste.ancho,
         desp: S.desp,
         tipX: S.hueco.tipX,
-        centro: [S.sim.reduce(function (p, q) { return p + q.x; }, 0) / S.sim.length, S.sim.reduce(function (p, q) { return p + q.y; }, 0) / S.sim.length],
-        nSaludo: S.nSaludo,
-        nSimbolo: S.sim.length,
+        nSimbolo: S.nSimbolo,
+        nTexto: S.nTexto,
         escala: S.ajuste.escala,
         drones: S.drones.map(function (d) {
-          return { x: d.x, y: d.y, a: d.a, c: d.cc, q: d.q };
-        }),
-        destinos: S.sim.map(function (p) {
-          return { x: p.x, y: p.y, c: p.c };
+          return { x: d.x, y: d.y, a: d.a, c: d.cc, g: d.grupo, tx: d.tx, ty: d.ty };
         })
       };
     }
