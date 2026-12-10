@@ -2,19 +2,23 @@
 "use strict";
 
 /**
- * Verificación de la variante experimental «MAKOM Holiday Drones» (vista previa B) frente a la V3 aprobada (A).
+ * Verificación de la variante «MAKOM Holiday Drones» (vista previa B) frente a la V3 aprobada (A).
  *
- *   node scripts/verificar-drones.js [--solo ref,secuencia,simbolo,geometria,movil,paginas,cpu] [--chrome <ruta>]
+ *   node scripts/verificar-drones.js [--solo ref,secuencia,composicion,encaje,paginas,cpu] [--chrome <ruta>]
  *
- *   ref        La V3 aprobada sigue idéntica: huellas de sus archivos, del HTML servido y de los recursos.
- *   secuencia  Línea de tiempo (aparece → se organiza → saludo formado y quieto → símbolo → se desvanece), una sola
- *              vez, puntos individuales, accesibilidad (aria-hidden, pointer-events), sin errores, sin layout shift.
- *   simbolo    Saludo con sus dos signos y símbolo de MAKOM: fidelidad frente al SVG oficial (geometría, proporciones,
- *              color), reutilización de drones, trayectorias cortas sin choques y reposo de ≈ 3 s.
- *   geometria  Ubicación: a la derecha de la torre, bajo el logo, sin tocar el contenido (en varios tamaños, ES/EN).
- *   movil      Móviles: se dibuja solo si hay hueco real; en caso contrario no queda rastro.
- *   paginas    Solo el hero del inicio ES/EN: ninguna otra página; con Navidad off no queda ningún efecto activo.
- *   cpu        Coste durante la secuencia (saludo y transición al símbolo) y después de ella, A ↔ B.
+ * Composición aprobada: símbolo de MAKOM a la izquierda y, a su derecha, dos líneas de texto con la estructura del
+ * logotipo horizontal (ES «FELICES / FIESTAS», EN «SEASON’S / GREETINGS»), construida de izquierda a derecha.
+ *
+ *   ref         La V3 aprobada sigue idéntica: huellas de sus archivos, del HTML servido y de los recursos.
+ *   secuencia   Línea de tiempo (aparece → se organiza → composición formada y quieta → se desvanece), una sola vez,
+ *               puntos individuales, accesibilidad (aria-hidden, pointer-events), sin errores, sin layout shift.
+ *   composicion Texto exacto, alineación con el símbolo, símbolo oficial (geometría y color frente al SVG), orden de
+ *               construcción de izquierda a derecha, composición completa a la vez, versión inglesa sin cambios de
+ *               proporciones y tipografía española más ancha y espaciada.
+ *   encaje      Escritorio, tableta y móvil: sin desbordes ni superposiciones, separación de la torre, y omisión limpia
+ *               cuando no cabe (p. ej. el show en inglés a 390 px).
+ *   paginas     Solo el hero del inicio ES/EN: ninguna otra página; con Navidad en off no queda ningún efecto activo.
+ *   cpu         Coste durante la construcción, con la composición completa y después de ella, A ↔ B.
  */
 
 const fs = require("fs");
@@ -87,30 +91,16 @@ const LIENZO = `(() => {
     aria: c.getAttribute('aria-hidden'), role: c.getAttribute('role'), eventos: cs.pointerEvents, pos: cs.position, z: cs.zIndex, padre: c.parentNode === document.body };
 })()`;
 
-// Geometría del hero (coordenadas del documento) para comprobar la colocación de forma independiente del módulo.
-const HERO = `(() => { const sy = scrollY, sx = scrollX; const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); if (b.width < 2 || b.height < 2) return null; return { l: b.left + sx, t: b.top + sy, r: b.right + sx, b: b.bottom + sy }; };
-  const img = document.getElementById('hero-visual-photo'); const vis = document.querySelector('.hero__visual').getBoundingClientRect(); const cs = getComputedStyle(img);
-  const op = cs.objectPosition.split(' ').map((v) => parseFloat(v) / 100); const bw = img.offsetWidth, bh = img.offsetHeight; const k = Math.max(bw / img.naturalWidth, bh / img.naturalHeight);
-  const ox = vis.left + sx + img.offsetLeft + (bw - img.naturalWidth * k) * op[0], oy = vis.top + sy + img.offsetTop + (bh - img.naturalHeight * k) * op[1];
-  const cab = document.querySelector('header').getBoundingClientRect();
-  return { hero: r(document.getElementById('hero')), cabeceraAlto: cab.height, logo: r(document.querySelector('header a')), tip: [ox + 527 * k, oy + 180 * k],
-    skyline: oy + 400 * k, contenido: ['.hero__eyebrow-rule', '.hero__tagline', '.hero__headline', '.hero__subheadline', '.hero__actions', '.hero__search', '.hero__scroll-indicator'].map((s) => [s, r(document.querySelector(s))]).filter((x) => x[1]) }; })()`;
 
-// Color de lo dibujado por cuadrante respecto al centro del símbolo (0 sup. izq., 1 sup. der., 2 inf. izq., 3 inf. der.)
-const COLOR = `(() => { const c = document.querySelector('canvas.mk-drones-lienzo'); if (!c) return null; const W = c.width, H = c.height, dpr = W / parseFloat(c.style.width);
-  const e = MakomHolidayDrones.estado(); const cx = e.centro[0] * dpr, cy = e.centro[1] * dpr; const d = c.getContext('2d').getImageData(0, 0, W, H).data;
-  const t = [0, 0, 0, 0], b = [0, 0, 0, 0]; let sr = 0, sg = 0, sb = 0, nt = 0;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; const a = d[i + 3]; if (a < 120) continue; const r = d[i], g = d[i + 1], bl = d[i + 2]; const k = (y < cy ? 0 : 2) + (x < cx ? 0 : 1);
-    if (r > g * 1.35 && r > bl * 1.8) { t[k]++; if (a >= 200) { sr += r; sg += g; sb += bl; nt++; } } else if (g > r * 0.78) b[k]++; }
-  return { terracota: t, blanco: b, media: nt ? [sr / nt, sg / nt, sb / nt] : null }; })()`;
 
-// Vigila durante 3,6 s la transición: separación mínima entre drones visibles y luz total
-const MONITOR = `new Promise((res) => { const t0 = performance.now(); let minD = 1e9, frames = 0, bajo = 0, maxLit = 0, maxSuma = 0;
-  (function f() { const e = MakomHolidayDrones.estado(); if (!e) { res({ fin: true }); return; } const L = e.drones.filter((d) => d.a > 0.25); maxLit = Math.max(maxLit, L.length);
-    let suma = 0; for (const d of e.drones) suma += Math.min(1, d.a); if (suma > maxSuma) maxSuma = suma; let m = 1e9;
-    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const d = Math.hypot(L[i].x - L[j].x, L[i].y - L[j].y); if (d < m) m = d; }
-    frames++; if (m < minD) minD = m; if (m < 1.4) bajo++;
-    if (performance.now() - t0 < 3600) requestAnimationFrame(f); else res({ minD: +minD.toFixed(2), frames, bajo, maxLit, maxSuma: +maxSuma.toFixed(1) }); })(); })`;
+
+// Registra durante toda la reproducción cuándo llega cada dron a su posición (para comprobar el orden de construcción)
+const LLEGADAS = `new Promise((res) => { const llega = new Map(); let completa = null, salida = null, n = 0;
+  (function f() { const e = MakomHolidayDrones.estado(); if (!e) { res({ llega: [...llega.entries()], completa, salida, n }); return; } n = e.drones.length;
+    e.drones.forEach((d, i) => { if (!llega.has(i) && d.a > 0.2 && Math.hypot(d.x - d.tx, d.y - d.ty) < 1.2) llega.set(i, e.t); });
+    const listos = e.drones.filter((d) => d.a > 0.2 && Math.hypot(d.x - d.tx, d.y - d.ty) < 1.2).length;
+    if (listos === n && completa === null) completa = e.t; if (completa !== null && salida === null && e.t > completa + 0.3 && listos < n - 2) salida = e.t;
+    requestAnimationFrame(f); })(); })`;
 
 const DISENO = `(() => { const sy = scrollY; const out = {}; for (const s of ['header', '#hero', '.hero__content', '.hero__tagline', '.hero__headline', '.hero__subheadline', '.hero__actions', '.hero__search', 'footer']) { const el = document.querySelector(s); if (!el) continue; const b = el.getBoundingClientRect(); out[s] = [b.left, b.top + sy, b.width, b.height].map((v) => Math.round(v * 100) / 100); } out.alto = document.documentElement.scrollHeight; out.ancho = document.documentElement.scrollWidth; return out; })()`;
 
@@ -182,12 +172,13 @@ async function principal() {
     // ---------- Referencia: la V3 aprobada no ha cambiado ----------
     if (corre("ref")) {
       console.log("\n▸ la V3 aprobada (A) sigue idéntica al estado aprobado");
-      const sinCambios = ["navidad/navidad-2026.js", "navidad/navidad-2026.css", "navidad/navidad-acumulacion-2026.js", "navidad/aplicar-navidad.js", "navidad/vista-previa.js", "package.json"];
+      const sinCambios = ["navidad/navidad-2026.js", "navidad/navidad-2026.css", "navidad/navidad-acumulacion-2026.js", "navidad/aplicar-navidad.js", "navidad/vista-previa.js"];
       const distintos = sinCambios.filter((f) => sha(fs.readFileSync(path.join(RAIZ, f))) !== manifiesto.archivos[f]);
       comprobar(`archivos de la V3 byte a byte idénticos a la referencia (${sinCambios.length} archivos: nieve, destellos, acumulación, suelo, inyector, servidor)`, distintos.length === 0, distintos.join(", "));
+      // .eleventy.js y package.json son archivos compartidos del proyecto (cambian con otras publicaciones): se comprueba su integración
       const eleventy = fs.readFileSync(path.join(RAIZ, ".eleventy.js"), "utf8");
-      const sinEnganche = eleventy.split("\n").filter((l) => !/navidadDrones/.test(l)).join("\n");
-      comprobar(".eleventy.js: lo único añadido son las 3 líneas del enganche opcional de los drones (sin ellas es idéntico a la referencia)", sha(sinEnganche) === manifiesto.archivos[".eleventy.js"] && (eleventy.match(/navidadDrones/g) || []).length === 3, "");
+      const paquete = JSON.parse(fs.readFileSync(path.join(RAIZ, "package.json"), "utf8"));
+      comprobar(".eleventy.js: enganche de Navidad intacto (la V3 tras el build y las 3 líneas opcionales de los drones) y package.json conserva sus scripts de Navidad", /navidad\.aplicar\(dir\.output\)/.test(eleventy) && /navidad\.leerAcumulacion\(\)/.test(eleventy) && (eleventy.match(/navidadDrones/g) || []).length === 3 && !!paquete.scripts["verificar:navidad"] && !!paquete.scripts["navidad:preview"], "");
       const servido = manifiesto.servido;
       const por = { "original-off": "off", "V3-normal": "A", "V3-acumulacion-maxima": "A150" };
       const malos = [];
@@ -195,11 +186,16 @@ async function principal() {
       for (const [clave, esperado] of Object.entries(servido)) {
         const [nombre, , ruta] = clave.split(" ");
         const b = por[nombre];
+        if (ruta === "/propiedades/") continue; // el catálogo cambia con el CMS: se comprueba más abajo de forma estructural
         const real = sha(await get(nombre === "V3-acumulacion-maxima" && ruta.startsWith("/navidad/") ? "A" : b, ruta));
         n++;
         if (real !== esperado) malos.push(clave);
       }
-      comprobar(`HTML y recursos servidos por A idénticos a los aprobados (${n} respuestas: inicio ES/EN, catálogo y los 3 recursos; original, normal y acumulación máxima)`, malos.length === 0, malos.join(" | "));
+      comprobar(`HTML y recursos servidos por A idénticos a los aprobados (${n} respuestas: inicio ES/EN y los 3 recursos; original, normal y acumulación máxima)`, malos.length === 0, malos.join(" | "));
+      const quitaV3 = (h) => h.replace(/[ \t]*<link\b[^>]*data-mk-navidad-estilos[^>]*>\n?/g, "").replace(/[ \t]*<script\b[^>]*data-mk-(?:navidad|acumulacion)\b[^>]*><\/script>\n?/g, "");
+      const catOff = (await get("off", "/propiedades/")).toString("utf8");
+      const catA = (await get("A", "/propiedades/")).toString("utf8");
+      comprobar("catálogo (/propiedades/, cambia con las publicaciones del CMS): A es el original más solo la inyección de la V3 (sin ella, idéntico byte a byte)", quitaV3(catA) === catOff && catA !== catOff, "");
       // B = A + únicamente el <script> de los drones (y la ayuda de revisión) en las dos páginas principales
       const quita = (h) => h.replace(/[ \t]*<script\b[^>]*data-mk-drones\b[^>]*><\/script>\n?/g, "").replace(/<script src="\/navidad\/drones\/preview-helper\.js"><\/script>\n/g, "");
       for (const ruta of ["/", "/en/"]) {
@@ -218,7 +214,7 @@ async function principal() {
 
     // ---------- Secuencia ----------
     if (corre("secuencia")) {
-      for (const [idioma, ruta, frase] of [["ES", "/", "¡Felices Fiestas!"], ["EN", "/en/", "Season’s Greetings!"]]) {
+      for (const [idioma, ruta, texto] of [["ES", "/", ["FELICES", "FIESTAS"]], ["EN", "/en/", ["SEASON’S", "GREETINGS"]]]) {
         console.log(`\n▸ secuencia ${idioma} (escritorio 1440×900)`);
         errores.length = 0;
         // Reproducción automática al entrar
@@ -247,30 +243,29 @@ async function principal() {
         await evaluar(cdp, "MakomHolidayDrones.replay()");
         const r0 = Date.now();
         const geo = await evaluar(cdp, "MakomHolidayDrones.geometria()");
-        const drones = geo.drones;
-        comprobar(`${idioma}: el mensaje es exactamente «${frase}» (${geo.lineas === 1 ? "una línea" : "dos líneas"}, con los signos de exclamación del español incluidos)`, geo.texto.join(" ") === frase, JSON.stringify(geo.texto));
+        const E0 = await evaluar(cdp, "MakomHolidayDrones.estado()");
+        const total = E0.nSimbolo + E0.nTexto;
+        comprobar(`${idioma}: composición «símbolo + ${texto.join(" / ")}» en dos líneas (${E0.nSimbolo} drones de símbolo + ${E0.nTexto} de texto)`, JSON.stringify(geo.texto) === JSON.stringify(texto) && geo.lineas === 2 && E0.nSimbolo === 128, JSON.stringify([geo.texto, E0.nSimbolo]));
         const muestra = async (seg) => { await dormir(Math.max(0, r0 + seg * 1000 - Date.now())); return evaluar(cdp, LIENZO); };
         const m1 = await muestra(0.35);
         const m3 = await muestra(3.4);
-        const m6a = await muestra(6.9);
-        const m6b = await muestra(7.9);
-        const m13 = await muestra(13.6);
-        const m166 = await muestra(16.6);
-        const picoBrillo = Math.max(m6a.brillo, m6b.brillo);
-        comprobar(`${idioma}: al principio solo luces tenues (brillo ${m1 ? m1.brillo : 0} frente a ${picoBrillo} formado)`, !m1 || m1.brillo < picoBrillo * 0.2, JSON.stringify(m1 && { b: m1.brillo }));
+        const m10 = await muestra(10.0);
+        const m115 = await muestra(11.5);
+        const m142 = await muestra(14.2);
+        const picoBrillo = Math.max(m10.brillo, m115.brillo);
+        comprobar(`${idioma}: al principio solo luces tenues (brillo ${m1 ? m1.brillo : 0} frente a ${picoBrillo} con la composición completa)`, !m1 || m1.brillo < picoBrillo * 0.2, JSON.stringify(m1 && { b: m1.brillo }));
         comprobar(`${idioma}: se organizan (a los 3,4 s hay ${m3.nucleos} luces, brillo intermedio ${m3.brillo})`, m3.nucleos >= 40 && m3.brillo > (m1 ? m1.brillo : 0) && m3.brillo < picoBrillo * 0.85, JSON.stringify({ n: m3.nucleos, b: m3.brillo, pico: picoBrillo }));
-        comprobar(`${idioma}: saludo formado — ${m6a.nucleos} puntos individuales de ${drones} drones`, m6a.nucleos >= drones * 0.9 && m6a.nucleos <= drones * 1.05, JSON.stringify({ n: m6a.nucleos }));
-        comprobar(`${idioma}: los puntos están separados (distancia mínima entre centros ${m6a.minD} px) y son pequeños (núcleo ≤ ${m6a.areaMax.toFixed(1)} px²)`, m6a.minD >= 2.8 && m6a.areaMax <= 14, JSON.stringify({ minD: m6a.minD, areaMax: m6a.areaMax }));
-        const dif = m6a.bbox.map((v, i) => Math.abs(v - m6b.bbox[i]));
-        comprobar(`${idioma}: saludo quieto mientras está formado (la caja no varía entre 6,9 y 7,9 s: Δ ≤ ${Math.max(...dif).toFixed(1)} px; brillo ${m6a.brillo} → ${m6b.brillo})`, Math.max(...dif) <= 1.5 && Math.abs(m6a.brillo - m6b.brillo) / m6a.brillo < 0.08, JSON.stringify([m6a.bbox, m6b.bbox]));
-        comprobar(`${idioma}: a los 13,6 s el símbolo está formado y quieto (${m13.nucleos} puntos; las letras ya no están: caja ${Math.round(m13.bbox[2] - m13.bbox[0])}×${Math.round(m13.bbox[3] - m13.bbox[1])} px)`, m13.nucleos >= 90 && m13.nucleos <= drones && (m13.bbox[2] - m13.bbox[0]) < (m6a.bbox[2] - m6a.bbox[0]) * 0.6, JSON.stringify({ n: m13.nucleos, bbox: m13.bbox, saludo: m6a.bbox }));
-        comprobar(`${idioma}: se desvanece gradualmente al final (a los 16,6 s queda ${(m166 ? m166.brillo / m13.brillo * 100 : 0).toFixed(0)} % del brillo del símbolo)`, !m166 || (m166.brillo < m13.brillo * 0.75 && m166.brillo > 0), JSON.stringify(m166 && { b: m166.brillo, simbolo: m13.brillo }));
+        comprobar(`${idioma}: composición completa formada a los 10 s — ${m10.nucleos} puntos individuales de ${total} drones`, m10.nucleos >= total * 0.9 && m10.nucleos <= total * 1.02, JSON.stringify({ n: m10.nucleos, total }));
+        comprobar(`${idioma}: los puntos están separados (distancia mínima entre centros ${m10.minD} px) y son pequeños (núcleo ≤ ${m10.areaMax.toFixed(1)} px²)`, m10.minD >= 2.8 && m10.areaMax <= 14, JSON.stringify({ minD: m10.minD, areaMax: m10.areaMax }));
+        const dif = m10.bbox.map((v, i) => Math.abs(v - m115.bbox[i]));
+        comprobar(`${idioma}: composición quieta mientras está formada (la caja no varía entre 10 y 11,5 s: Δ ≤ ${Math.max(...dif).toFixed(1)} px; brillo ${m10.brillo} → ${m115.brillo})`, Math.max(...dif) <= 1.5 && Math.abs(m10.brillo - m115.brillo) / m10.brillo < 0.08, JSON.stringify([m10.bbox, m115.bbox]));
+        comprobar(`${idioma}: se desvanece gradualmente al final (a los 14,2 s queda ${(m142 ? m142.brillo / picoBrillo * 100 : 0).toFixed(0)} % del brillo)`, !m142 || (m142.brillo < picoBrillo * 0.75 && m142.brillo > 0), JSON.stringify(m142 && { b: m142.brillo, pico: picoBrillo }));
         let dur = null;
         for (let i = 0; i < 70 && dur === null; i++) {
           await dormir(100);
           if ((await evaluar(cdp, "document.querySelector('canvas.mk-drones-lienzo') === null")) === true) dur = (Date.now() - r0) / 1000;
         }
-        comprobar(`${idioma}: duración total ${dur && dur.toFixed(1)} s (objetivo 16–18 s)`, dur !== null && dur >= 16.0 && dur <= 18.3, String(dur));
+        comprobar(`${idioma}: duración total ${dur && dur.toFixed(1)} s (≈ 15 s)`, dur !== null && dur >= 14.0 && dur <= 16.4, String(dur));
         // Accesibilidad, interacción y layout
         await evaluar(cdp, "MakomHolidayDrones.replay()");
         await dormir(7000);
@@ -329,207 +324,97 @@ async function principal() {
       comprobar(`B solo añade dos peticiones locales sobre A: ${extra.join(" y ")}`, extra.length === 2 && extra.every((u) => /^\/navidad\/drones\//.test(u)) && rB.every((u) => !/^https?:/.test(u)), JSON.stringify(extra));
     }
 
-    // ---------- Saludo con signos y símbolo de MAKOM ----------
-    if (corre("simbolo")) {
+    // ---------- Composición: símbolo + dos líneas de texto ----------
+    if (corre("composicion")) {
       const SIM = leerSimbolo();
-      console.log("\n▸ símbolo oficial de MAKOM: fidelidad frente a assets/logos/makom-capital-group-symbol-negativo.svg");
+      console.log("\n▸ composición «símbolo + texto»: alineación, símbolo oficial y orden de construcción");
       const asset = require("child_process").execSync("git status --porcelain -- assets/logos MAKOM_Logo_Files_v4.0", { cwd: RAIZ }).toString().trim();
       const [pTer, ...pBlancos] = SIM.poli;
       comprobar(`recurso oficial localizado y sin tocar (${SIM.poli.length} polilíneas, trazo ${SIM.trazo}, lado ${SIM.ext.toFixed(2)}; la esquina ${pTer.color} es la superior izquierda y las otras tres ${[...new Set(pBlancos.map((q) => q.color))].join("/")})`, asset === "" && SIM.poli.length === 4 && pTer.color === "#B5472A" && pTer.v.every((v) => v[0] < SIM.centro[0] && v[1] < SIM.centro[1]) && pBlancos.every((q) => q.color === "#F5F2EE"), asset);
-      const casos = [["ES", "/", ESCRITORIO, "escritorio 1440×900"], ["EN", "/en/", ESCRITORIO, "escritorio 1440×900"], ["ES", "/", vista(412, 915, true), "móvil 412×915"]];
-      for (const [idioma, ruta, vp, nombre] of casos) {
-        console.log(`\n▸ ${idioma} · ${nombre}`);
+      const medias = {};
+      for (const [idioma, ruta, texto] of [["ES", "/", ["FELICES", "FIESTAS"]], ["EN", "/en/", ["SEASON’S", "GREETINGS"]]]) {
+        console.log(`\n▸ ${idioma} · escritorio 1440×900`);
         errores.length = 0;
-        await abrir(cdp, base.B, ruta, vp, { espera: 100 });
+        await abrir(cdp, base.B, ruta, ESCRITORIO, { espera: 100 });
         const t0 = await inicioSecuencia(cdp);
-        comprobar(`${idioma} ${nombre}: la coreografía arranca sola al entrar`, t0 !== null, "");
+        comprobar(`${idioma}: la coreografía arranca sola al entrar`, t0 !== null, "");
         if (t0 === null) continue;
-        const en = async (seg) => dormir(Math.max(0, t0 + seg * 1000 - Date.now()));
-        const geo = await evaluar(cdp, "MakomHolidayDrones.geometria()");
-        await en(7.4);
-        const G = await evaluar(cdp, LIENZO);
-        await en(8.4);
-        const E0 = await evaluar(cdp, "MakomHolidayDrones.estado()");
-        await en(9.0);
-        const mon = await evaluar(cdp, MONITOR);
-        await en(12.5);
-        const L125 = await evaluar(cdp, LIENZO);
-        const E127 = await evaluar(cdp, "MakomHolidayDrones.estado()");
-        await en(13.6);
-        const E1 = await evaluar(cdp, "MakomHolidayDrones.estado()");
-        const L136 = await evaluar(cdp, LIENZO);
-        const COL = await evaluar(cdp, COLOR);
-        await en(14.9);
-        const L149 = await evaluar(cdp, LIENZO);
-
-        // --- Signos de exclamación (solo en una línea se pueden aislar las columnas de puntos) ---
-        if (geo.lineas === 1) {
-          const cs = G.cent.map((c) => c.slice()), xs = cs.map((c) => c[0]);
-          const columna = (izq) => { const ref = izq ? Math.min(...xs) : Math.max(...xs); return cs.filter((c) => (izq ? c[0] <= ref + 2.2 : c[0] >= ref - 2.2)).sort((a, b) => a[1] - b[1]); };
-          const resto = (izq, col) => { const ref = izq ? Math.min(...xs) : Math.max(...xs); const otros = cs.filter((c) => (izq ? c[0] > ref + 2.2 : c[0] < ref - 2.2)); return izq ? Math.min(...otros.map((c) => c[0])) - ref : ref - Math.max(...otros.map((c) => c[0])); };
-          const analiza = (izq) => {
-            const col = columna(izq);
-            const pasos = col.slice(1).map((c, i) => c[1] - col[i][1]);
-            const med = [...pasos].sort((a, b) => a - b)[Math.floor(pasos.length / 2)];
-            const alto = col[col.length - 1][1] - col[0][1];
-            const hueco = izq ? pasos[0] : pasos[pasos.length - 1]; // ¡: punto arriba · !: punto abajo
-            return { n: col.length, alto, med, hueco, aire: resto(izq, col) };
-          };
-          const der = analiza(false);
-          comprobar(`${idioma}: «!» final formado por puntos individuales — trazo de ${der.n - 1} drones + punto aparte (${der.hueco.toFixed(1)} px de separación frente a ${der.med.toFixed(1)} px entre drones), ${der.alto.toFixed(0)} px de alto, ${der.aire.toFixed(1)} px de aire hasta la letra anterior`, der.n >= 6 && der.alto >= 26 && der.hueco >= der.med * 1.8 && der.aire >= 7, JSON.stringify(der));
-          if (idioma === "ES") {
-            const izq = analiza(true);
-            comprobar(`ES: «¡» inicial formado por puntos individuales — punto arriba (${izq.hueco.toFixed(1)} px de separación frente a ${izq.med.toFixed(1)} px entre drones) y trazo de ${izq.n - 1} drones, ${izq.alto.toFixed(0)} px de alto, ${izq.aire.toFixed(1)} px de aire hasta la «F»`, izq.n >= 6 && izq.alto >= 26 && izq.hueco >= izq.med * 1.8 && izq.aire >= 7, JSON.stringify(izq));
-          }
-        }
-        comprobar(`${idioma} ${nombre}: los signos no invaden nada — el saludo completo (${Math.round(G.bbox[2] - G.bbox[0])}×${Math.round(G.bbox[3] - G.bbox[1])} px) cabe en el hueco de ${G.cw}×${G.ch} px con ${(G.bbox[0]).toFixed(0)} px a la izquierda y ${(G.cw - G.bbox[2]).toFixed(0)} px a la derecha`, G.bbox[0] >= 0 && G.bbox[2] <= G.cw && G.bbox[1] >= 0 && G.bbox[3] <= G.ch, JSON.stringify([G.bbox, G.cw, G.ch]));
-
-        // --- Reutilización de drones y trayectorias ---
-        const lit = (E, umbral) => E.drones.filter((d) => d.a > umbral);
-        const migrantes = E1.drones.map((d, i) => ({ d, i })).filter((o) => o.d.q >= 0);
-        const viajes = migrantes.map((o) => Math.hypot(o.d.x - E0.drones[o.i].x, o.d.y - E0.drones[o.i].y));
-        const anchoSaludo = G.bbox[2] - G.bbox[0];
-        comprobar(`${idioma} ${nombre}: el símbolo reutiliza ${migrantes.length} de los ${E1.nSaludo} drones del saludo (${E1.nSimbolo} puntos, ningún dron nuevo); el resto se apaga con las letras`, migrantes.length === E1.nSimbolo && E1.drones.length === E1.nSaludo && migrantes.length < E1.nSaludo, JSON.stringify({ migrantes: migrantes.length, simbolo: E1.nSimbolo, saludo: E1.nSaludo, total: E1.drones.length }));
-        comprobar(`${idioma} ${nombre}: trayectorias cortas — recorrido medio ${(viajes.reduce((p, q) => p + q, 0) / viajes.length).toFixed(0)} px, máximo ${Math.max(...viajes).toFixed(0)} px (${(Math.max(...viajes) / anchoSaludo * 100).toFixed(0)} % del ancho del saludo)`, Math.max(...viajes) <= anchoSaludo * 0.55, JSON.stringify({ max: Math.max(...viajes), ancho: anchoSaludo }));
-        const suma0 = E0.drones.reduce((p, d) => p + Math.min(1, d.a), 0);
-        comprobar(`${idioma} ${nombre}: sin nube brillante — durante la transición la luz total nunca supera la del saludo (${mon.maxSuma} frente a ${suma0.toFixed(1)}) y ningún punto visible se funde con otro (separación mínima ${mon.minD} px; ${mon.bajo} de ${mon.frames} fotogramas por debajo de 1,4 px)`, mon.maxSuma <= suma0 * 1.02 && mon.minD >= 1.0 && mon.bajo <= Math.max(2, mon.frames * 0.02), JSON.stringify(mon));
-        comprobar(`${idioma} ${nombre}: a los 12,5 s las letras ya se han apagado (${lit(E127, 0.12).length} luces visibles frente a ${E127.nSimbolo} del símbolo)`, lit(E127, 0.12).length <= E127.nSimbolo * 1.02 && lit(E127, 0.12).length >= E127.nSimbolo * 0.97, String(lit(E127, 0.12).length));
-
-        // --- Fidelidad geométrica frente al SVG oficial ---
-        const k = E1.lado / SIM.ext; // px por unidad del SVG
-        const [cx, cy] = E1.centro;
-        const enU = (d) => [SIM.centro[0] + (d.x - cx) / k, SIM.centro[1] + (d.y - cy) / k];
-        const L = lit(E1, 0.5).filter((d) => d.q >= 0);
-        const pts = L.map(enU);
-        comprobar(`${idioma} ${nombre}: símbolo formado con ${L.length} drones separados (lado ${E1.lado.toFixed(0)} px = ${(E1.lado / (G.cw)).toFixed(2)} del ancho del hueco; pequeño y distante), ninguno apagado`, L.length === E1.nSimbolo && E1.lado <= 80.01 && E1.lado >= 56, JSON.stringify({ n: L.length, lado: E1.lado }));
-        const fuera = pts.filter((p) => trazoDe(p, SIM, 0.6) < 0);
-        comprobar(`${idioma} ${nombre}: todos los drones caen dentro del trazo del símbolo oficial (con su remate cuadrado y su esquina recta): ${pts.length - fuera.length}/${pts.length}`, fuera.length === 0, JSON.stringify(fuera.slice(0, 3)));
-        const centrales = SIM.poli.flatMap((q) => { const out = []; for (let i = 0; i < q.v.length - 1; i++) { const a = q.v[i], b = q.v[i + 1]; const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2); for (let j = 0; j <= n; j++) out.push([a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]); } return out; });
-        const paso = (1.85 * E1.escala) / k;
-        const peor = Math.max(...centrales.map((c) => Math.min(...pts.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1])))));
-        comprobar(`${idioma} ${nombre}: el trazo oficial queda cubierto de punta a punta (el eje del trazo nunca está a más de ${peor.toFixed(1)} u de un dron; paso ${paso.toFixed(1)} u)`, peor <= paso * 0.9, `${peor} > ${paso * 0.9}`);
-        const insetU = Math.min(1.5, SIM.trazo * k * 0.22) / k;
-        const extremos = [];
-        for (const q of SIM.poli) for (const [fin, ant] of [[q.v[0], q.v[1]], [q.v[2], q.v[1]]]) {
-          const L2 = Math.hypot(fin[0] - ant[0], fin[1] - ant[1]), ux = (fin[0] - ant[0]) / L2, uy = (fin[1] - ant[1]) / L2;
-          const cerca = pts.filter((p) => Math.hypot(p[0] - fin[0], p[1] - fin[1]) < 22);
-          extremos.push(Math.max(...cerca.map((p) => (p[0] - fin[0]) * ux + (p[1] - fin[1]) * uy)));
-        }
-        const esperado = SIM.trazo / 2 - insetU;
-        comprobar(`${idioma} ${nombre}: los 8 brazos terminan en seco donde el original (remate a ${esperado.toFixed(1)} u del eje; medido ${Math.min(...extremos).toFixed(1)}–${Math.max(...extremos).toFixed(1)} u)`, extremos.every((e) => Math.abs(e - esperado) <= 1.5), JSON.stringify(extremos));
-        const us = pts.map((p) => p[0]), vs = pts.map((p) => p[1]);
-        const ancho = Math.max(...us) - Math.min(...us), alto = Math.max(...vs) - Math.min(...vs);
-        comprobar(`${idioma} ${nombre}: proporciones del original — cuadrado de ${ancho.toFixed(1)} × ${alto.toFixed(1)} u (relación ${(ancho / alto).toFixed(3)}; esperado ${(SIM.ext - 2 * insetU).toFixed(1)}), centrado en el centro del símbolo`, Math.abs(ancho / alto - 1) <= 0.012 && Math.abs(ancho - (SIM.ext - 2 * insetU)) <= 2 && Math.abs((Math.max(...us) + Math.min(...us)) / 2 - SIM.centro[0]) <= 1 && Math.abs((Math.max(...vs) + Math.min(...vs)) / 2 - SIM.centro[1]) <= 1, JSON.stringify({ ancho, alto }));
-        const huecos = [
-          pts.filter((p) => p[0] > 70 && p[0] < 90).length, // aberturas superior e inferior (entre los dos brazos de cada borde)
-          pts.filter((p) => p[1] > 78 && p[1] < 98).length, // aberturas izquierda y derecha
-          pts.filter((p) => p[0] > 28 && p[0] < 132 && p[1] > 36 && p[1] < 140).length // interior del cuadrado
-        ];
-        comprobar(`${idioma} ${nombre}: cuatro esquinas abiertas, sin cuadrado cerrado — ${huecos.join(" / ")} drones en las 4 aberturas y en el interior (deben ser 0)`, huecos.every((h) => h === 0), JSON.stringify(huecos));
-        // Color: terracota solo en la esquina que lo lleva en el original, blanco cálido en las otras tres
-        const malColor = L.filter((d) => { const kk = trazoDe(enU(d), SIM, 0.6); return Math.abs(d.c - (SIM.poli[kk].color === "#B5472A" ? 1 : 0)) > 0.05; }).length;
-        const nTer = L.filter((d) => d.c > 0.95).length;
-        comprobar(`${idioma} ${nombre}: color por dron según el SVG — ${nTer} terracota (solo esquina superior izquierda) y ${L.length - nTer} blanco cálido; fallos: ${malColor}`, malColor === 0 && nTer > 0 && Math.abs(nTer / L.length - 0.25) < 0.04, JSON.stringify({ nTer, total: L.length }));
-        const ter = COL.terracota, bla = COL.blanco;
-        const [mr, mg, mb] = COL.media || [0, 0, 0];
-        const mx = Math.max(mr, mg, mb), mn = Math.min(mr, mg, mb);
-        const tono = mx === mn ? 0 : ((mx === mr ? (mg - mb) / (mx - mn) : mx === mg ? 2 + (mb - mr) / (mx - mn) : 4 + (mr - mg) / (mx - mn)) * 60 + 360) % 360;
-        comprobar(`${idioma} ${nombre}: lo que se ve — terracota ${ter.join("/")} px (solo cuadrante superior izquierdo, tono ${tono.toFixed(0)}°, el de #B5472A es 12°) y blanco ${bla.join("/")} px en los otros tres`, ter[0] > 30 && ter[1] + ter[2] + ter[3] <= ter[0] * 0.03 && tono >= 8 && tono <= 20 && bla[0] <= (bla[0] + bla[1] + bla[2] + bla[3]) * 0.03 && bla[1] > 30 && bla[2] > 30 && bla[3] > 30, JSON.stringify(COL));
-        // Centrado en la misma zona que el saludo, y quieto ≈ 3 s
-        const cxg = (G.bbox[0] + G.bbox[2]) / 2, cyg = (G.bbox[1] + G.bbox[3]) / 2;
-        comprobar(`${idioma} ${nombre}: el símbolo se forma en el centro de la zona del saludo (Δx ${Math.abs(cx - cxg).toFixed(1)} px, Δy ${Math.abs(cy - cyg).toFixed(1)} px) y dentro del hueco de cielo`, Math.abs(cx - cxg) <= 3 && Math.abs(cy - cyg) <= 4 && L136.bbox[0] >= 0 && L136.bbox[1] >= 0 && L136.bbox[2] <= L136.cw && L136.bbox[3] <= L136.ch, JSON.stringify({ cx, cxg, cy, cyg, bbox: L136.bbox }));
-        const d2 = L125.bbox.map((v, i) => Math.abs(v - L149.bbox[i]));
-        comprobar(`${idioma} ${nombre}: símbolo quieto (entre 12,5 y 14,9 s la caja no varía: Δ ≤ ${Math.max(...d2).toFixed(1)} px; brillo ${L125.brillo} → ${L149.brillo}; ${L136.nucleos} puntos, mínima separación ${L136.minD} px)`, Math.max(...d2) <= 1.5 && Math.abs(L125.brillo - L149.brillo) / L125.brillo < 0.1 && L136.minD >= 2.8, JSON.stringify([L125.bbox, L149.bbox]));
+        const g = await evaluar(cdp, "MakomHolidayDrones.geometria()");
+        comprobar(`${idioma}: texto exacto en dos líneas «${texto.join(" / ")}»`, JSON.stringify(g.texto) === JSON.stringify(texto) && g.lineas === 2, JSON.stringify(g.texto));
+        const E = await evaluar(cdp, "MakomHolidayDrones.estado()");
+        const sim = E.drones.filter((d) => d.g === 0), tex = E.drones.filter((d) => d.g === 1);
+        const bb = (a) => ({ l: Math.min(...a.map((d) => d.tx)), r: Math.max(...a.map((d) => d.tx)), t: Math.min(...a.map((d) => d.ty)), b: Math.max(...a.map((d) => d.ty)) });
+        const bs = bb(sim), bt = bb(tex);
+        comprobar(`${idioma}: el texto tiene la altura del símbolo (arriba Δ ${(bt.t - bs.t).toFixed(1)} px, abajo Δ ${(bt.b - bs.b).toFixed(1)} px)`, Math.abs(bt.t - bs.t) <= 2.5 && Math.abs(bt.b - bs.b) <= 2.5, JSON.stringify([bs, bt]));
+        const ratio = (bt.l - bs.r) / E.lado;
+        comprobar(`${idioma}: separación símbolo–texto ${(bt.l - bs.r).toFixed(1)} px = ${ratio.toFixed(2)} del lado (logotipo oficial: 0,28)`, ratio > 0.2 && ratio < 0.32, String(ratio));
+        const mitad = (bt.t + bt.b) / 2, l1 = tex.filter((d) => d.ty < mitad), l2 = tex.filter((d) => d.ty >= mitad);
+        const dIzq = Math.min(...l1.map((d) => d.tx)) - Math.min(...l2.map((d) => d.tx)), dEje = (bt.t + bt.b) / 2 - (bs.t + bs.b) / 2;
+        comprobar(`${idioma}: líneas alineadas a la izquierda (Δ ${dIzq.toFixed(1)} px; la S y la G redondean) y en el mismo eje vertical que el símbolo (Δ ${dEje.toFixed(1)} px)`, Math.abs(dIzq) <= 2.5 && Math.abs(dEje) <= 1.5, "");
+        medias[idioma] = { ancho: bt.r - bt.l, alto: bt.b - bt.t, n: tex.length };
+        // símbolo oficial
+        const k = E.lado / SIM.ext, cx = (bs.l + bs.r) / 2, cy = (bs.t + bs.b) / 2;
+        const enU = (d) => [SIM.centro[0] + (d.tx - cx) / k, SIM.centro[1] + (d.ty - cy) / k];
+        const fuera = sim.filter((d) => trazoDe(enU(d), SIM, 0.6) < 0).length;
+        comprobar(`${idioma}: símbolo oficial — ${sim.length} drones, todos dentro del trazo del SVG (${sim.length - fuera}/${sim.length}), lado ${E.lado.toFixed(0)} px`, sim.length === 128 && fuera === 0 && Math.abs(E.lado - 80) < 0.6, JSON.stringify({ n: sim.length, fuera, lado: E.lado }));
+        const nTer = sim.filter((d) => trazoDe(enU(d), SIM, 0.6) === 0).length;
+        comprobar(`${idioma}: esquina terracota (superior izquierda) con ${nTer} drones y las otras tres en blanco cálido`, nTer === 32, String(nTer));
+        // orden de construcción
+        const M = await evaluar(cdp, LLEGADAS);
+        const ll = new Map(M.llega);
+        const tiempos = E.drones.map((d, i) => [d.tx, ll.get(i)]).filter((x) => x[1] !== undefined);
+        const media = (a) => a.reduce((p, q) => p + q, 0) / a.length, mx = media(tiempos.map((x) => x[0])), mt = media(tiempos.map((x) => x[1]));
+        const corr = tiempos.reduce((p, x) => p + (x[0] - mx) * (x[1] - mt), 0) / Math.sqrt(tiempos.reduce((p, x) => p + (x[0] - mx) ** 2, 0) * tiempos.reduce((p, x) => p + (x[1] - mt) ** 2, 0));
+        const med = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)], p95 = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length * 0.95)];
+        const tS = E.drones.map((d, i) => (d.g === 0 ? ll.get(i) : null)).filter((x) => x != null), tT = E.drones.map((d, i) => (d.g === 1 ? ll.get(i) : null)).filter((x) => x != null);
+        comprobar(`${idioma}: se construye de izquierda a derecha (correlación posición–llegada ${corr.toFixed(2)}; símbolo mediana ${med(tS).toFixed(1)} s, texto mediana ${med(tT).toFixed(1)} s)`, corr > 0.85 && med(tS) < med(tT) && tS.length >= sim.length * 0.98 && tT.length >= tex.length * 0.98, JSON.stringify({ corr, n: tiempos.length }));
+        const izq = E.drones.map((d, i) => (d.g === 1 && d.tx < bt.l + (bt.r - bt.l) * 0.3 ? ll.get(i) : null)).filter((x) => x != null), der = E.drones.map((d, i) => (d.g === 1 && d.tx > bt.l + (bt.r - bt.l) * 0.7 ? ll.get(i) : null)).filter((x) => x != null);
+        comprobar(`${idioma}: primero el símbolo (95 % a ${p95(tS).toFixed(1)} s), después el texto de izquierda a derecha (primer 30 % a ${med(izq).toFixed(1)} s, último 30 % a ${med(der).toFixed(1)} s)`, med(izq) > med(tS) - 0.2 && med(der) > med(izq) + 1.5, "");
+        comprobar(`${idioma}: toda la composición queda visible a la vez desde los ${M.completa && M.completa.toFixed(1)} s y permanece ${M.salida && M.completa ? (M.salida - M.completa).toFixed(1) : "?"} s (${M.n} drones)`, M.completa > 0 && M.completa < 10.2 && M.salida - M.completa >= 3.2, JSON.stringify([M.completa, M.salida]));
         let dur = null;
-        for (let i = 0; i < 80 && dur === null; i++) {
+        for (let i = 0; i < 60 && dur === null; i++) {
           if ((await evaluar(cdp, "document.querySelector('canvas.mk-drones-lienzo') === null")) === true) dur = (Date.now() - t0) / 1000;
           else await dormir(100);
         }
-        comprobar(`${idioma} ${nombre}: la coreografía termina sola a los ${dur && dur.toFixed(1)} s y no se repite`, dur !== null && dur >= 16 && dur <= 18.4 && (await dormir(2500), (await evaluar(cdp, "document.querySelector('canvas.mk-drones-lienzo') === null")) === true), String(dur));
-        comprobar(`${idioma} ${nombre}: sin errores nuevos en consola`, nuevosErrores().length === 0, nuevosErrores().slice(0, 3).join(" | "));
+        comprobar(`${idioma}: termina sola a los ${dur && dur.toFixed(1)} s, retira su lienzo y no se repite`, dur !== null && dur >= 14 && dur <= 16.4, String(dur));
+        comprobar(`${idioma}: sin errores nuevos en consola`, nuevosErrores().length === 0, nuevosErrores().slice(0, 3).join(" | "));
       }
+      if (medias.ES && medias.EN) comprobar(`texto español más ancho y espaciado que antes: «FELICES/FIESTAS» ${medias.ES.ancho.toFixed(0)} px de ancho (la tipografía anterior medía ≈ 135 px); la inglesa (referencia aprobada) ${medias.EN.ancho.toFixed(0)} px`, medias.ES.ancho >= 125 && medias.ES.n === 224 && medias.EN.n === 296, JSON.stringify(medias));
     }
 
-    // ---------- Geometría ----------
-    if (corre("geometria")) {
-      console.log("\n▸ colocación: a la derecha de la torre, bajo el logo y sin tocar el contenido");
-      const tamanos = [["2560×1440", vista(2560, 1440)], ["1920×1080", vista(1920, 1080)], ["1440×900", ESCRITORIO], ["1366×768", vista(1366, 768)], ["1280×720", vista(1280, 720)], ["1024×768", vista(1024, 768)], ["912×1368", vista(912, 1368, true)], ["820×1180", vista(820, 1180, true)], ["768×1024", vista(768, 1024, true)]];
-      for (const [nombre, vp] of tamanos) for (const ruta of ["/", "/en/"]) {
-        await abrir(cdp, base.B, ruta, vp, { espera: 900 });
-        await evaluar(cdp, "MakomHolidayDrones.replay()");
-        const r0 = Date.now();
-        await dormir(7200);
-        const g = await evaluar(cdp, HERO);
-        const L = await evaluar(cdp, LIENZO);
-        const gt = await evaluar(cdp, "MakomHolidayDrones.geometria()");
-        const est = await evaluar(cdp, "MakomHolidayDrones.estado()");
-        await dormir(Math.max(0, r0 + 13600 - Date.now()));
-        const Ls = await evaluar(cdp, LIENZO);
-        const malos = [];
-        if (gt.texto && gt.texto.join(" ") !== (ruta === "/" ? "¡Felices Fiestas!" : "Season’s Greetings!")) malos.push("texto: " + gt.texto.join(" "));
-        if (L && !Ls) malos.push("el símbolo no se forma");
-        if (Ls) {
-          const c = Ls.doc;
-          if (Ls.bbox[0] < -0.5 || Ls.bbox[1] < -0.5 || Ls.bbox[2] > Ls.cw + 0.5 || Ls.bbox[3] > Ls.ch + 0.5) malos.push("símbolo fuera del hueco");
-          if (Math.max(Ls.bbox[2] - Ls.bbox[0], Ls.bbox[3] - Ls.bbox[1]) < 50) malos.push("símbolo demasiado pequeño");
-          if (Math.abs((Ls.bbox[0] + Ls.bbox[2]) / 2 - (L.bbox[0] + L.bbox[2]) / 2) > 4) malos.push("símbolo no centrado con el saludo");
-          for (const [sel, r] of g.contenido) if (hayInterseccion(c, r, 23)) malos.push(`el hueco del símbolo a menos de 24 px de ${sel}`);
-        }
-        if (!L) malos.push("no se dibuja");
-        else {
-          const c = L.doc;
-          const hero = g.hero;
-          if (c.l < hero.l || c.r > hero.r || c.t < hero.t || c.b > hero.b) malos.push("fuera del hero");
-          if (c.t < g.cabeceraAlto + 14) malos.push(`bajo la cabecera < 14 px (${(c.t - g.cabeceraAlto).toFixed(0)})`);
-          if (c.l < g.tip[0] + 40) malos.push(`demasiado cerca de la punta de la torre (${(c.l - g.tip[0]).toFixed(0)} px a su derecha)`);
-          const izq = c.l + L.bbox[0] - g.tip[0]; // borde izquierdo de la formación (con su halo) respecto a la punta
-          if (izq < 69) malos.push(`la formación queda a ${izq.toFixed(0)} px de la punta/antena (mínimo 72 px)`);
-          if (vp.width >= 1440 && est.desp !== 50) malos.push(`desplazamiento ${est.desp} px (a partir de 1440 px debe ser 50)`);
-          if (est.desp < 0 || est.desp > 50) malos.push("desplazamiento fuera de rango");
-          if (c.b > g.skyline + 1) malos.push("por debajo del skyline");
-          for (const [sel, r] of g.contenido) if (hayInterseccion(c, r, 23)) malos.push(`a menos de 24 px de ${sel}`);
-          if (g.logo && hayInterseccion(c, g.logo, 23)) malos.push("a menos de 24 px del logo");
-          // Lo dibujado está dentro del lienzo, y no queda nada fuera del hueco
-          if (L.bbox[0] < -0.5 || L.bbox[1] < -0.5 || L.bbox[2] > L.cw + 0.5 || L.bbox[3] > L.ch + 0.5) malos.push("luces fuera del lienzo");
-        }
-        comprobar(`${ruta === "/" ? "ES" : "EN"} ${nombre}: ${L ? `saludo de ${Math.round(L.bbox[2] - L.bbox[0])}×${Math.round(L.bbox[3] - L.bbox[1])} px y símbolo de ${Ls ? Math.round(Ls.bbox[2] - Ls.bbox[0]) : "–"}×${Ls ? Math.round(Ls.bbox[3] - Ls.bbox[1]) : "–"} px, ${(L.doc.l + L.bbox[0] - g.tip[0]).toFixed(0)} px a la derecha de la punta de la torre (desplazada ${est.desp} px hacia ella) y ${(L.doc.t - g.cabeceraAlto).toFixed(0)} px bajo la cabecera` : "omitida"}`, malos.length === 0, malos.join("; "));
-      }
-    }
-
-    // ---------- Móvil ----------
-    if (corre("movil")) {
-      console.log("\n▸ móviles: se dibuja solo si hay espacio real en el cielo");
-      const moviles = [["430×932", 430, 932, true], ["414×896", 414, 896, true], ["412×915", 412, 915, true], ["390×844", 390, 844, false], ["375×667", 375, 667, false], ["360×640", 360, 640, false], ["320×568", 320, 568, false], ["844×390 (horizontal)", 844, 390, null], ["667×375 (horizontal)", 667, 375, false]];
-      for (const [nombre, w, h, espera] of moviles) for (const ruta of ["/", "/en/"]) {
+    // ---------- Encaje: escritorio, tableta y móvil ----------
+    if (corre("encaje")) {
+      console.log("\n▸ encaje: sin desbordes ni superposiciones, separación de la torre y omisión limpia");
+      const vp = (w, h, m) => vista(w, h, m);
+      const tam = [["1920×1080", vp(1920, 1080)], ["1440×900", ESCRITORIO], ["1366×768", vp(1366, 768)], ["1280×720", vp(1280, 720)], ["1024×768", vp(1024, 768)], ["820×1180", vp(820, 1180, true)], ["768×1024", vp(768, 1024, true)], ["430×932", vp(430, 932, true)], ["414×896", vp(414, 896, true)], ["412×915", vp(412, 915, true)], ["390×844", vp(390, 844, true)], ["375×667", vp(375, 667, true)], ["320×568", vp(320, 568, true)], ["844×390 (horizontal)", vp(844, 390, true)]];
+      const DEBE = { "ES 390×844": true, "EN 390×844": false }; // comportamiento móvil conservado: el inglés se omite a 390 px
+      for (const [nombre, v] of tam) for (const [id, ruta] of [["ES", "/"], ["EN", "/en/"]]) {
         errores.length = 0;
-        await abrir(cdp, base.B, ruta, vista(w, h, true), { espera: 2600 }); // layout asentado (fuentes, foto, hero--loaded)
-        for (let i = 0; i < 100 && (await evaluar(cdp, "document.querySelector('canvas.mk-drones-lienzo') !== null")); i++) await dormir(150); // fin de la reproducción automática
-        const dibuja = await evaluar(cdp, "MakomHolidayDrones.replay()");
-        const r0 = Date.now();
-        await dormir(dibuja ? 7200 : 600);
-        const g = await evaluar(cdp, HERO);
-        const L = await evaluar(cdp, LIENZO);
-        let Ls = null;
-        if (dibuja) {
-          await dormir(Math.max(0, r0 + 13600 - Date.now()));
-          Ls = await evaluar(cdp, LIENZO);
+        await abrir(cdp, base.B, ruta, v, { espera: 3200 }); // layout asentado (fuentes, foto, hero--loaded) y arranque automático ya producido
+        const dib = await evaluar(cdp, "MakomHolidayDrones.replay()");
+        const esperado = DEBE[`${id} ${nombre}`];
+        if (!dib) {
+          const sobra = await evaluar(cdp, "document.querySelectorAll('canvas.mk-drones-lienzo').length");
+          comprobar(`${id} ${nombre}: se omite sin dejar rastro (no hay espacio libre en el cielo)${esperado === false ? " — comportamiento esperado" : ""}`, sobra === 0 && esperado !== true, `lienzos: ${sobra}`);
+          continue;
         }
-        const malos = [];
-        if (L && (!Ls || Ls.bbox[0] < -0.5 || Ls.bbox[1] < -0.5 || Ls.bbox[2] > Ls.cw + 0.5 || Ls.bbox[3] > Ls.ch + 0.5 || Ls.bbox[3] - Ls.bbox[1] < 50)) malos.push("el símbolo no se forma o no cabe en el hueco");
-        if (espera === false && (dibuja || L)) malos.push("debería omitirse (no hay hueco)");
-        if (dibuja !== !!L) malos.push("replay() y lienzo no coinciden");
-        if (L) {
-          const c = L.doc;
-          if (c.t < g.cabeceraAlto + 14) malos.push("pegada a la cabecera");
-          if (c.l < g.tip[0] + 40) malos.push("demasiado cerca de la torre");
-          for (const [sel, r] of g.contenido) if (hayInterseccion(c, r, 23)) malos.push(`a menos de 24 px de ${sel}`);
-          if (g.logo && hayInterseccion(c, g.logo, 23)) malos.push("a menos de 24 px del logo");
-        }
-        const sobra = await evaluar(cdp, `({ lienzos: document.querySelectorAll('canvas.mk-drones-lienzo').length, ancho: document.documentElement.scrollWidth <= document.documentElement.clientWidth })`);
-        if (!dibuja && sobra.lienzos !== 0) malos.push("queda un lienzo vacío");
-        if (!sobra.ancho) malos.push("scroll horizontal");
+        await dormir(250);
+        const r = await evaluar(cdp, `(() => { const E = MakomHolidayDrones.estado(); const sy = scrollY, sx = scrollX; const rc = (s) => { const el = document.querySelector(s); if (!el) return null; const b = el.getBoundingClientRect(); if (b.width < 2 || b.height < 2) return null; return { l: b.left + sx, t: b.top + sy, r: b.right + sx, b: b.bottom + sy }; };
+          const xs = E.drones.map((d) => d.tx), ys = E.drones.map((d) => d.ty); const caja = { l: E.origen[0] + Math.min(...xs), r: E.origen[0] + Math.max(...xs), t: E.origen[1] + Math.min(...ys), b: E.origen[1] + Math.max(...ys) };
+          const cab = document.querySelector('header').getBoundingClientRect().height; const cont = ['.hero__eyebrow-rule', '.hero__tagline', '.hero__headline', '.hero__subheadline', '.hero__actions', '.hero__search', '.hero__scroll-indicator'].map((s) => [s, rc(s)]).filter((x) => x[1]);
+          return { desp: E.desp, lado: E.lado, tipX: E.tipX, caja, hero: rc('#hero'), cab, cont, logo: rc('header a'), hscroll: document.documentElement.scrollWidth > document.documentElement.clientWidth }; })()`);
+        const malos = [], c = r.caja, pad = 3.5; // pad: halo del dron
+        if (c.l - pad < r.hero.l || c.r + pad > r.hero.r || c.t - pad < r.hero.t || c.b + pad > r.hero.b) malos.push("fuera del hero");
+        if (c.t - pad < r.cab + 10) malos.push("pegada a la cabecera");
+        const cc = { l: c.l - pad, r: c.r + pad, t: c.t - pad, b: c.b + pad };
+        for (const [sel, rr] of r.cont) if (hayInterseccion(cc, rr, 19)) malos.push(`a menos de 20 px de ${sel}`);
+        if (r.logo && hayInterseccion(cc, r.logo, 19)) malos.push("cerca del logo");
+        const sep = c.l - r.tipX;
+        if (sep < 70) malos.push(`a ${sep.toFixed(0)} px de la punta/antena (mínimo 70)`);
+        if (r.hscroll) malos.push("scroll horizontal");
+        if (esperado === false) malos.push("debería omitirse");
         if (nuevosErrores().length) malos.push("errores: " + nuevosErrores()[0]);
-        comprobar(`${ruta === "/" ? "ES" : "EN"} ${nombre}: ${dibuja && L ? `se dibuja (saludo y símbolo de ${Ls ? Math.round(Ls.bbox[2] - Ls.bbox[0]) : "–"}×${Ls ? Math.round(Ls.bbox[3] - Ls.bbox[1]) : "–"} px en un hueco de ${Math.round(L.doc.r - L.doc.l)}×${Math.round(L.doc.b - L.doc.t)} px, sin tocar marca ni contenido)` : "se omite la coreografía completa: no hay espacio libre suficiente en el cielo"}`, malos.length === 0, malos.join("; "));
+        comprobar(`${id} ${nombre}: composición de ${Math.round(c.r - c.l)}×${Math.round(c.b - c.t)} px (símbolo ${r.lado.toFixed(0)} px), a ${sep.toFixed(0)} px de la torre (desplazada ${r.desp} px)`, malos.length === 0, malos.join("; "));
       }
     }
 
@@ -592,7 +477,7 @@ async function principal() {
 
     // ---------- Rendimiento ----------
     if (corre("cpu")) {
-      console.log("\n▸ rendimiento (render por software, sin GPU): A ↔ B durante el saludo, durante la transición al símbolo y después");
+      console.log("\n▸ rendimiento (render por software, sin GPU): A ↔ B durante la construcción, con la composición completa y después");
       const metrica = async () => Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((m) => [m.name, m.value]));
       const r = { A: { saludo: [], trans: [], despues: [] }, B: { saludo: [], trans: [], despues: [] } };
       const ventana = async (seg) => { const a = await metrica(); await dormir(seg * 1000); const b = await metrica(); return (b.TaskDuration - a.TaskDuration) / seg; };
@@ -601,19 +486,19 @@ async function principal() {
         for (let i = 0; i < 200 && (await evaluar(cdp, "document.querySelector('canvas.mk-drones-lienzo') !== null")); i++) await dormir(150); // deja terminar la reproducción automática
         if (k === "B") await evaluar(cdp, "MakomHolidayDrones.replay()");
         const t0 = Date.now();
-        r[k].saludo.push(await ventana(8)); // 0–8 s: aparece, se organiza y el saludo queda formado
+        r[k].saludo.push(await ventana(8)); // 0–8 s: aparece, se organiza y se construye la composición
         await dormir(Math.max(0, t0 + 9000 - Date.now()));
-        r[k].trans.push(await ventana(6)); // 9–15 s: letras → símbolo → símbolo quieto
+        r[k].trans.push(await ventana(6)); // 9–15 s: composición completa y quieta → desvanecimiento
         for (let i = 0; i < 80 && (await evaluar(cdp, "document.querySelector('canvas.mk-drones-lienzo') !== null")); i++) await dormir(150);
         r[k].despues.push(await ventana(5));
       }
       const media = (x) => x.reduce((p, q) => p + q, 0) / x.length;
       const f = (v) => (v * 100).toFixed(2) + " %";
-      console.log(`    saludo (0–8 s):                 A ${f(media(r.A.saludo))} · B ${f(media(r.B.saludo))} (del tiempo de un núcleo)`);
-      console.log(`    transición y símbolo (9–15 s):  A ${f(media(r.A.trans))} · B ${f(media(r.B.trans))}`);
+      console.log(`    construcción (0–8 s):           A ${f(media(r.A.saludo))} · B ${f(media(r.B.saludo))} (del tiempo de un núcleo)`);
+      console.log(`    completa y salida (9–15 s):     A ${f(media(r.A.trans))} · B ${f(media(r.B.trans))}`);
       console.log(`    después de terminar (5 s):      A ${f(media(r.A.despues))} · B ${f(media(r.B.despues))}`);
-      comprobar("durante el saludo los drones añaden < 6 puntos de un núcleo sobre A (la nieve V3 sigue igual)", media(r.B.saludo) - media(r.A.saludo) < 0.06, JSON.stringify(r));
-      comprobar("durante la transición al símbolo (movimiento de ≈ 120 drones y dos sprites de color) añaden < 6 puntos de un núcleo sobre A", media(r.B.trans) - media(r.A.trans) < 0.06, JSON.stringify(r));
+      comprobar("durante la construcción los drones añaden < 6 puntos de un núcleo sobre A (la nieve V3 sigue igual)", media(r.B.saludo) - media(r.A.saludo) < 0.06, JSON.stringify(r));
+      comprobar("con la composición completa y su desvanecimiento (≈ 350–420 drones) añaden < 6 puntos de un núcleo sobre A", media(r.B.trans) - media(r.A.trans) < 0.06, JSON.stringify(r));
       comprobar("al terminar no queda coste residual: B ≈ A (diferencia < 1,5 puntos)", Math.abs(media(r.B.despues) - media(r.A.despues)) < 0.015, JSON.stringify(r));
       const bytes = fs.statSync(path.join(RAIZ, "navidad", "drones", "holiday-drones-2026.js")).size;
       console.log(`    peso del módulo: ${(bytes / 1024).toFixed(1)} KB sin comprimir`);

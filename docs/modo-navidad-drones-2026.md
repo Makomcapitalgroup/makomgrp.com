@@ -1,39 +1,40 @@
 # MAKOM Holiday Drones (variante experimental del Modo Navidad 2026)
 
-Coreografía de luces de drones en el cielo del hero de la página principal: un saludo y, como cierre, el símbolo de MAKOM. **Experimental, opcional y desactivada por defecto.** No modifica la V3 aprobada del Modo Navidad (nieve, destellos, acumulación, suelo): ninguno de sus archivos ha cambiado.
+Formación de luces de drones en el cielo del hero de la página principal que reproduce el logotipo horizontal de MAKOM con el saludo «FELICES FIESTAS». **Experimental, opcional y desactivada por defecto.** No modifica la V3 aprobada del Modo Navidad (nieve, destellos, acumulación, suelo): ninguno de sus archivos ha cambiado.
 
-## Qué hace
+## Qué hace (composición «logotipo horizontal»)
 
-1. **Saludo.** ES: «¡Felices Fiestas!» · EN: «Season’s Greetings!», formado por puntos de luz individuales (202 drones en ES, 251 en EN), en blanco cálido, pequeños y separados. Las letras y los signos son trazos finos de una tipografía de línea propia muestreados a paso fijo; no hay texto sólido ni filtro de brillo. Los dos signos del español (¡ al principio, ! al final) son un trazo de drones más un punto aparte, con ≈ 9 px de aire respecto a la letra vecina; el ¡ baja de la línea base para no confundirse con una «i».
-2. **Símbolo de MAKOM.** Cuando el saludo ha estado formado unos 3 s, las letras se apagan suavemente y **128 de esos mismos drones** (los más cercanos al centro, por asignación de coste mínimo) viajan por trayectorias cortas y sin cruces hasta formar el símbolo oficial: las cuatro esquinas abiertas, con la esquina superior izquierda en terracota. Las letras que no viajan se apagan donde están.
-3. **Cierre.** El símbolo queda quieto ≥ 3 s y todas las luces se desvanecen gradualmente. Una sola vez, sin bucle ni reinicio por scroll; al terminar retira su lienzo y sus listeners.
+La formación reproduce la estructura del logotipo horizontal de MAKOM, sustituyendo «MAKOM CAPITAL GROUP» por el saludo:
 
-Duración total ≈ 17,5 s: aparece (0–1,6 s) → se organiza (2,2–5,8 s) → saludo formado y quieto (hasta ≈ 8,9 s) → letras que se apagan y drones que viajan (8,9–12 s) → símbolo quieto (≈ 12–15,2 s) → desvanecimiento (15,2–17,5 s). Empieza ≈ 1 s después de que el hero está cargado.
+```
+[símbolo]   FELICES        (EN: SEASON’S)
+            FIESTAS        (EN: GREETINGS)
+```
 
-Sin fuegos artificiales, flashes, estelas, sonido ni figuras adicionales. La nieve no cambia.
+- **Símbolo** a la izquierda, tal como estaba construido (128 drones, 32 de ellos terracota en la esquina superior izquierda; ver «Fidelidad del símbolo»).
+- **Dos líneas de texto** a la derecha, en mayúsculas de trazo fino hechas con puntos individuales: «FELICES» arriba y «FIESTAS» abajo, alineadas a la izquierda. En español las letras son algo más anchas (F, E y L un 20 %, T, C y S un 10 %, A un 6 %) y el espacio entre caracteres es un 28 % mayor (`CFG.es`); la versión inglesa usa la tipografía base, sin cambios. El bloque de texto tiene la altura del símbolo (la línea superior se alinea con su borde superior y la inferior con el inferior) y la separación símbolo–texto es el 26 % del lado del símbolo (28 % en el logotipo).
+- **Secuencia de izquierda a derecha, una sola vez** (≈ 15,1 s): luces tenues → el símbolo se forma primero (0,1–4,8 s) y, sin desaparecer, los drones siguen formando «FELICES» y «FIESTAS» hacia la derecha (2,0–8,9 s) → toda la composición queda formada a la vez y quieta ≥ 3,5 s (≈ 8,9–12,6 s) → desvanecimiento gradual. Sin bucle ni reinicio por scroll; al terminar retira su lienzo y sus listeners.
+- Mismos drones, luz, colores y movimientos (aparición tenue, viaje corto y suave con ligera curvatura, respiración casi imperceptible) que en el show aprobado. Sin fuegos artificiales, flashes, estelas, sonido ni figuras adicionales. La nieve no cambia.
 
 ## Fidelidad del símbolo
 
-La geometría es una copia literal de `assets/logos/makom-capital-group-symbol-negativo.svg` (viewBox −4,4 3,6 168,8 × 168,8): cuatro polilíneas de trazo 12,88 con remate cuadrado y esquina recta —brazos de 46 u, abertura de 36,8 u entre ejes, lado exterior de 141,68 u—; la primera polilínea (esquina superior izquierda) es `#B5472A` y las otras tres `#F5F2EE`. El módulo no dibuja líneas ni un cuadrado cerrado: cada dron es un punto de las dos filas que rellenan el grosor del trazo, con el mismo paso que las letras, y los brazos terminan donde terminan los del original.
-
-- **Color:** blanco cálido para las tres esquinas claras; terracota para los 32 drones de la esquina superior izquierda. Su luz es el terracota de marca algo aclarado en el núcleo (tono medido 15°; el de #B5472A es 12°) para que se lea como luz y no como un punto apagado.
-- **Tamaño:** lado de 56–80 px (80 px en escritorio, ≈ ⅕ del ancho del cielo libre), centrado en el mismo punto que el saludo y dentro de la misma zona de cielo. Se siente como una formación lejana, no como un segundo logotipo.
-- Si el recurso oficial cambiara, hay que actualizar la constante `SIMBOLO` del módulo; `node scripts/verificar-drones.js --solo simbolo` compara lo dibujado con el SVG del repositorio y falla si divergen.
+La geometría es una copia literal de `assets/logos/makom-capital-group-symbol-negativo.svg` (viewBox −4,4 3,6 168,8 × 168,8): cuatro polilíneas de trazo 12,88 con remate cuadrado y esquina recta —brazos de 46 u, abertura de 36,8 u entre ejes, lado exterior de 141,68 u—; la primera polilínea (esquina superior izquierda) es `#B5472A` y las otras tres `#F5F2EE`. El módulo no dibuja líneas ni un cuadrado cerrado: cada dron es un punto de las dos filas que rellenan el grosor del trazo y los brazos terminan donde terminan los del original. A escala máxima el símbolo mide 80 px y el paso entre drones es de 3,98 px, igual que en el show aprobado.
 
 ## Colocación
 
-El módulo calcula el cielo libre con la geometría real del hero: proyecta la fotografía (`object-fit: cover` + `object-position`) y toma la zona de cielo **a la derecha de la punta de la torre** y por encima del skyline; descuenta la cabecera (16 px) y recorta por cualquier contenido del hero con **24 px de aire**. Dentro del hueco elige una o dos líneas (la que dé el saludo más grande y legible, entre 1,75 y 2,15 px por unidad) y el símbolo se forma en el centro del saludo. **Si no cabe la coreografía completa (saludo legible y símbolo de ≥ 56 px), no dibuja nada.**
+El módulo calcula el cielo libre con la geometría real del hero: proyecta la fotografía (`object-fit: cover` + `object-position`) y toma la zona de cielo **a la derecha de la punta de la torre** y por encima del skyline; descuenta la cabecera (16 px) y recorta por cualquier contenido del hero con **24 px de aire**. La composición (símbolo + dos líneas) se dimensiona con el mayor tamaño legible (hasta 2,0 px por unidad) y se centra en el hueco. **Si no cabe con la escala mínima, no dibuja nada.**
 
 | Ventana | Resultado |
 |---|---|
-| ≥ 1280 px | Una línea: ES ≈ 291×39 px, EN ≈ 344×52 px; símbolo de 80 px. A 1440×900, ≥ 112 px a la derecha de la punta de la torre |
-| 768–1024 px | Una o dos líneas, siempre a la izquierda del texto del hero |
-| Móvil 412–430 px (vertical) y 844×390 | Se dibuja en dos líneas con símbolo de 70–80 px |
-| Móvil 414 px en EN, ≤ 390 px y 667×375 horizontal | Se omite: el hueco entre la cabecera y el texto no admite saludo y símbolo legibles |
+| ≥ 1280 px | ES ≈ 242×77 px, EN ≈ 268×77 px; símbolo de 80 px |
+| 768–1024 px | Misma composición a menor escala (símbolo de 53–80 px), siempre a la izquierda del texto del hero |
+| Móvil 412–430 px (vertical) y 844×390 | Símbolo de 58–67 px; ES y EN caben (en ES, algo menor que antes de ensanchar las letras) |
+| Móvil 390 px | ES cabe a la escala mínima (símbolo de 53 px); EN se omite |
+| Escala mínima | 1,28 px por unidad (puntos a ≈ 2,5 px). Si no cabe, no se dibuja nada |
 
 ## Desplazamiento hacia la torre
 
-Toda la coreografía (saludo, transición y símbolo, a la misma altura y con las mismas posiciones relativas) se desplaza hasta **50 px a la izquierda** para acercarla a la torre. El desplazamiento se adapta al espacio real: el borde izquierdo de la formación nunca queda a menos de **72 px de la punta y la antena** (`CFG.separaTorre`), y el lienzo permanece dentro del hero. A 1440×900 el desplazamiento es de 50 px (saludo ES a 109 px de la punta, EN a 84 px); en pantallas donde el margen es menor se reduce (EN a 1366×768: 36 px; EN a 1280×720: 27 px) y, si no hubiera margen, no se mueve. `CFG.desplazar` y `CFG.separaTorre` en el módulo.
+Toda la composición (a la misma altura y con las mismas posiciones relativas) se desplaza hasta **50 px a la izquierda** para acercarla a la torre. El desplazamiento se adapta al espacio real: el borde izquierdo de la formación nunca queda a menos de **72 px de la punta y la antena** (`CFG.separaTorre`), y el lienzo permanece dentro del hero. A 1440×900 el desplazamiento es de 50 px (saludo ES a 109 px de la punta, EN a 84 px); en pantallas donde el margen es menor se reduce (EN a 1366×768: 36 px; EN a 1280×720: 27 px) y, si no hubiera margen, no se mueve. `CFG.desplazar` y `CFG.separaTorre` en el módulo.
 
 ## Integración
 
@@ -60,11 +61,11 @@ B es un proxy de una copia de A que solo añade el `<script>` de los drones (y u
 ### Repetir la secuencia (solo vista previa)
 
 - Recargar la página principal, o pulsar **Alt+Shift+D** (Opción+Mayús+D) con ella abierta, o escribir `MakomHolidayDrones.replay()` en la consola. La tecla vive solo en el servidor de vista previa; el sitio público no tiene ningún control.
-- `MakomHolidayDrones.geometria()` devuelve el hueco, la escala, el texto y el lado del símbolo; `MakomHolidayDrones.estado()`, una instantánea de la reproducción (posición, brillo y color de cada dron).
+- `MakomHolidayDrones.geometria()` devuelve el hueco, la escala, el texto, el lado del símbolo y el ancho de la composición; `MakomHolidayDrones.estado()`, una instantánea de la reproducción (posición, brillo y color de cada dron).
 
 ## Capturas
 
-`node scripts/capturar-drones.js` guarda en `navidad/drones/capturas/` el saludo (7,4 s) y el símbolo (13,6 s) ya formados en B —página completa y recorte ampliado— y el mismo recorte en A sin drones, para ES/EN en escritorio, móvil y tableta.
+`node scripts/capturar-drones.js` guarda en `navidad/drones/capturas/` la composición a medio construir (6 s) y completa (11 s) en B —página completa y recorte ampliado— y el mismo recorte en A sin drones, para ES/EN en escritorio, móvil y tableta.
 
 ## Referencia de la V3 aprobada
 
@@ -83,6 +84,6 @@ node scripts/verificar-drones.js    # referencia V3, secuencia ES/EN, símbolo o
 ## Limitaciones
 
 - El cielo libre está definido en coordenadas de la fotografía actual (`CFG.cielo` en el módulo): si se cambia la imagen del hero o su encuadre, hay que revisarlo.
-- Con hueco justo (414 px) la coreografía puede aparecer en ES y omitirse en EN, porque el texto en inglés ocupa más.
-- Con el símbolo en el centro del saludo, solo viajan los drones cercanos al centro; las letras de los extremos se apagan en su sitio (por eso los trayectos son cortos, ≤ 21 % del ancho del saludo).
+- En EN el texto es más ancho (SEASON’S / GREETINGS): a 390 px de ancho se omite, aunque en ES cabe.
+- `scripts/verificar-drones.js` y `scripts/capturar-drones.js` (tiempos de captura ya actualizados) describen todavía la versión anterior (saludo + transición al símbolo): hay que actualizar sus expectativas antes de publicar esta rama.
 - Las medidas de CPU se tomaron con render por software, sin GPU.
