@@ -1,0 +1,122 @@
+{
+  "amenidades": [
+    "piscina",
+    "gimnasio",
+    "seguridad-24-7",
+    "planta-electrica",
+    "pet-friendly",
+    "bbq",
+    "lobby",
+    "cerradura-digital"
+  ],
+  "ubicacionPublicaEn": "Coco del Mar, Panama City",
+  "tituloEn": "Ready-to-move-in apartments for sale in Coco del Mar, Panama City",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": true,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "longitud": "-79.497",
+    "latitud": "8.996"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 356522,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": [
+      {
+        "etiqueta": " 2 recámaras",
+        "monto": 356522
+      },
+      {
+        "etiqueta": "Penthouses",
+        "monto": 556425,
+        "etiquetaEn": "Penthouses"
+      }
+    ]
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-entrega-inme-20261211-d2682fdf.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-entrega-inme-20261211-04f0b3ea.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-entrega-inme-20261211-e4c5b054.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261211-ab2f928a.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-entrega-inme-20261211-1049f3cb.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-entrega-inme-20261211-1a21e47d.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-entrega-inme-20261211-0db7699e.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-entrega-inme-20261211-a81427f2.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-entrega-inme-20261211-001bd7ed.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-de-entrega-inme-20261211-7945f4b0.jpg",
+        "portada": true
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "habitacionesDesde": false,
+    "banosDesde": false,
+    "habitaciones": 2,
+    "banos": 2,
+    "estacionamientos": 1,
+    "metrajeTotal": 89,
+    "anoConstruccion": 2026
+  },
+  "mostrarEnHome": true,
+  "zona": "coco-del-mar",
+  "descripcion": "\nApartamentos en venta en Coco del Mar, sobre la Vía Cincuentenario, con salida rápida al Corredor Sur, Calle 50 y Panamá Viejo.\n\nResidencias de 2 recámaras desde 89 m² y penthouses de hasta 177 m², con vista al mar o al Parque Omar. Desde $356,522.50.\n\nCocina con muebles italianos, balcón, área de lavandería, porcelanato importado y techos de 2.70 m. Los modelos más amplios suman cuarto de empleada y walk-in closet.\n\nPiscina climatizada con jacuzzi, cancha de pádel techada, gimnasio, cine, Kids Club y pets park en tres niveles de áreas sociales.\n\nAgenda tu visita con MAKOM Properties y conoce el proyecto.",
+  "planos": [],
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "corregimiento": "",
+    "distrito": "Panamá",
+    "sector": "Coco del Mar",
+    "edificioPH": "PH NEXT"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "\nApartments for sale in Coco del Mar, on Vía Cincuentenario, with quick access to Corredor Sur, Calle 50 and Panamá Viejo.\n\nTwo-bedroom residences from 89 m² and penthouses of up to 177 m², with sea or Parque Omar views. From $356,522.50.\n\nKitchen with Italian cabinetry, balcony, laundry area, imported porcelain tile and 2.70 m ceilings. The larger models add a maid's room and walk-in closet.\n\nHeated pool with jacuzzi, covered padel court, gym, cinema, Kids Club and pet park across three levels of social areas.\n\nSchedule your visit with MAKOM Properties and discover the project.",
+  "operacion": "venta",
+  "ubicacionPublica": "Coco del Mar, Ciudad de Panamá",
+  "titulo": "Apartamentos de entrega inmediata en venta en Coco del Mar, Panamá",
+  "fechaEntrega": "inmediata",
+  "detalles": [
+    "lavanderia",
+    "balcon",
+    "cuarto-empleada",
+    "walk-in-closet",
+    "vista-mar",
+    "vista-parque"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
