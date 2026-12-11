@@ -1,0 +1,127 @@
+{
+  "amenidades": [
+    "piscina",
+    "gimnasio",
+    "lobby",
+    "garita-seguridad",
+    "cerradura-digital",
+    "planta-electrica-total",
+    "coworking",
+    "area-social",
+    "rooftop",
+    "area-scooter",
+    "bbq",
+    "pet-friendly"
+  ],
+  "ubicacionPublicaEn": "Coco del Mar, Panama City",
+  "tituloEn": "Apartments with walk-in closet and balcony for sale in Coco del Mar, Panama City",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": true,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "latitud": "8.996",
+    "longitud": "-79.497"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 236880,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": [
+      {
+        "etiqueta": "1 recámara",
+        "etiquetaEn": "1 bedroom",
+        "monto": 236880
+      },
+      {
+        "etiqueta": "2 recámaras",
+        "etiquetaEn": "2 bedrooms",
+        "monto": 303450
+      },
+      {
+        "etiqueta": "3 recámaras",
+        "monto": 417690
+      }
+    ]
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261211-23277ff8.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-con-walk-in-clo-20261211-e936f5e1.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-con-walk-in-clo-20261211-1ad0d40a.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-con-walk-in-clo-20261211-4f982cdf.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-con-walk-in-clo-20261211-326e7380.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-con-walk-in-clo-20261211-d3494aa8.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-con-walk-in-clo-20261211-a2bfc855.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-con-walk-in-clo-20261211-4c000aa9.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-con-walk-in-clo-20261211-6c15efcc.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-con-walk-in-clo-20261211-92324932.jpg",
+        "portada": true
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "habitacionesDesde": true,
+    "banosDesde": true,
+    "habitacionesMaximo": "",
+    "banosMaximo": ""
+  },
+  "mostrarEnHome": true,
+  "zona": "coco-del-mar",
+  "descripcion": "Proyecto residencial en construcción en Coco del Mar, con acceso rápido a Calle 50, Vía Porras y Corredor Sur.\n\nApartamentos de 1, 2 y 3 recámaras desde $236,880. Los de 1 recámara parten de 56 m², los de 2 recámaras de 82 m² y los de 3 recámaras de 117 m².\n\nCocina con isla, ventanales de piso a techo, balcón, walk-in closet en la recámara principal y vistas al mar o a la ciudad, según el modelo.\n\nPiscina semiolímpica de 25 metros en el rooftop, gimnasio con ring de boxeo, spa con sauna, cine, coworking y pádel.\n\nAgenda tu visita con MAKOM Properties y conoce el apartamento modelo.",
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "distrito": "Panamá",
+    "sector": "Coco del Mar",
+    "edificioPH": "PH 5CERO4 Park & Residences"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "Residential project under construction in Coco del Mar, with quick access to Calle 50, Via Porras and Corredor Sur.\n\n1, 2 and 3-bedroom apartments from $236,880. One-bedrooms start at 56 m², two-bedrooms at 82 m² and three-bedrooms at 117 m².\n\nIsland kitchen, floor-to-ceiling windows, balcony, walk-in closet in the main bedroom and sea or city views, depending on the model.\n\nA 25-meter semi-Olympic rooftop pool, gym with boxing ring, spa with sauna, cinema, coworking and padel.\n\nSchedule your visit with MAKOM Properties and tour the model apartment.",
+  "operacion": "venta",
+  "ubicacionPublica": "Coco del Mar, Ciudad de Panamá",
+  "titulo": "Apartamentos con walk-in closet y balcón en venta en Coco del Mar, Panamá",
+  "fechaEntrega": "futura",
+  "detalles": [
+    "lavanderia",
+    "balcon",
+    "walk-in-closet",
+    "cocina-abierta",
+    "vista-mar",
+    "vista-ciudad",
+    "den"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
