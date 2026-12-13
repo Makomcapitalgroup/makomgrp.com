@@ -2,45 +2,72 @@
   "amenidades": [
     "rooftop",
     "pet-friendly",
-    "garita-seguridad"
+    "garita-seguridad",
+    "lobby"
   ],
-  "tituloEn": "1, 2 AND 3 BEDROOM APARTMENTS — FROM $120,000 ON AV. BALBOA",
+  "tituloEn": "Apartments for sale steps from Avenida Balboa, Panama City",
   "referenciaMakom": "MKW-RE-019",
+  "asesor": "loyra-flores",
   "mapa": {
-    "activo": false,
+    "activo": true,
     "precision": "aproximada",
-    "nivelZoom": 15
+    "nivelZoom": 15,
+    "latitud": "8.972",
+    "longitud": "-79.533"
   },
   "estado": "disponible",
   "precio": {
     "moneda": "USD",
-    "monto": 120000
+    "monto": 120000,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": [
+      {
+        "etiqueta": "1 recámara",
+        "monto": 120000
+      },
+      {
+        "etiqueta": "2 recámaras",
+        "monto": 150000
+      },
+      {
+        "etiqueta": "3 recámaras",
+        "monto": 195000
+      }
+    ]
   },
   "fotografias": {
     "galeria": [
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/02_sala_apto_1.jpg.jpeg"
+        "archivo": "/assets/propiedades/uploads/02_sala_apto_1.jpg.jpeg",
+        "portada": false
       },
       {
-        "portada": true,
-        "archivo": "/assets/propiedades/uploads/04_recamara_principal_apto_1.jpg.jpeg"
+        "archivo": "/assets/propiedades/uploads/07_cocina_apto_2.jpg.jpeg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/07_cocina_apto_2.jpg.jpeg"
+        "archivo": "/assets/propiedades/uploads/04_recamara_principal_apto_1.jpg.jpeg",
+        "portada": false
       },
       {
-        "portada": true,
-        "archivo": "/assets/propiedades/uploads/10_sala_comedor_apto_3.jpg.jpeg"
+        "archivo": "/assets/propiedades/uploads/mkw-re-019-20261213-28984415.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/15_fachada_1.jpg.jpeg"
+        "archivo": "/assets/propiedades/uploads/mkw-re-019-20261213-ad7aeec4.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/18_sky_lounge.jpg.jpeg"
+        "archivo": "/assets/propiedades/uploads/15_fachada_1.jpg.jpeg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/18_sky_lounge.jpg.jpeg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/10_sala_comedor_apto_3.jpg.jpeg",
+        "portada": true
       }
     ]
   },
@@ -48,26 +75,30 @@
     "habitaciones": 1,
     "banos": 2,
     "metrajeInterno": 35,
-    "metrajeTotal": ""
+    "metrajeTotal": "",
+    "anoConstruccion": 2027
   },
   "mostrarEnHome": false,
-  "descripcion": "Apartamentos de 1, 2 y 3 recámaras en el corazón de la ciudad, a pasos de la Avenida Balboa y cerca de una estación del metro.\n\n**Desde $120,000**, con opciones desde 35 m² hasta 63 m², en distintas tipologías según disponibilidad.\n\nEl proyecto ofrece rooftop, jacuzzi, área BBQ, concepto eco friendly y espacios pet friendly.\n\nUbicado en una zona céntrica, bien conectada por transporte público y cerca de la Avenida Balboa.\n\n¿Quieres conocer disponibilidad y precios actuales? Contáctanos y te mostramos las opciones disponibles.",
+  "zona": "ciudad-de-panama-general",
+  "descripcion": "Apartamentos de 1, 2 y 3 recámaras en venta **a pasos de la Avenida Balboa** y cerca de una estación del metro, en una zona céntrica y bien conectada de la ciudad.\n\nEl proyecto tiene 63 apartamentos de 35 a 63 m², con precios **desde $120,000** en preventa. Precios y disponibilidad sujetos a confirmación.\n\nCuenta con **rooftop, jacuzzi y área BBQ**, coworking, concepto eco friendly, espacios pet friendly y servicio de valet con costo adicional.\n\nAgenda tu visita con MAKOM Properties y conoce los modelos disponibles.",
   "ubicacionInterna": {
     "provincia": "Panamá",
     "distrito": "Panamá",
-    "sector": "Corazón de la ciudad, cerca de la Avenida Balboa"
+    "sector": "Corazón de la ciudad, cerca de la Avenida Balboa",
+    "edificioPH": "PH TERRA"
   },
   "tipo": "apartamento",
   "categoriaGeneral": "residencial",
-  "descripcionEn": "1, 2 and 3-bedroom apartments in the heart of the city, steps from Avenida Balboa and close to a metro station.\n\n**Starting from $120,000**, with options from 35 m² to 63 m², across different layouts depending on availability.\n\nThe project offers a rooftop, jacuzzi, BBQ area, an eco-friendly concept and pet-friendly spaces.\n\nLocated in a central, well-connected area near public transportation and close to Avenida Balboa.\n\nWant to know current availability and pricing? Contact us and we'll show you the available options.",
+  "descripcionEn": "1, 2 and 3-bedroom apartments for sale **steps from Avenida Balboa** and close to a metro station, in a central, well-connected area of the city.\n\nThe project has 63 apartments from 35 to 63 m², with pre-sale prices **starting at $120,000**. Prices and availability are subject to confirmation.\n\nIt features a **rooftop with jacuzzi and BBQ area**, coworking, an eco-friendly concept, pet-friendly spaces and valet service at an additional cost.\n\nSchedule your visit with MAKOM Properties and discover the available models.",
   "operacion": "venta",
   "ubicacionPublica": "Corazón de la ciudad, a pasos de la Avenida Balboa y cerca de una estación del metro",
-  "titulo": "APARTAMENTOS DESDE $120,000 EN AV. BALBOA",
+  "titulo": "Apartamentos en venta a pasos de Avenida Balboa, Panamá",
   "fechaEntrega": "futura",
   "detalles": [
-    "balcon",
     "cocina-abierta",
-    "vista-ciudad"
+    "vista-ciudad",
+    "vista-mar",
+    "lavanderia"
   ],
   "seo": {
     "noIndex": false
