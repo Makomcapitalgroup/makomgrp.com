@@ -7,72 +7,120 @@
     "coworking",
     "parque-infantil",
     "rooftop",
-    "bbq"
+    "bbq",
+    "cerradura-digital",
+    "lounge-social"
   ],
+  "tituloEn": "Apartments for sale on Vía Cincuentenario, Coco del Mar, Panama City",
   "referenciaMakom": "MKW-RE-025",
+  "asesor": "loyra-flores",
   "mapa": {
-    "activo": false,
+    "activo": true,
     "precision": "aproximada",
-    "nivelZoom": 15
+    "nivelZoom": 15,
+    "latitud": "8.996",
+    "longitud": "-79.497"
   },
   "estado": "disponible",
   "precio": {
     "moneda": "USD",
-    "monto": 293040
+    "monto": 293040,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": [
+      {
+        "etiqueta": "1 recámara",
+        "monto": 293040
+      },
+      {
+        "etiqueta": "2 recámaras ",
+        "monto": 334259
+      },
+      {
+        "etiqueta": "3 recámaras",
+        "monto": 499560
+      }
+    ]
   },
   "fotografias": {
     "galeria": [
       {
-        "portada": true,
-        "archivo": "/assets/propiedades/uploads/a19_n07-24_apart-b_1_v1.jpg"
+        "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-debf4f78.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/a19_n00-lobby-cafe_lowres.jpg"
+        "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-2de813ec.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/a19_n00-exterior-1_v1.jpg"
+        "archivo": "/assets/propiedades/uploads/a19_n00-lobby-cafe_lowres.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/a19_fachada-closeup_2_v1.jpg"
+        "archivo": "/assets/propiedades/uploads/a19_n00-exterior-1_v1.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/captura-de-pantalla-2026-10-13-a-la-s-12.17.59 p. m..png"
+        "archivo": "/assets/propiedades/uploads/a19_fachada-closeup_2_v1.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/captura-de-pantalla-2026-10-13-a-la-s-12.09.15 p. m..png"
+        "archivo": "/assets/propiedades/uploads/captura-de-pantalla-2026-10-13-a-la-s-12.17.59 p. m..png",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-69a64fb1.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-3c5034ef.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-2485695b.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/captura-de-pantalla-2026-10-13-a-la-s-12.09.15 p. m..png",
+        "portada": true
       }
     ]
   },
   "detallesCuantitativos": {
+    "banosDesde": true,
     "habitaciones": 1,
+    "anoConstruccion": 2027,
+    "habitacionesMaximo": "",
+    "estacionamientos": 1,
+    "habitacionesDesde": true,
     "banos": 1,
-    "estacionamientos": 1
+    "banosMaximo": "",
+    "metrajeTotal": 74
   },
   "mostrarEnHome": true,
-  "descripcion": "**Apartamentos de 1, 2 y 3 recámaras en Coco del Mar**, entre el Parque Omar y la Bahía de Panamá, en un proyecto de 26 niveles con 104 apartamentos.\n\n**Datos principales:** desde $293,040 · desde 74 m² · 1 recámara y 1 baño · balcón en todas las unidades. También hay opciones de 2 recámaras (95 a 104 m²), 3 recámaras (138 m²) y una tipología de 210 m² con cuarto de servicio.\n\n**Amenidades:** piscina, gimnasio, coworking, salón de niños y área de mascotas.\n\n**Ubicación:** Coco del Mar, junto al Parque Omar y la Bahía de Panamá.\n\nConsulta con MAKOM disponibilidad, planos y precios actualizados.",
+  "zona": "coco-del-mar",
+  "descripcion": "Torre residencial de 26 niveles en **Coco del Mar**, sobre Vía Cincuentenario, entre el Parque Omar y la Bahía de Panamá.\n\nApartamentos de 1, 2 y 3 recámaras, de 74 a 210 m², **desde $293,040**, todos con balcón y estacionamiento.\n\nPiscina, gimnasio, coworking, lounge para residentes y un **parque frontal con sendero**. Lobby con conserjería y cuarto de bicicletas.\n\nAgenda tu visita con MAKOM Properties y consulta la disponibilidad actual.",
   "ubicacionInterna": {
     "provincia": "Panamá",
     "distrito": "Panamá",
-    "sector": "Coco del Mar"
+    "sector": "Coco del Mar",
+    "edificioPH": "PH A19"
   },
   "tipo": "apartamento",
   "categoriaGeneral": "residencial",
-  "descripcionEn": "**1, 2 and 3 bedroom apartments in Coco del Mar**, between Parque Omar and Panama Bay, in a 26-story project with 104 apartments.\n\n**Key details:** from $293,040 · from 74 m² · 1 bedroom and 1 bathroom · balcony in every unit. Also available: 2 bedrooms (95 to 104 m²), 3 bedrooms (138 m²) and a 210 m² type with maid's quarters.\n\n**Amenities:** pool, gym, coworking, kids' room and pet area.\n\n**Location:** Coco del Mar, next to Parque Omar and Panama Bay.\n\nAsk MAKOM about availability, floor plans and current prices.",
+  "descripcionEn": "Residential tower of 26 floors in **Coco del Mar**, on Vía Cincuentenario, between Parque Omar and Panama Bay.\n\n1, 2 and 3-bedroom apartments from 74 to 210 m², **from $293,040**, all with a balcony and parking.\n\nPool, gym, coworking, residents' lounge and a **front park with a walking path**. Lobby with concierge and bicycle room.\n\nSchedule your visit with MAKOM Properties and check current availability.",
   "operacion": "venta",
   "ubicacionPublica": "Coco del Mar, Ciudad de Panamá",
-  "titulo": "APARTAMENTOS DE 1 A 3 RECÁMARAS — DESDE $293,040 EN COCO DEL MAR",
+  "titulo": "Apartamentos en venta en Vía Cincuentenario, Coco del Mar, Panamá",
   "fechaEntrega": "futura",
   "detalles": [
     "vista-ciudad",
-    "vista-parque"
+    "vista-parque",
+    "balcon",
+    "bano-empleada",
+    "cuarto-empleada",
+    "cocina-abierta"
   ],
   "seo": {
     "noIndex": false
-  },
-  "zona": "coco-del-mar"
+  }
 }
