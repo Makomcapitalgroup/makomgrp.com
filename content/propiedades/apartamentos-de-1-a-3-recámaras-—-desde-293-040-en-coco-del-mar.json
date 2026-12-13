@@ -48,6 +48,14 @@
         "portada": false
       },
       {
+        "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-26f03b82.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/captura-de-pantalla-2026-10-13-a-la-s-12.09.15 p. m..png",
+        "portada": false
+      },
+      {
         "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-2de813ec.jpg",
         "portada": false
       },
@@ -60,16 +68,12 @@
         "portada": false
       },
       {
-        "archivo": "/assets/propiedades/uploads/a19_fachada-closeup_2_v1.jpg",
-        "portada": false
-      },
-      {
         "archivo": "/assets/propiedades/uploads/captura-de-pantalla-2026-10-13-a-la-s-12.17.59 p. m..png",
         "portada": false
       },
       {
         "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-69a64fb1.jpg",
-        "portada": false
+        "portada": true
       },
       {
         "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-3c5034ef.jpg",
@@ -78,10 +82,6 @@
       {
         "archivo": "/assets/propiedades/uploads/mkw-re-025-20261213-2485695b.jpg",
         "portada": false
-      },
-      {
-        "archivo": "/assets/propiedades/uploads/captura-de-pantalla-2026-10-13-a-la-s-12.09.15 p. m..png",
-        "portada": true
       }
     ]
   },
