@@ -11,10 +11,14 @@
     "salon-eventos",
     "cancha-deportiva",
     "pet-friendly",
-    "estacionamientos-techados"
+    "estacionamientos-techados",
+    "planta-electrica",
+    "seguridad-24-7",
+    "bbq",
+    "lounge-social"
   ],
   "ubicacionPublicaEn": "Albrook, Panama City",
-  "tituloEn": "Forest-View Apartment — 2 Bedrooms, Albrook",
+  "tituloEn": "TÍTULO EN INGLÉS Apartment surrounded by nature in Albrook, Panama",
   "referenciaMakom": "MKW-RE-005",
   "mapa": {
     "activo": true,
@@ -26,29 +30,47 @@
   "estado": "disponible",
   "precio": {
     "moneda": "USD",
-    "monto": 179550
+    "monto": 179550,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": []
   },
   "fotografias": {
     "galeria": [
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/photo-2026-08-19-10-15-04.jpg"
+        "archivo": "/assets/propiedades/uploads/photo-2026-08-19-10-15-04.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/photo-2026-08-19-10-15-03.jpg"
+        "archivo": "/assets/propiedades/uploads/photo-2026-08-19-10-15-03.jpg",
+        "portada": false
       },
       {
-        "portada": true,
-        "archivo": "/assets/propiedades/uploads/foto-21-3-26-1-30-00-p-m.jpg"
+        "archivo": "/assets/propiedades/uploads/foto-21-3-26-1-30-00-p-m.jpg",
+        "portada": true
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/photo-2026-08-19-10-15-03-2.jpg"
+        "archivo": "/assets/propiedades/uploads/photo-2026-08-19-10-15-03-2.jpg",
+        "portada": false
       },
       {
-        "portada": false,
-        "archivo": "/assets/propiedades/uploads/9.jpg"
+        "archivo": "/assets/propiedades/uploads/9.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-005-20261213-4a90612b.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-005-20261213-3935f7d4.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-005-20261213-119ef958.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/mkw-re-005-20261213-817e97d0.jpg",
+        "portada": false
       }
     ]
   },
@@ -56,29 +78,36 @@
     "habitaciones": 2,
     "banos": 1,
     "estacionamientos": 1,
-    "metrajeInterno": 63
+    "metrajeInterno": 63,
+    "habitacionesMaximo": "",
+    "banosMaximo": "",
+    "banosDesde": true,
+    "anoConstruccion": 2026
   },
   "mostrarEnHome": true,
   "zona": "albrook",
   "ordenHome": 4,
-  "descripcion": "Despierta rodeado de naturaleza sin salir de la ciudad: este apartamento de esquina en PH Forest Gate, Albrook, ofrece **vista al bosque**, **balcón propio** y **63 m² bien distribuidos** en 2 recámaras y 1 baño. De pronta entrega.\n\nAcabados de calidad: closets con puertas corredizas, cocina con muebles modulares hidrófugos, sobre de cuarzo, fregador undermount, puertas HOPSA, cerraduras Kwikset y **cerradura digital en la entrada principal.**\n\nEl proyecto cuenta con **piscina con área para eventos**, BBQ/grill, parque infantil, área para mascotas, lounge social/coworking y **gimnasio de alto rendimiento**, además de un club deportivo al natural con cancha multiuso iluminada, **cancha de pádel techada e iluminada**, área de chill out y mesa de ping pong.\n\nAgenda tu visita y conoce este apartamento.",
+  "descripcion": "Apartamentos en **Albrook**, rodeados de naturaleza y con fácil acceso a la ciudad, en PH Forest Gate. Disponibles unidades de **2 recámaras desde $179,550** (63 m², 1 baño, balcón), listas para habitar y con opciones de 2 baños.\n\nEl proyecto ofrece **piscina con área para eventos**, gimnasio de alto rendimiento, lounge social y coworking, parque infantil, área para mascotas, zona de BBQ y un club deportivo con **cancha de pádel techada** e iluminada. Los apartamentos incluyen cocina con sobre de cuarzo, estufa y horno, y cerradura digital en la entrada principal.\n\nAgenda tu visita y conoce Forest Gate.",
   "ubicacionInterna": {
     "provincia": "Panamá",
     "distrito": "Panama",
-    "sector": "Albrook"
+    "sector": "Albrook",
+    "edificioPH": "PH FOREST GATE"
   },
   "tipo": "apartamento",
   "categoriaGeneral": "residencial",
-  "descripcionEn": "Wake up surrounded by nature without leaving the city: this corner apartment at PH Forest Gate, Albrook, offers a **forest view**, a **private balcony**, and **63 well-distributed m²** across 2 bedrooms and 1 bathroom. Ready for prompt delivery.\n\nQuality finishes: sliding-door closets, kitchen with moisture-resistant modular cabinets, quartz countertop, undermount sink, HOPSA doors, Kwikset locks, and a **digital lock at the main entrance.**\n\nThe project features a **pool with an event area**, BBQ/grill, playground, pet area, social/coworking lounge, and a **high-performance gym**, plus an outdoor sports club with a lit multi-use court, a **covered, lit paddle court**, a chill-out area, and a ping pong table.\n\nSchedule your visit and see this apartment for yourself.",
+  "descripcionEn": "\nApartments in **Albrook**, surrounded by nature with easy access to the city, at PH Forest Gate. Available now: **2-bedroom units from $179,550** (63 m², 1 bathroom, balcony), with 2-bathroom options.\n\nThe project offers a **pool with an events area**, a high-performance gym, social lounge and coworking, playground, pet area, BBQ zone and a sports club with a covered, lit **padel court**. Apartments include a kitchen with quartz countertops, stove and oven, and a digital lock at the main entrance.\n\nSchedule your visit and discover Forest Gate.",
   "operacion": "venta",
   "ubicacionPublica": "Albrook, Ciudad de Panamá",
-  "titulo": "Apartamento Rodeado de Naturaleza / 2 recámaras /  Albrook ",
+  "titulo": "Apartamento rodeado de naturaleza en Albrook, Panamá",
   "fechaEntrega": "inmediata",
   "detalles": [
     "lavanderia",
     "balcon",
     "cocina-abierta",
-    "vista-parque"
+    "vista-parque",
+    "terraza",
+    "jardin"
   ],
   "seo": {
     "noIndex": false
