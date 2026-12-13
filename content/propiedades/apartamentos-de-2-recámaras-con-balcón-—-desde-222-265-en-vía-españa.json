@@ -7,19 +7,37 @@
     "planta-electrica",
     "area-social",
     "coworking",
-    "estacionamientos-techados"
+    "estacionamientos-techados",
+    "parque-infantil",
+    "bbq",
+    "pet-friendly",
+    "lounge-social"
   ],
-  "tituloEn": "2-BEDROOM APARTMENTS WITH BALCONY — FROM $222,265 ON VÍA ESPAÑA",
+  "tituloEn": "Apartamentos a pasos del Metro Fernández de Córdoba en venta en Vía España, Panamá",
   "referenciaMakom": "MKW-RE-018",
+  "asesor": "loyra-flores",
   "mapa": {
-    "activo": false,
+    "activo": true,
     "precision": "aproximada",
-    "nivelZoom": 15
+    "nivelZoom": 15,
+    "latitud": "8.997",
+    "longitud": "-79.519"
   },
   "estado": "disponible",
   "precio": {
     "moneda": "USD",
-    "monto": 222265
+    "monto": 219345,
+    "fechaReferencia": "2026-12",
+    "preciosEspecificos": [
+      {
+        "etiqueta": "2 recámaras",
+        "monto": 219345
+      },
+      {
+        "etiqueta": "3 recámaras",
+        "monto": 273630
+      }
+    ]
   },
   "fotografias": {
     "galeria": [
@@ -49,29 +67,33 @@
     "habitaciones": 2,
     "banos": 2,
     "estacionamientos": 1,
-    "metrajeTotal": 73
+    "metrajeTotal": 73,
+    "anoConstruccion": 2025,
+    "habitacionesMaximo": "",
+    "habitacionesDesde": true
   },
   "mostrarEnHome": true,
   "zona": "via-espana",
   "ordenHome": 1,
-  "descripcion": "Proyecto residencial en preventa sobre Vía España, con torre de 43 pisos y áreas sociales en dos niveles. Incluye plaza comercial y centro médico con acceso independiente.\n\n**Precio desde $222,265** — apartamentos de 70 a 99 m², 2 y 3 recámaras. Modelos de 70-73 m² con balcón y 1 estacionamiento; modelo de 80 m² con balcón y estacionamiento doble. También hay unidades tipo dúplex de mayor tamaño (93-140 m²).\n\n**Amenidades:** piscina, gimnasio, spa con sauna y jacuzzi, cine, cancha de squash y salón de coworking.\n\nA pocos pasos del Metro Fernández de Córdoba, cerca de Super 99, Riba Smith, hospitales y colegios de la zona.\n\nConsulta con un asesor de MAKOM la disponibilidad y precio vigente según piso y modelo.\n\n¿Quieres conocer disponibilidad y precios actuales? Contáctanos y te mostramos las opciones disponibles.",
+  "descripcion": "Torre residencial en **Vía España**, a pocos pasos del Metro Fernández de Córdoba, con plaza comercial y consultorios médicos en el complejo.\n\nApartamentos de 2 y 3 recámaras, de 70 a 93 m², **desde $219,345**. Los de 2 recámaras incluyen balcón y estacionamiento.\n\nPiscina con gazebos, gimnasio, sala de cine, **spa** con sauna y jacuzzi, canchas deportivas y coworking.\n\nAgenda tu visita con MAKOM Properties y conoce la disponibilidad actual.",
   "ubicacionInterna": {
     "provincia": "Panamá",
     "distrito": "Panamá",
-    "sector": " Vía España"
+    "sector": " Vía España",
+    "edificioPH": "PH RISE"
   },
   "tipo": "apartamento",
   "categoriaGeneral": "residencial",
-  "descripcionEn": "",
+  "descripcionEn": "Residential tower on **Vía España**, a short walk from Fernández de Córdoba Metro station, with a commercial plaza and medical offices in the complex.\n\n2 and 3-bedroom apartments, from 70 to 93 m², **from $219,345**. The 2-bedroom units include a balcony and parking.\n\nPool with gazebos, gym, movie room, **spa** with sauna and jacuzzi, sports courts and coworking.\n\nSchedule your visit with MAKOM Properties and check current availability.",
   "operacion": "venta",
   "ubicacionPublica": "Vía España, Ciudad de Panamá",
-  "titulo": "APARTAMENTOS DE 2 RECÁMARAS CON BALCÓN — DESDE $222,265 EN VÍA ESPAÑA",
+  "titulo": "Apartamentos a pasos del Metro Fernández de Córdoba en venta en Vía España, Panamá",
   "fechaEntrega": "inmediata",
   "detalles": [
     "lavanderia",
     "balcon",
-    "cocina-cerrada",
-    "vista-ciudad"
+    "vista-ciudad",
+    "cocina-abierta"
   ],
   "seo": {
     "noIndex": false
