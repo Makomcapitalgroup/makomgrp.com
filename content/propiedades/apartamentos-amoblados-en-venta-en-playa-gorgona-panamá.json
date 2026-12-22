@@ -1,0 +1,103 @@
+{
+  "amenidades": [
+    "piscina",
+    "garita-seguridad",
+    "lobby",
+    "elevadores",
+    "cancha-deportiva",
+    "gimnasio"
+  ],
+  "tituloEn": "Furnished apartments for sale in Playa Gorgona, Panama",
+  "referenciaMakom": "PENDIENTE-ASIGNACION",
+  "asesor": "loyra-flores",
+  "mapa": {
+    "activo": false,
+    "precision": "aproximada",
+    "nivelZoom": 15,
+    "latitud": "7.652",
+    "longitud": "-81.289"
+  },
+  "estado": "disponible",
+  "precio": {
+    "moneda": "USD",
+    "monto": 155750,
+    "fechaReferencia": "2026-12"
+  },
+  "fotografias": {
+    "galeria": [
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261222-762897df.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261222-48a119ea.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261222-f8dda9eb.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/propiedad-20261222-cf249c28.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261222-707026c6.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261222-416a2d59.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261222-49ab7691.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261222-6a4a9cd0.jpg",
+        "portada": false
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261222-267f2975.jpg",
+        "portada": true
+      },
+      {
+        "archivo": "/assets/propiedades/uploads/apartamentos-amoblados-en-ve-20261222-54aa8ffc.jpg",
+        "portada": false
+      }
+    ]
+  },
+  "detallesCuantitativos": {
+    "habitacionesDesde": false,
+    "banosDesde": false,
+    "habitaciones": 2,
+    "banos": 1,
+    "estacionamientos": 1,
+    "metrajeTotal": 70
+  },
+  "mostrarEnHome": false,
+  "zona": "ciudad-de-panama-general",
+  "descripcion": "Apartamentos **amoblados y equipados** en venta en **Playa Gorgona**, a unos 50 minutos de la ciudad de Panamá y cerca de Coronado, con entrega inmediata.\n\nUnidades de 70 m² con 2 recámaras, 1 baño y balcón, desde **$155,750**.\n\nEl proyecto cuenta con piscinas, acceso a la playa, cancha multiuso y áreas sociales techadas.\n\n¿Quieres conocer disponibilidad y precio actualizado? Contáctanos y agenda una visita con un asesor de MAKOM.",
+  "ubicacionInterna": {
+    "provincia": "Panamá",
+    "distrito": "Chame",
+    "sector": "Playa Gorgona",
+    "edificioPH": "PH ROYAL PALM",
+    "direccionInterna": "Playa Gorgona, West Panama"
+  },
+  "tipo": "apartamento",
+  "categoriaGeneral": "residencial",
+  "descripcionEn": "**Furnished and fully equipped** apartments for sale in **Playa Gorgona**, about 50 minutes from Panama City and close to Coronado, with immediate delivery.\n\n70 m² units with 2 bedrooms, 1 bathroom and a balcony, from **$155,750**.\n\nThe project offers pools, beach access, a multipurpose court and covered social areas.\n\nWant to know current availability and pricing? Contact us and book a visit with a MAKOM advisor.",
+  "operacion": "venta",
+  "ubicacionPublica": "Playa Gorgona, West Panama",
+  "titulo": "Apartamentos amoblados en venta en Playa Gorgona, Panamá",
+  "fechaEntrega": "inmediata",
+  "detalles": [
+    "balcon",
+    "amoblado",
+    "linea-blanca"
+  ],
+  "seo": {
+    "noIndex": false
+  }
+}
